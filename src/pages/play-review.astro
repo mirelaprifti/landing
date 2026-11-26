@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PlaygroundReviewPage } from "@/components/landing/PlaygroundReviewPage";
+---
+
+<BaseLayout
+  themeable
+  title="Playground review — Effect"
+  description="Design review of the PR 1702 playground, with before and after for each finding."
+>
+  <PlaygroundReviewPage client:load />
+</BaseLayout>
