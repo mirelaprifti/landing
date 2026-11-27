@@ -28,10 +28,9 @@ const HERO_LOGOS: {
 		nudgeY: 4.7,
 	},
 	{
-		name: "opencode",
-		src: "/assets/effect-jobs-logos/opencode-wordmark-dark.svg",
-		h: "20px",
-		nudgeY: 2,
+		name: "Atlassian",
+		src: "/assets/test-logos/atlassian.svg",
+		h: "15px",
 	},
 	{
 		name: "T3 Chat",
