@@ -28,14 +28,15 @@ const HERO_LOGOS: {
 		nudgeY: 4.7,
 	},
 	{
-		name: "Atlassian",
-		src: "/assets/test-logos/atlassian.svg",
-		h: "15px",
-	},
-	{
 		name: "T3 Chat",
 		src: "/assets/test-logos/T3.svg",
 		h: "16px",
+	},
+	// Wide icon+wordmark bookends the row, matching Cloudflare's weight.
+	{
+		name: "Atlassian",
+		src: "/assets/test-logos/atlassian.svg",
+		h: "15px",
 	},
 ];
 
