@@ -765,19 +765,19 @@ function SpeakerPhotoGrade() {
 					        0.2190 0.7367 0.0744 0 0
 					        0 0 0 1 0"
 				/>
-				{/* Shadows -100: darks lowered, highlights held */}
+				{/* Tone: darks and mids lifted a touch so the set reads lighter */}
 				<feComponentTransfer>
 					<feFuncR
 						type="table"
-						tableValues="0 0.06 0.15 0.25 0.36 0.48 0.6 0.71 0.81 0.91 1"
+						tableValues="0 0.12 0.24 0.35 0.46 0.56 0.66 0.75 0.84 0.92 1"
 					/>
 					<feFuncG
 						type="table"
-						tableValues="0 0.06 0.15 0.25 0.36 0.48 0.6 0.71 0.81 0.91 1"
+						tableValues="0 0.12 0.24 0.35 0.46 0.56 0.66 0.75 0.84 0.92 1"
 					/>
 					<feFuncB
 						type="table"
-						tableValues="0 0.06 0.15 0.25 0.36 0.48 0.6 0.71 0.81 0.91 1"
+						tableValues="0 0.12 0.24 0.35 0.46 0.56 0.66 0.75 0.84 0.92 1"
 					/>
 				</feComponentTransfer>
 			</filter>
