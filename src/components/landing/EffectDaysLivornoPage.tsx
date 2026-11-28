@@ -748,6 +748,43 @@ function SpeakerPlaceholder({ name }: { name: string }) {
 	);
 }
 
+/** The grade applied to every speaker portrait — the Figma settings
+ *  Saturation -100, Temperature -100, Shadows -100 (the rest at 0):
+ *  black and white with a faint cool cast, and the darker tones pulled
+ *  down while the highlights stay put. Rendered once; portraits point at
+ *  it by id. */
+function SpeakerPhotoGrade() {
+	return (
+		<svg aria-hidden="true" className="absolute h-0 w-0">
+			<filter id="speaker-photo-grade" colorInterpolationFilters="sRGB">
+				{/* Saturation -100, with Temperature -100 tipping the grey cool */}
+				<feColorMatrix
+					type="matrix"
+					values="0.2063 0.6936 0.0700 0 0
+					        0.2126 0.7152 0.0722 0 0
+					        0.2190 0.7367 0.0744 0 0
+					        0 0 0 1 0"
+				/>
+				{/* Shadows -100: darks lowered, highlights held */}
+				<feComponentTransfer>
+					<feFuncR
+						type="table"
+						tableValues="0 0.06 0.15 0.25 0.36 0.48 0.6 0.71 0.81 0.91 1"
+					/>
+					<feFuncG
+						type="table"
+						tableValues="0 0.06 0.15 0.25 0.36 0.48 0.6 0.71 0.81 0.91 1"
+					/>
+					<feFuncB
+						type="table"
+						tableValues="0 0.06 0.15 0.25 0.36 0.48 0.6 0.71 0.81 0.91 1"
+					/>
+				</feComponentTransfer>
+			</filter>
+		</svg>
+	);
+}
+
 /** A speaker's portrait, or the initials stand-in until one is dropped in. */
 function SpeakerPhoto({ speaker }: { speaker: (typeof SPEAKERS)[number] }) {
 	if (!speaker.photo) return <SpeakerPlaceholder name={speaker.name} />;
@@ -761,10 +798,9 @@ function SpeakerPhoto({ speaker }: { speaker: (typeof SPEAKERS)[number] }) {
 		<img
 			src={getAssetPath(speaker.photo)}
 			alt={speaker.name}
-			/* Saturation and contrast eased a touch on every portrait, so the
-			   loudest sources (strong backdrops, coloured lights) settle to the
-			   level of the rest and the wall reads as one set. */
-			className="aspect-4/5 h-full w-full object-cover contrast-95 saturate-75"
+			/* The Figma portrait grade (see SpeakerPhotoGrade), so every
+			   source, whatever its backdrop or lighting, reads as one set. */
+			className="aspect-4/5 h-full w-full object-cover [filter:url(#speaker-photo-grade)]"
 		/>
 	);
 }
@@ -1089,6 +1125,7 @@ export function EffectDaysLivornoPage() {
 				    venue, so the page answers "who will I hear" before it asks for
 				    a ticket. */}
 				<section id="speakers" className={`scroll-mt-16 ${sectionRhythm}`}>
+					<SpeakerPhotoGrade />
 					<div className={container}>
 						<div>
 							<p className={text.eyebrow}>{"// "}Speakers</p>
