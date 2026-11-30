@@ -36,7 +36,7 @@ const NEW_DAYS = 7;
  *   mono  – none (the quiet baseline)
  *   keyed – colored kind labels, markers, and syntax
  *   glow  – keyed, plus a soft wash of each block's hue
- *   bold  – glow, plus a saturated lead and colored date tiles
+ *   bold  – Stripe-like: flat tinted lead, soft badges, rounded corners
  */
 export type Tone = "mono" | "keyed" | "glow" | "bold";
 const ToneContext = createContext<Tone>("mono");
@@ -45,36 +45,31 @@ const useTone = () => useContext(ToneContext);
 type Accent = {
 	/** Label text, readable on both themes. */
 	text: string;
-	dot: string;
 	/** r,g,b for washes. */
 	rgb: string;
-	/** Tinted tile (bold tone). */
+	/** Stripe-style badge: soft fill, colored text, no outline. */
 	tile: string;
 };
 const ACCENTS = {
 	release: {
 		text: "text-green-700 dark:text-green-400",
-		dot: "bg-green-500",
 		rgb: "34,197,94",
-		tile: "bg-green-500/10 text-green-700 ring-1 ring-green-500/30 ring-inset dark:text-green-300",
+		tile: "rounded bg-green-500/15 text-green-700 dark:text-green-300",
 	},
 	module: {
 		text: "text-teal-700 dark:text-teal-300",
-		dot: "bg-teal-400",
 		rgb: "45,212,191",
-		tile: "bg-teal-400/10 text-teal-700 ring-1 ring-teal-400/30 ring-inset dark:text-teal-200",
+		tile: "rounded bg-teal-400/15 text-teal-700 dark:text-teal-200",
 	},
 	community: {
 		text: "text-blue-700 dark:text-blue-300",
-		dot: "bg-blue-400",
 		rgb: "96,165,250",
-		tile: "bg-blue-400/10 text-blue-700 ring-1 ring-blue-400/30 ring-inset dark:text-blue-200",
+		tile: "rounded bg-blue-400/15 text-blue-700 dark:text-blue-200",
 	},
 	event: {
 		text: "text-amber-700 dark:text-amber-300",
-		dot: "bg-amber-400",
 		rgb: "251,191,36",
-		tile: "bg-amber-400/10 text-amber-700 ring-1 ring-amber-400/30 ring-inset dark:text-amber-200",
+		tile: "rounded bg-amber-400/15 text-amber-700 dark:text-amber-200",
 	},
 } satisfies Record<string, Accent>;
 
@@ -124,40 +119,19 @@ const externalProps = (href: string) =>
 
 /* ─── Shared pieces ─────────────────────────────────────────────────────── */
 
-function Dot({ accent }: { accent: Accent }) {
-	return (
-		<span
-			aria-hidden="true"
-			className={`size-1.5 shrink-0 rounded-full ${accent.dot}`}
-		/>
-	);
-}
-
 /** A column's (or a block's) label row: name left, one link right. */
 function Header({
 	label,
-	accent,
 	link,
 }: {
 	label: string;
-	accent?: Accent;
 	link?: { href: string; text: React.ReactNode };
 }) {
-	const tone = useTone();
-	const colored = tone !== "mono" && accent;
 	return (
 		<div
 			className={`flex items-center justify-between gap-3 border-b px-6 py-3 ${LINE} ${MICRO}`}
-			style={
-				tone === "bold" && accent
-					? { borderBottomColor: `rgba(${accent.rgb},0.35)` }
-					: undefined
-			}
 		>
-			<span className="flex min-w-0 items-center gap-2 truncate">
-				{colored && <Dot accent={accent} />}
-				{label}
-			</span>
+			<span className="min-w-0 truncate">{label}</span>
 			{link && (
 				<a
 					href={link.href}
@@ -176,7 +150,7 @@ function Header({
 	);
 }
 
-/** Kind on the left (in its hue), freshness on the right. */
+/** Kind on the left (a badge in its hue when colored), freshness right. */
 function Meta({
 	kind,
 	accent,
@@ -194,12 +168,17 @@ function Meta({
 		<span
 			className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
 		>
-			<span
-				className={`flex min-w-0 items-center gap-2 truncate ${tone === "mono" ? "" : accent.text}`}
-			>
-				{tone !== "mono" && <Dot accent={accent} />}
-				{kind}
-			</span>
+			{tone === "bold" ? (
+				<span className={`min-w-0 truncate px-1.5 py-0.5 ${accent.tile}`}>
+					{kind}
+				</span>
+			) : (
+				<span
+					className={`min-w-0 truncate ${tone === "mono" ? "" : accent.text}`}
+				>
+					{kind}
+				</span>
+			)}
 			<span className={`shrink-0 ${fresh ? INK : ""}`}>
 				{relative(date, now)}
 			</span>
@@ -289,17 +268,12 @@ function CodeWindow({ code, file }: { code: string; file: string }) {
 		? "from-zinc-950 dark:from-black"
 		: "from-zinc-50 dark:from-zinc-900";
 	return (
-		<div className={`relative h-36 overflow-hidden border ${surface}`}>
+		<div
+			className={`relative h-36 overflow-hidden border ${surface} ${bold ? "rounded-md" : ""}`}
+		>
 			<div
 				className={`flex items-center gap-2 border-b px-3 py-1 font-mono text-[0.6875rem] text-zinc-500 ${bold ? "border-zinc-800" : "border-zinc-200 dark:border-zinc-800"}`}
 			>
-				{bold && (
-					<span aria-hidden="true" className="flex gap-1">
-						<span className="size-1.5 rounded-full bg-red-400/70" />
-						<span className="size-1.5 rounded-full bg-amber-400/70" />
-						<span className="size-1.5 rounded-full bg-green-400/70" />
-					</span>
-				)}
 				{file}
 			</div>
 			<pre
@@ -438,7 +412,6 @@ function CoreColumn({ now }: { now: number }) {
 		<div className={`flex min-w-0 flex-col ${PANEL_BG}`}>
 			<Header
 				label="In Effect"
-				accent={ACCENTS.release}
 				link={
 					patch && {
 						href: patch.href,
@@ -477,7 +450,7 @@ function PickRow({ pick }: { pick: CommunityPick }) {
 						src={pick.image}
 						alt=""
 						loading="lazy"
-						className={`size-10 shrink-0 border object-cover ${LINE}`}
+						className={`size-10 shrink-0 border object-cover ${LINE} ${tone === "bold" ? "rounded-md" : ""}`}
 					/>
 				)}
 				<span className="min-w-0 flex-1">
@@ -519,7 +492,7 @@ function EventRow({ event, now }: { event: Event; now: number }) {
 					src={external ? event.image : getAssetPath(event.image)}
 					alt=""
 					loading="lazy"
-					className={`size-10 shrink-0 border border-zinc-200 dark:border-zinc-800 ${
+					className={`size-10 shrink-0 border border-zinc-200 dark:border-zinc-800 ${tone === "bold" ? "rounded-md" : ""} ${
 						event.logo ? "bg-white object-contain p-2" : "object-cover"
 					}`}
 				/>
@@ -583,7 +556,6 @@ function EcosystemColumn({ now }: { now: number }) {
 		<div className={`flex min-w-0 flex-col ${PANEL_BG}`}>
 			<Header
 				label="Around Effect"
-				accent={ACCENTS.community}
 				link={
 					issue && {
 						href: getPostUrl(issue),
@@ -607,7 +579,6 @@ function EcosystemColumn({ now }: { now: number }) {
 					<div className={`border-t ${LINE}`}>
 						<Header
 							label="Upcoming"
-							accent={ACCENTS.event}
 							link={{
 								href: LUMA_URL,
 								text: (
@@ -648,7 +619,7 @@ export function WhatsNewSection({ tone = "mono" }: { tone?: Tone }) {
 						// What's new
 					</h2>
 					<div
-						className={`grid grid-cols-1 gap-px border border-zinc-300 lg:grid-cols-2 dark:border-[#303034] ${LINE_FILL}`}
+						className={`grid grid-cols-1 gap-px overflow-hidden border border-zinc-300 lg:grid-cols-2 dark:border-[#303034] ${LINE_FILL} ${tone === "bold" ? "rounded-lg" : ""}`}
 					>
 						<CoreColumn now={now} />
 						<EcosystemColumn now={now} />
