@@ -30,7 +30,8 @@ const NEW_DAYS = 7;
 
 /* ─── Color ───────────────────────────────────────────────────────────────
  * Each kind of news keeps the hue the blog already gives its tag (TAG_COLORS):
- * releases green, Module of the Week teal, This Week in Effect violet.
+ * releases green, Module of the Week teal. The community takes blue
+ * (the blog's TypeScript hue; no purple here).
  * Events take amber. How much color shows is the tone:
  *   mono  – none (the quiet baseline)
  *   keyed – colored kind labels, markers, and syntax
@@ -64,10 +65,10 @@ const ACCENTS = {
 		tile: "bg-teal-400/10 text-teal-700 ring-1 ring-teal-400/30 ring-inset dark:text-teal-200",
 	},
 	community: {
-		text: "text-violet-700 dark:text-violet-300",
-		dot: "bg-violet-400",
-		rgb: "167,139,250",
-		tile: "bg-violet-400/10 text-violet-700 ring-1 ring-violet-400/30 ring-inset dark:text-violet-200",
+		text: "text-blue-700 dark:text-blue-300",
+		dot: "bg-blue-400",
+		rgb: "96,165,250",
+		tile: "bg-blue-400/10 text-blue-700 ring-1 ring-blue-400/30 ring-inset dark:text-blue-200",
 	},
 	event: {
 		text: "text-amber-700 dark:text-amber-300",
@@ -83,13 +84,12 @@ function wash(tone: Tone, accent: Accent, strength: "lead" | "block") {
 		return {
 			backgroundImage: `radial-gradient(60% 120% at 100% 0%, rgba(${accent.rgb},${strength === "lead" ? 0.14 : 0.07}), transparent 70%)`,
 		};
-	if (tone === "bold")
-		return {
-			backgroundImage:
-				strength === "lead"
-					? `radial-gradient(80% 160% at 100% 0%, rgba(${accent.rgb},0.32), transparent 65%), linear-gradient(to bottom right, rgba(${accent.rgb},0.10), transparent 60%)`
-					: `radial-gradient(60% 120% at 100% 0%, rgba(${accent.rgb},0.12), transparent 70%)`,
-		};
+	// Bold is flat: a solid tint on the lead only, no gradients. Painted as
+	// an image layer so the hover color still shows through underneath.
+	if (tone === "bold" && strength === "lead") {
+		const tint = `rgba(${accent.rgb},0.14)`;
+		return { backgroundImage: `linear-gradient(${tint}, ${tint})` };
+	}
 	return undefined;
 }
 
@@ -253,12 +253,12 @@ function Code({ code }: { code: string }) {
 							{t}
 						</span>
 					);
-				// Keywords violet, Capitalized names teal, the rest plain
+				// Keywords blue, Capitalized names teal, the rest plain
 				return t.split(SPLIT_WORDS).map((part, j) =>
 					IS_KEYWORD.test(part) ? (
 						<span
 							key={`${i}-${j}`}
-							className="text-violet-700 dark:text-violet-300"
+							className="text-blue-700 dark:text-blue-300"
 						>
 							{part}
 						</span>
@@ -303,19 +303,24 @@ function CodeWindow({ code, file }: { code: string; file: string }) {
 				{file}
 			</div>
 			<pre
-				className={`p-3 font-mono text-[0.6875rem] leading-[1.6] whitespace-pre ${bold ? "text-zinc-300 [&_.text-green-700]:text-green-300 [&_.text-teal-700]:text-teal-300 [&_.text-violet-700]:text-violet-300" : "text-zinc-600 dark:text-zinc-400"}`}
+				className={`p-3 font-mono text-[0.6875rem] leading-[1.6] whitespace-pre ${bold ? "text-zinc-300 [&_.text-green-700]:text-green-300 [&_.text-teal-700]:text-teal-300 [&_.text-blue-700]:text-blue-300" : "text-zinc-600 dark:text-zinc-400"}`}
 			>
 				<Code code={code} />
 			</pre>
-			{/* Fades the right and bottom edges, so the crop reads as "more" */}
-			<div
-				aria-hidden="true"
-				className={`pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l ${fade}`}
-			/>
-			<div
-				aria-hidden="true"
-				className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t ${fade}`}
-			/>
+			{/* Fades the right and bottom edges, so the crop reads as "more".
+			 * Bold has no gradients: the crop is a clean cut. */}
+			{!bold && (
+				<>
+					<div
+						aria-hidden="true"
+						className={`pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l ${fade}`}
+					/>
+					<div
+						aria-hidden="true"
+						className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t ${fade}`}
+					/>
+				</>
+			)}
 		</div>
 	);
 }
