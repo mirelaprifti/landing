@@ -313,7 +313,9 @@ function ReleaseBlock({ release }: { release: BlogPost }) {
 			</span>
 			{/* A launch gets its one-line pitch under the title */}
 			{kind === "New module" && (
-				<span className={`block ${CARD_BODY}`}>{release.excerpt}</span>
+				<span className={`block text-balance ${CARD_BODY}`}>
+					{release.excerpt}
+				</span>
 			)}
 			{/* What the release added, by name */}
 			{release.highlights &&
