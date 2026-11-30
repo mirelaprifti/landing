@@ -303,20 +303,23 @@ function ReleaseBlock({ release }: { release: BlogPost }) {
 			className={`block p-6 ${LEAD_BG} ${HOVER} ${FOCUS}`}
 			style={wash(tone, accent, "lead")}
 		>
-			{/* Eyebrow: the launch's own mark, then the kind */}
-			<span className="flex items-center gap-3">
-				{release.logo && <LaunchLogo src={release.logo} />}
-				<Meta kind={kind} accent={accent} />
-			</span>
-			<span className={`mt-3 block ${CARD_TITLE}`}>
-				{release.headline ?? `${release.title} is out`}
-			</span>
-			{/* A launch gets its one-line pitch under the title */}
-			{kind === "New module" && (
-				<span className={`block text-balance ${CARD_BODY}`}>
-					{release.excerpt}
+			{/* Text on the left; the launch's own mark in the right corner */}
+			<span className="flex items-center justify-between gap-6">
+				<span className="min-w-0">
+					<Meta kind={kind} accent={accent} />
+					<span className={`mt-3 block ${CARD_TITLE}`}>
+						{release.headline ?? `${release.title} is out`}
+					</span>
+					{/* A launch gets its one-line pitch under the title. Full
+					    width; "pretty" only keeps a lone last word from wrapping */}
+					{kind === "New module" && (
+						<span className={`block text-pretty ${CARD_BODY}`}>
+							{release.excerpt}
+						</span>
+					)}
 				</span>
-			)}
+				{release.logo && <LaunchLogo src={release.logo} />}
+			</span>
 			{/* What the release added, by name */}
 			{release.highlights &&
 				(tone === "bold" ? (
