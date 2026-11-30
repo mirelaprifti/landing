@@ -278,12 +278,23 @@ function CodeWindow({ code, file }: { code: string; file: string }) {
 
 /* ─── In Effect ─────────────────────────────────────────────────────────── */
 
+/** A launch's mark, white on dark (inverted on light). */
+function LaunchLogo({ src }: { src: string }) {
+	return (
+		<img
+			src={getAssetPath(src)}
+			alt=""
+			className="h-10 w-auto shrink-0 invert dark:invert-0"
+		/>
+	);
+}
+
 function ReleaseBlock({ release }: { release: BlogPost }) {
 	const tone = useTone();
 	const accent = ACCENTS.release;
 	const version = release.title.replace(/^Effect\s+/, "");
-	// A version number is a release; a new library (Effect UI) is a launch
-	const kind = /\d/.test(version) ? `Release · ${version}` : "New library";
+	// A version number is a release; a new module (Effect UI) is a launch
+	const kind = /\d/.test(version) ? `Release · ${version}` : "New module";
 	return (
 		<a
 			href={getPostUrl(release)}
@@ -291,9 +302,14 @@ function ReleaseBlock({ release }: { release: BlogPost }) {
 			className={`block p-6 ${LEAD_BG} ${HOVER} ${FOCUS}`}
 			style={wash(tone, accent, "lead")}
 		>
-			<Meta kind={kind} accent={accent} />
-			<span className={`mt-3 block ${CARD_TITLE}`}>
-				{release.headline ?? `${release.title} is out`}
+			<span className="flex items-center justify-between gap-6">
+				<span className="min-w-0">
+					<Meta kind={kind} accent={accent} />
+					<span className={`mt-3 block ${CARD_TITLE}`}>
+						{release.headline ?? `${release.title} is out`}
+					</span>
+				</span>
+				{release.logo && <LaunchLogo src={release.logo} />}
 			</span>
 			{/* What the release added, by name */}
 			{release.highlights &&
@@ -561,23 +577,26 @@ function Badge({ accent, children }: { accent: Accent; children: string }) {
 function FocusLead({ post }: { post: BlogPost }) {
 	const href = getPostUrl(post);
 	const version = post.title.replace(/^Effect\s+/, "");
-	const kind = /\d/.test(version) ? `Release · ${version}` : "New library";
+	const kind = /\d/.test(version) ? `Release · ${version}` : "New module";
 	return (
 		<div className={`lg:col-span-3 ${LEAD_BG}`}>
 			<a
 				href={href}
 				{...externalProps(href)}
-				className={`block px-6 pt-6 pb-5 ${HOVER} ${FOCUS}`}
+				className={`flex items-center justify-between gap-6 px-6 pt-6 pb-5 ${HOVER} ${FOCUS}`}
 			>
-				<span
-					className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
-				>
-					<Badge accent={ACCENTS.release}>{kind}</Badge>
+				<span className="min-w-0">
+					<span
+						className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
+					>
+						<Badge accent={ACCENTS.release}>{kind}</Badge>
+					</span>
+					<span className={`mt-4 block ${CARD_TITLE}`}>
+						{post.headline ?? post.title}
+					</span>
+					<span className={`block max-w-2xl ${CARD_BODY}`}>{post.excerpt}</span>
 				</span>
-				<span className={`mt-4 block ${CARD_TITLE}`}>
-					{post.headline ?? post.title}
-				</span>
-				<span className={`block max-w-2xl ${CARD_BODY}`}>{post.excerpt}</span>
+				{post.logo && <LaunchLogo src={post.logo} />}
 			</a>
 			{/* Proof: what the community built on it in its first week */}
 			{post.builds && (

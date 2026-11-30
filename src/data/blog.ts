@@ -48,6 +48,8 @@ export interface BlogPost {
 	community?: CommunityPick[];
 	/** Where the post lives when it isn't an effect.website blog post. */
 	url?: string;
+	/** A launch's own mark (white SVG), shown beside its homepage title. */
+	logo?: string;
 	/** Things people already built on it (launches), as proof it matters. */
 	builds?: { title: string; by: string; url: string }[];
 }
@@ -171,7 +173,8 @@ export const BLOG_POSTS: BlogPost[] = [
 		tags: ["Release", "Effect"],
 		authors: [],
 		url: "https://ui.effect.website/",
-		headline: "Effect UI: frontends on the Elm Architecture",
+		headline: "Introducing Effect UI",
+		logo: "/assets/effect-ui/effect-ui-symbol-white.svg",
 		// From This Week in Effect #146, Community Highlights
 		builds: [
 			{
@@ -196,7 +199,6 @@ export const BLOG_POSTS: BlogPost[] = [
 			},
 		],
 		highlights: [
-			"Elm Architecture",
 			"Carries on from Foldkit",
 			"Built-in devtools",
 			"Foldkit migration guide soon",
