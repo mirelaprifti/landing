@@ -17,7 +17,7 @@ import {
 	LUMA_URL,
 	STATS,
 } from "./dispatchData";
-import { entryOf, MODULES, MOTW_URL, moduleTitle } from "./moduleOfTheWeek";
+import { MODULES, MOTW_URL, moduleTitle } from "./moduleOfTheWeek";
 
 /* ─── The split ───────────────────────────────────────────────────────────
  * Two columns, two jobs. "In Effect" is the library itself: the latest
@@ -303,14 +303,13 @@ function ReleaseBlock({ release }: { release: BlogPost }) {
 			className={`block p-6 ${LEAD_BG} ${HOVER} ${FOCUS}`}
 			style={wash(tone, accent, "lead")}
 		>
-			<span className="flex items-center justify-between gap-6">
-				<span className="min-w-0">
-					<Meta kind={kind} accent={accent} />
-					<span className={`mt-3 block ${CARD_TITLE}`}>
-						{release.headline ?? `${release.title} is out`}
-					</span>
-				</span>
+			{/* Eyebrow: the launch's own mark, then the kind */}
+			<span className="flex items-center gap-3">
 				{release.logo && <LaunchLogo src={release.logo} />}
+				<Meta kind={kind} accent={accent} />
+			</span>
+			<span className={`mt-3 block ${CARD_TITLE}`}>
+				{release.headline ?? `${release.title} is out`}
 			</span>
 			{/* What the release added, by name */}
 			{release.highlights &&
@@ -354,7 +353,6 @@ function ReleaseBlock({ release }: { release: BlogPost }) {
 function ModuleBlock({ module }: { module: BlogPost }) {
 	const tone = useTone();
 	const accent = ACCENTS.module;
-	const n = String(entryOf(module)).padStart(2, "0");
 	const file = module.packageName
 		? `${module.packageName.split("/").pop()}.ts`
 		: "example.ts";
@@ -366,7 +364,7 @@ function ModuleBlock({ module }: { module: BlogPost }) {
 			className="flex flex-1 flex-col p-6"
 			style={wash(tone, accent, "block")}
 		>
-			<Meta kind={`Module of the Week · ${n}`} accent={accent} />
+			<Meta kind="Module of the Week" accent={accent} />
 			<a
 				href={getAssetPath(MOTW_URL)}
 				className={`mt-3 inline-flex items-center gap-1.5 self-start transition-colors hover:text-zinc-600 dark:hover:text-zinc-300 ${SMALL_HEADING} ${FOCUS}`}
@@ -619,12 +617,11 @@ function FocusLead({ post }: { post: BlogPost }) {
 			<a
 				href={href}
 				{...externalProps(href)}
-				className={`flex items-center justify-between gap-6 px-6 pt-6 pb-5 ${HOVER} ${FOCUS}`}
+				className={`block px-6 pt-6 pb-5 ${HOVER} ${FOCUS}`}
 			>
-				<span className="min-w-0">
-					<span
-						className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
-					>
+				<span className="block min-w-0">
+					<span className={`flex items-center gap-3 tabular-nums ${MICRO}`}>
+						{post.logo && <LaunchLogo src={post.logo} />}
 						<Badge accent={ACCENTS.release}>{kind}</Badge>
 					</span>
 					<span className={`mt-4 block ${CARD_TITLE}`}>
@@ -632,7 +629,6 @@ function FocusLead({ post }: { post: BlogPost }) {
 					</span>
 					<span className={`block max-w-2xl ${CARD_BODY}`}>{post.excerpt}</span>
 				</span>
-				{post.logo && <LaunchLogo src={post.logo} />}
 			</a>
 			{/* Proof: what the community built on it in its first week */}
 			{post.builds && (
@@ -737,7 +733,7 @@ function FocusLayout({ now }: { now: number }) {
 			)}
 			{module && (
 				<FocusCell
-					badge={`Module of the Week · ${String(entryOf(module)).padStart(2, "0")}`}
+					badge="Module of the Week"
 					accent={ACCENTS.module}
 					title={module.headline ?? moduleTitle(module)}
 					line={module.packageName ?? ""}
