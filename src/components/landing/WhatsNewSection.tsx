@@ -303,8 +303,9 @@ function ReleaseBlock({ release }: { release: BlogPost }) {
 			className={`block p-6 ${LEAD_BG} ${HOVER} ${FOCUS}`}
 			style={wash(tone, accent, "lead")}
 		>
-			{/* Text on the left; the launch's own mark in the right corner */}
-			<span className="flex items-center justify-between gap-6">
+			{/* Text on the left; the launch's own mark in the top-right corner,
+			    its top on the badge's top so the eyebrow reads as one edge */}
+			<span className="flex items-start justify-between gap-6">
 				<span className="min-w-0">
 					<Meta kind={kind} accent={accent} />
 					<span className={`mt-3 block ${CARD_TITLE}`}>
