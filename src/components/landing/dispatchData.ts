@@ -31,6 +31,8 @@ export type Event = {
 	logo?: boolean;
 	/** One line on what's happening, for when the event is the top story. */
 	detail?: string;
+	/** A sentence or two on the event, for when it gets a full slide. */
+	blurb?: string;
 };
 export const EVENTS: Event[] = [
 	{
@@ -63,6 +65,8 @@ export const EVENTS: Event[] = [
 		status: "Sold out",
 		// TWiE #146: Warp sponsors; Kyle Mistele, Joel Hooks, Julia Ortiz join
 		detail: "Warp sponsors; three new speakers",
+		blurb:
+			"Three days of talks and workshops in Livorno. Warp joins as a sponsor, and Kyle Mistele, Joel Hooks and Julia Ortiz join the speakers.",
 		starts: "2026-12-09",
 		ends: "2026-12-12",
 		href: "/effect-days",
@@ -78,6 +82,9 @@ export const EVENTS: Event[] = [
 		ends: "2026-12-17",
 		href: "https://luma.com/wk09nldi",
 		detail: "At the acemate office",
+		// From the Luma page
+		blurb:
+			"The fourth Effect Berlin meetup: a small, relaxed evening at the acemate office for anyone who uses Effect or is curious about it.",
 		image:
 			// The meetup's own Luma cover (square poster), not Luma's share card
 			"https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=2,quality=75,width=400,height=400/uploads/t3/5a6d11e2-ca36-4556-af4a-ddd0b1c22ce3.png",

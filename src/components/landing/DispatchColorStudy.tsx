@@ -8,6 +8,11 @@ const LAYOUTS: { layout: Layout; label: string; note: string }[] = [
 		note: "In Effect | Around Effect, everything at once.",
 	},
 	{
+		layout: "carousel",
+		label: "D · Carousel",
+		note: "One story at a time with room and a picture; picks say what they are.",
+	},
+	{
 		layout: "roomy",
 		label: "C · Roomy",
 		note: "A real section title, the launch on its own row, room for everything.",

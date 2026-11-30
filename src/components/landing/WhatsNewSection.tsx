@@ -7,6 +7,7 @@ import {
 	getPostUrl,
 } from "../../data/blog";
 import { getAssetPath } from "../../utils/assetPath";
+import { CarouselLayout } from "./DispatchCarousel";
 import { EventLogSyncDemo } from "./EventLogSyncDemo";
 import {
 	communityPicks,
@@ -929,7 +930,7 @@ function RoomyLayout({ now }: { now: number }) {
  * What's new: split by where it happened. The library on the left, the
  * ecosystem on the right.
  */
-export type Layout = "split" | "focus" | "roomy";
+export type Layout = "split" | "focus" | "roomy" | "carousel";
 
 export function WhatsNewSection({
 	tone = "mono",
@@ -951,7 +952,7 @@ export function WhatsNewSection({
 				<div className="mx-auto w-full max-w-[73.75rem] px-4">
 					{/* Roomy: the page's section header (eyebrow + title), like the
 					    sections below */}
-					{layout === "roomy" && (
+					{(layout === "roomy" || layout === "carousel") && (
 						<div className="mb-12">
 							<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
 								// What's new
@@ -963,7 +964,7 @@ export function WhatsNewSection({
 					)}
 					{/* Eyebrow (styleguide); the focused layout credits its source beside it */}
 					<div
-						className={`mb-3 flex items-baseline justify-between gap-3 ${layout === "roomy" ? "hidden" : ""}`}
+						className={`mb-3 flex items-baseline justify-between gap-3 ${layout === "roomy" || layout === "carousel" ? "hidden" : ""}`}
 					>
 						<h2 className="font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
 							// What's new
@@ -984,7 +985,9 @@ export function WhatsNewSection({
 							</a>
 						)}
 					</div>
-					{layout === "roomy" ? (
+					{layout === "carousel" ? (
+						<CarouselLayout now={now} />
+					) : layout === "roomy" ? (
 						<RoomyLayout now={now} />
 					) : layout === "focus" ? (
 						<FocusLayout now={now} />
