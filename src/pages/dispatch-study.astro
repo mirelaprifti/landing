@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { DispatchColorStudy } from "@/components/landing/DispatchColorStudy";
+---
+
+<BaseLayout
+  themeable
+  title="What's new color study - Effect"
+  description="Internal design study: the homepage What's new section at four levels of color."
+>
+  <DispatchColorStudy client:load />
+</BaseLayout>
