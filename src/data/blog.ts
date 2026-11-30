@@ -173,6 +173,8 @@ export const BLOG_POSTS: BlogPost[] = [
 		authors: [],
 		url: "https://ui.effect.website/",
 		headline: "Introducing Effect UI",
+		// Where it runs: the main selling point, as tags
+		highlights: ["Web", "Terminal", "Native"],
 		logo: "/assets/effect-ui/effect-ui-symbol-white.svg",
 		// From This Week in Effect #146, Community Highlights
 		builds: [
