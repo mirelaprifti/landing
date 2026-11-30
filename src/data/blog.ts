@@ -166,8 +166,7 @@ export const BLOG_POSTS: BlogPost[] = [
 	{
 		slug: "effect-ui",
 		title: "Effect UI",
-		excerpt:
-			"A frontend library built on Effect and the Elm Architecture, carrying on from Foldkit.",
+		excerpt: "Web, terminal, and native apps on Effect.",
 		date: "Nov 26, 2026",
 		readingTime: "",
 		tags: ["Release", "Effect"],
@@ -198,7 +197,6 @@ export const BLOG_POSTS: BlogPost[] = [
 				url: "https://github.com/devinjameson/stream-switcher",
 			},
 		],
-		highlights: ["Built-in devtools", "Foldkit migration guide soon"],
 	},
 	{
 		slug: "releases/effect/41",

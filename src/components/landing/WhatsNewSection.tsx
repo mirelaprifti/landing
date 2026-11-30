@@ -311,6 +311,10 @@ function ReleaseBlock({ release }: { release: BlogPost }) {
 			<span className={`mt-3 block ${CARD_TITLE}`}>
 				{release.headline ?? `${release.title} is out`}
 			</span>
+			{/* No highlights (a launch): its one-line pitch instead */}
+			{!release.highlights && (
+				<span className={`block ${CARD_BODY}`}>{release.excerpt}</span>
+			)}
 			{/* What the release added, by name */}
 			{release.highlights &&
 				(tone === "bold" ? (
