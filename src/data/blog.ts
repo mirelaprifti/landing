@@ -391,12 +391,12 @@ const joke = yield* Activity.make({
 				top: true,
 			},
 			{
-				title: "Qadi",
-				image: "https://github.com/leaderiop.png?size=96",
-				by: "leaderiop",
-				kind: "Library",
-				url: "https://github.com/leaderiop/qadi",
-				note: "Effect-native authorization for TypeScript",
+				title: "State machines that run anywhere",
+				image: "https://github.com/SandroMaglione.png?size=96",
+				by: "Sandro Maglione",
+				kind: "Post",
+				url: "https://twitter.com/SandroMaglione/status/2124978765289955342",
+				note: "A first look at one Effect model for state machines, on any runtime",
 			},
 			{
 				title: "stream-switcher",
@@ -413,6 +413,14 @@ const joke = yield* Activity.make({
 				kind: "Tool",
 				url: "https://github.com/topheman/effect-viz/releases/tag/v4.0.0",
 				note: "The Effect runtime visualizer, now on Effect 4",
+			},
+			{
+				title: "Qadi",
+				image: "https://github.com/leaderiop.png?size=96",
+				by: "leaderiop",
+				kind: "Library",
+				url: "https://github.com/leaderiop/qadi",
+				note: "Effect-native authorization for TypeScript",
 			},
 			{
 				title: "sszvis MCP server",
