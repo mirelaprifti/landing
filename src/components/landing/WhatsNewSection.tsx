@@ -313,7 +313,9 @@ function ReleaseBlock({ release }: { release: BlogPost }) {
 					{/* A launch gets its one-line pitch under the title. Full
 					    width; "pretty" only keeps a lone last word from wrapping */}
 					{kind === "New module" && (
-						<span className={`block text-pretty ${CARD_BODY}`}>
+						<span
+							className={`block text-pretty whitespace-pre-line ${CARD_BODY}`}
+						>
 							{release.excerpt}
 						</span>
 					)}

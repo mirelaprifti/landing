@@ -167,7 +167,8 @@ export const BLOG_POSTS: BlogPost[] = [
 		slug: "effect-ui",
 		title: "Effect UI",
 		excerpt:
-			"One Component model for web, terminal and native, with DevTools agents can use.",
+			// The line break is deliberate: the agent DevTools start their own row
+			"One Component model for web, terminal and native,\nwith DevTools agents can use.",
 		date: "Nov 26, 2026",
 		readingTime: "",
 		tags: ["Release", "Effect"],
