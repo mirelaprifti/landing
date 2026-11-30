@@ -166,7 +166,7 @@ export const BLOG_POSTS: BlogPost[] = [
 	{
 		slug: "effect-ui",
 		title: "Effect UI",
-		excerpt: "Web, terminal, and native apps on Effect.",
+		excerpt: "Web, terminal, and native UIs on Effect.",
 		date: "Nov 26, 2026",
 		readingTime: "",
 		tags: ["Release", "Effect"],
