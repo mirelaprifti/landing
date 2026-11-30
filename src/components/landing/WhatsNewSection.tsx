@@ -36,7 +36,7 @@ const NEW_DAYS = 7;
  *   mono  – none (the quiet baseline)
  *   keyed – colored kind labels, markers, and syntax
  *   glow  – keyed, plus a soft wash of each block's hue
- *   bold  – Stripe-like: flat tinted lead, soft badges, rounded corners
+ *   bold  – tinted badges for kinds, chips and dates; no surface fills
  */
 export type Tone = "mono" | "keyed" | "glow" | "bold";
 const ToneContext = createContext<Tone>("mono");
@@ -54,22 +54,22 @@ const ACCENTS = {
 	release: {
 		text: "text-green-700 dark:text-green-400",
 		rgb: "34,197,94",
-		tile: "rounded bg-green-500/15 text-green-700 dark:text-green-300",
+		tile: "bg-green-500/15 text-green-700 dark:text-green-300",
 	},
 	module: {
 		text: "text-teal-700 dark:text-teal-300",
 		rgb: "45,212,191",
-		tile: "rounded bg-teal-400/15 text-teal-700 dark:text-teal-200",
+		tile: "bg-teal-400/15 text-teal-700 dark:text-teal-200",
 	},
 	community: {
 		text: "text-blue-700 dark:text-blue-300",
 		rgb: "96,165,250",
-		tile: "rounded bg-blue-400/15 text-blue-700 dark:text-blue-200",
+		tile: "bg-blue-400/15 text-blue-700 dark:text-blue-200",
 	},
 	event: {
 		text: "text-amber-700 dark:text-amber-300",
 		rgb: "251,191,36",
-		tile: "rounded bg-amber-400/15 text-amber-700 dark:text-amber-200",
+		tile: "bg-amber-400/15 text-amber-700 dark:text-amber-200",
 	},
 } satisfies Record<string, Accent>;
 
@@ -79,12 +79,7 @@ function wash(tone: Tone, accent: Accent, strength: "lead" | "block") {
 		return {
 			backgroundImage: `radial-gradient(60% 120% at 100% 0%, rgba(${accent.rgb},${strength === "lead" ? 0.14 : 0.07}), transparent 70%)`,
 		};
-	// Bold is flat: a solid tint on the lead only, no gradients. Painted as
-	// an image layer so the hover color still shows through underneath.
-	if (tone === "bold" && strength === "lead") {
-		const tint = `rgba(${accent.rgb},0.14)`;
-		return { backgroundImage: `linear-gradient(${tint}, ${tint})` };
-	}
+	// Bold has no fill: color lives in the badges, not the surfaces
 	return undefined;
 }
 
@@ -268,9 +263,7 @@ function CodeWindow({ code, file }: { code: string; file: string }) {
 		? "from-zinc-950 dark:from-black"
 		: "from-zinc-50 dark:from-zinc-900";
 	return (
-		<div
-			className={`relative h-36 overflow-hidden border ${surface} ${bold ? "rounded-md" : ""}`}
-		>
+		<div className={`relative h-36 overflow-hidden border ${surface}`}>
 			<div
 				className={`flex items-center gap-2 border-b px-3 py-1 font-mono text-[0.6875rem] text-zinc-500 ${bold ? "border-zinc-800" : "border-zinc-200 dark:border-zinc-800"}`}
 			>
@@ -450,7 +443,7 @@ function PickRow({ pick }: { pick: CommunityPick }) {
 						src={pick.image}
 						alt=""
 						loading="lazy"
-						className={`size-10 shrink-0 border object-cover ${LINE} ${tone === "bold" ? "rounded-md" : ""}`}
+						className={`size-10 shrink-0 border object-cover ${LINE}`}
 					/>
 				)}
 				<span className="min-w-0 flex-1">
@@ -492,7 +485,7 @@ function EventRow({ event, now }: { event: Event; now: number }) {
 					src={external ? event.image : getAssetPath(event.image)}
 					alt=""
 					loading="lazy"
-					className={`size-10 shrink-0 border border-zinc-200 dark:border-zinc-800 ${tone === "bold" ? "rounded-md" : ""} ${
+					className={`size-10 shrink-0 border border-zinc-200 dark:border-zinc-800 ${
 						event.logo ? "bg-white object-contain p-2" : "object-cover"
 					}`}
 				/>
@@ -619,7 +612,7 @@ export function WhatsNewSection({ tone = "mono" }: { tone?: Tone }) {
 						// What's new
 					</h2>
 					<div
-						className={`grid grid-cols-1 gap-px overflow-hidden border border-zinc-300 lg:grid-cols-2 dark:border-[#303034] ${LINE_FILL} ${tone === "bold" ? "rounded-lg" : ""}`}
+						className={`grid grid-cols-1 gap-px overflow-hidden border border-zinc-300 lg:grid-cols-2 dark:border-[#303034] ${LINE_FILL}`}
 					>
 						<CoreColumn now={now} />
 						<EcosystemColumn now={now} />
