@@ -7,6 +7,7 @@ import {
 	getPostUrl,
 } from "../../data/blog";
 import { getAssetPath } from "../../utils/assetPath";
+import { EventLogSyncDemo } from "./EventLogSyncDemo";
 import {
 	communityPicks,
 	DAY,
@@ -357,16 +358,22 @@ function ModuleBlock({ module }: { module: BlogPost }) {
 	const file = module.packageName
 		? `${module.packageName.split("/").pop()}.ts`
 		: "example.ts";
+	const Demo = MODULE_DEMOS[module.slug];
 	return (
-		<a
-			href={getAssetPath(MOTW_URL)}
-			className={`flex flex-1 flex-col p-6 ${HOVER} ${FOCUS}`}
+		// Not one big link: the illustration has its own buttons, so only the
+		// title links to the series
+		<div
+			className="flex flex-1 flex-col p-6"
 			style={wash(tone, accent, "block")}
 		>
 			<Meta kind={`Module of the Week · ${n}`} accent={accent} />
-			<span className={`mt-3 block ${SMALL_HEADING}`}>
+			<a
+				href={getAssetPath(MOTW_URL)}
+				className={`mt-3 inline-flex items-center gap-1.5 self-start transition-colors hover:text-zinc-600 dark:hover:text-zinc-300 ${SMALL_HEADING} ${FOCUS}`}
+			>
 				{module.headline ?? moduleTitle(module)}
-			</span>
+				<Icon name="arrow-right" aria-hidden="true" className="text-xs" />
+			</a>
 			{module.packageName && (
 				<span
 					className={`block truncate font-mono ${CARD_BODY} ${tone === "bold" ? accent.text : ""}`}
@@ -374,14 +381,25 @@ function ModuleBlock({ module }: { module: BlogPost }) {
 					{module.packageName}
 				</span>
 			)}
-			{module.snippet && (
-				<span className="mt-4 flex flex-1 flex-col">
-					<CodeWindow code={module.snippet} file={file} />
-				</span>
+			{Demo ? (
+				<div className="mt-5 flex flex-1 flex-col">
+					<Demo />
+				</div>
+			) : (
+				module.snippet && (
+					<span className="mt-4 flex flex-1 flex-col">
+						<CodeWindow code={module.snippet} file={file} />
+					</span>
+				)
 			)}
-		</a>
+		</div>
 	);
 }
+
+/** The post's own interactive illustration, when we've rebuilt it. */
+const MODULE_DEMOS: Record<string, () => React.ReactNode> = {
+	"module-of-the-week/event-log": EventLogSyncDemo,
+};
 
 function CoreColumn({ now }: { now: number }) {
 	const published = (p: BlogPost) => Date.parse(p.date) <= now;
