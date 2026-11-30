@@ -791,8 +791,9 @@ export function WhatsNewSection({
 	const issue = BLOG_POSTS.filter(
 		(p) => p.tags.includes("This Week In Effect") && Date.parse(p.date) <= now,
 	).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0];
-	// Sits straight under the hero (no divider), whose own bottom padding
-	// already opens the gap: together they match the page rhythm
+	// Sits under the hero's divider. The hero's own bottom padding opens the
+	// space above the line; this smaller top padding keeps the label with
+	// its section below it
 	return (
 		<ToneContext.Provider value={tone}>
 			<section className="relative w-full pt-12 pb-24 md:pt-16">
