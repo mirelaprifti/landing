@@ -772,13 +772,164 @@ function FocusLayout({ now }: { now: number }) {
 	);
 }
 
+/* ─── Roomy layout ────────────────────────────────────────────────────────
+ * Feedback on the split: "not prominent enough, too much cramped into small
+ * boxes". So: a real section title, the launch on its own full-width row at
+ * a larger size, then two roomy cells, then the community as a strip.
+ */
+
+function RoomyFeature({ post }: { post: BlogPost }) {
+	const href = getPostUrl(post);
+	return (
+		<div className="grid gap-px lg:col-span-2 lg:grid-cols-[1fr_20rem]">
+			<a
+				href={href}
+				{...externalProps(href)}
+				className={`block p-8 md:p-10 ${LEAD_BG} ${HOVER} ${FOCUS}`}
+			>
+				<Meta kind="New module" accent={ACCENTS.release} />
+				<span className="mt-5 block text-2xl leading-tight font-semibold text-zinc-900 md:text-3xl dark:text-white">
+					{post.headline ?? post.title}
+				</span>
+				<span className="mt-3 block text-base leading-relaxed whitespace-pre-line text-zinc-600 dark:text-zinc-400">
+					{post.excerpt}
+				</span>
+				<span
+					className={`mt-8 inline-flex items-center gap-1 ${MICRO} text-zinc-900 dark:text-white`}
+				>
+					Read the announcement
+					<Icon name="arrow-up-right" aria-hidden="true" className="text-xs" />
+				</span>
+			</a>
+			{/* The mark, given room: the launch's visual */}
+			<div
+				className={`flex items-center justify-center p-10 max-lg:hidden ${LEAD_BG}`}
+			>
+				{post.logo && (
+					<img
+						src={getAssetPath(post.logo)}
+						alt=""
+						className="h-20 w-auto invert dark:invert-0"
+					/>
+				)}
+			</div>
+			{post.builds && (
+				<div
+					className={`flex flex-wrap items-center gap-x-6 gap-y-2 px-8 py-4 md:px-10 lg:col-span-2 ${LEAD_BG}`}
+				>
+					<span className={MICRO}>Already built on it</span>
+					{post.builds.map((b) => (
+						<a
+							key={b.url}
+							href={b.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="group inline-flex items-center gap-1 text-sm text-zinc-700 transition-colors hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+						>
+							{b.title}
+							<span className="text-zinc-500">· {b.by}</span>
+							<Icon
+								name="arrow-up-right"
+								aria-hidden="true"
+								className="text-xs text-zinc-400 group-hover:text-zinc-900 dark:text-zinc-600 dark:group-hover:text-white"
+							/>
+						</a>
+					))}
+				</div>
+			)}
+		</div>
+	);
+}
+
+function RoomyLayout({ now }: { now: number }) {
+	const published = (p: BlogPost) => Date.parse(p.date) <= now;
+	const lead = BLOG_POSTS.filter(
+		(p) => p.tags.includes("Release") && published(p),
+	).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0];
+	const module = MODULES.find(published);
+	const events = EVENTS.filter(
+		(e) =>
+			Date.parse(e.ends) > now &&
+			Date.parse(e.starts) - now <= EVENT_LEAD_DAYS * DAY,
+	)
+		.sort((a, b) => Date.parse(a.starts) - Date.parse(b.starts))
+		.slice(0, 2);
+	const picks = communityPicks(now).slice(0, 3);
+	const issue = BLOG_POSTS.filter(
+		(p) => p.tags.includes("This Week In Effect") && published(p),
+	).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0];
+
+	return (
+		<div
+			className={`grid grid-cols-1 gap-px border border-zinc-300 lg:grid-cols-2 dark:border-[#303034] ${LINE_FILL}`}
+		>
+			{lead && <RoomyFeature post={lead} />}
+			{module && (
+				<div className={`flex min-w-0 flex-col ${PANEL_BG}`}>
+					<ModuleBlock module={module} />
+				</div>
+			)}
+			{events.length > 0 && (
+				<div className={`flex min-w-0 flex-col ${PANEL_BG}`}>
+					<Header
+						label="Upcoming events"
+						link={{
+							href: LUMA_URL,
+							text: (
+								<>
+									<span className="max-sm:hidden">All on</span> Luma
+								</>
+							),
+						}}
+					/>
+					<ul
+						className={`grid flex-1 grid-cols-1 gap-px sm:grid-cols-2 ${LINE_FILL}`}
+					>
+						{events.map((e) => (
+							<EventCard key={e.title} event={e} />
+						))}
+					</ul>
+				</div>
+			)}
+			{picks.length > 0 && (
+				<div className={`min-w-0 lg:col-span-2 ${PANEL_BG}`}>
+					<Header
+						label="From the community"
+						link={
+							issue && {
+								href: getPostUrl(issue),
+								text: (
+									<>
+										<span className="max-sm:hidden">This Week in Effect</span>
+										<span className="sm:hidden">TWiE</span>
+										<span className="tabular-nums">
+											#{issue.title.match(/#(\d+)/)?.[1]}
+										</span>
+									</>
+								),
+							}
+						}
+					/>
+					<ul
+						className={`grid grid-cols-1 gap-px sm:grid-cols-3 ${LINE_FILL} [&>li]:bg-zinc-50 dark:[&>li]:bg-[#111113]`}
+					>
+						{picks.map(({ pick }) => (
+							<PickRow key={pick.url} pick={pick} />
+						))}
+					</ul>
+				</div>
+			)}
+		</div>
+	);
+}
+
 /* ─── Section ───────────────────────────────────────────────────────────── */
 
 /**
  * What's new: split by where it happened. The library on the left, the
  * ecosystem on the right.
  */
-export type Layout = "split" | "focus";
+export type Layout = "split" | "focus" | "roomy";
 
 export function WhatsNewSection({
 	tone = "mono",
@@ -798,8 +949,22 @@ export function WhatsNewSection({
 		<ToneContext.Provider value={tone}>
 			<section className="relative w-full pt-12 pb-24 md:pt-16">
 				<div className="mx-auto w-full max-w-[73.75rem] px-4">
+					{/* Roomy: the page's section header (eyebrow + title), like the
+					    sections below */}
+					{layout === "roomy" && (
+						<div className="mb-12">
+							<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
+								// What's new
+							</p>
+							<h2 className="leading-tighter text-2xl font-semibold text-zinc-900 md:text-3xl dark:text-white">
+								Latest from Effect
+							</h2>
+						</div>
+					)}
 					{/* Eyebrow (styleguide); the focused layout credits its source beside it */}
-					<div className="mb-3 flex items-baseline justify-between gap-3">
+					<div
+						className={`mb-3 flex items-baseline justify-between gap-3 ${layout === "roomy" ? "hidden" : ""}`}
+					>
 						<h2 className="font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
 							// What's new
 						</h2>
@@ -819,7 +984,9 @@ export function WhatsNewSection({
 							</a>
 						)}
 					</div>
-					{layout === "focus" ? (
+					{layout === "roomy" ? (
+						<RoomyLayout now={now} />
+					) : layout === "focus" ? (
 						<FocusLayout now={now} />
 					) : (
 						<div
