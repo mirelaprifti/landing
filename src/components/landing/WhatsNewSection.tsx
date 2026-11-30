@@ -30,8 +30,8 @@ const NEW_DAYS = 7;
 
 /* ─── Color ───────────────────────────────────────────────────────────────
  * Each kind of news keeps the hue the blog already gives its tag (TAG_COLORS):
- * releases green, Module of the Week teal. The community takes blue
- * (the blog's TypeScript hue; no purple here).
+ * Module of the Week teal. The community takes blue (the blog's TypeScript
+ * hue). Releases are ink: no green, no purple here.
  * Events take amber. How much color shows is the tone:
  *   mono  – none (the quiet baseline)
  *   keyed – colored kind labels, markers, and syntax
@@ -52,9 +52,9 @@ type Accent = {
 };
 const ACCENTS = {
 	release: {
-		text: "text-green-700 dark:text-green-400",
-		rgb: "34,197,94",
-		tile: "bg-green-500/15 text-green-700 dark:text-green-300",
+		text: "text-zinc-900 dark:text-white",
+		rgb: "255,255,255",
+		tile: "bg-zinc-900/[0.06] text-zinc-900 dark:bg-white/10 dark:text-white",
 	},
 	module: {
 		text: "text-teal-700 dark:text-teal-300",
@@ -223,7 +223,7 @@ function Code({ code }: { code: string }) {
 					);
 				if (t.startsWith('"') || t.startsWith("`"))
 					return (
-						<span key={i} className="text-green-700 dark:text-green-300">
+						<span key={i} className="text-amber-700 dark:text-amber-200">
 							{t}
 						</span>
 					);
@@ -270,7 +270,7 @@ function CodeWindow({ code, file }: { code: string; file: string }) {
 				{file}
 			</div>
 			<pre
-				className={`p-3 font-mono text-[0.6875rem] leading-[1.6] whitespace-pre ${bold ? "text-zinc-300 [&_.text-green-700]:text-green-300 [&_.text-teal-700]:text-teal-300 [&_.text-blue-700]:text-blue-300" : "text-zinc-600 dark:text-zinc-400"}`}
+				className={`p-3 font-mono text-[0.6875rem] leading-[1.6] whitespace-pre ${bold ? "text-zinc-300 [&_.text-amber-700]:text-amber-200 [&_.text-teal-700]:text-teal-300 [&_.text-blue-700]:text-blue-300" : "text-zinc-600 dark:text-zinc-400"}`}
 			>
 				<Code code={code} />
 			</pre>
@@ -593,30 +593,223 @@ function EcosystemColumn({ now }: { now: number }) {
 	);
 }
 
+/* ─── Focused layout ──────────────────────────────────────────────────────
+ * One thing to look at first: the biggest news, with what people already
+ * built on it as proof. Under it, one quiet row of three small items.
+ */
+
+function Badge({ accent, children }: { accent: Accent; children: string }) {
+	return (
+		<span className={`min-w-0 truncate px-1.5 py-0.5 ${accent.tile}`}>
+			{children}
+		</span>
+	);
+}
+
+function FocusLead({ post, now }: { post: BlogPost; now: number }) {
+	const href = getPostUrl(post);
+	const version = post.title.replace(/^Effect\s+/, "");
+	const kind = /\d/.test(version) ? `Release · ${version}` : "New library";
+	return (
+		<div className={`lg:col-span-3 ${LEAD_BG}`}>
+			<a
+				href={href}
+				{...externalProps(href)}
+				className={`block px-6 pt-6 pb-5 ${HOVER} ${FOCUS}`}
+			>
+				<span
+					className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
+				>
+					<Badge accent={ACCENTS.release}>{kind}</Badge>
+					<span className="shrink-0">
+						{relative(Date.parse(post.date), now)}
+					</span>
+				</span>
+				<span className={`mt-4 block ${CARD_TITLE}`}>
+					{post.headline ?? post.title}
+				</span>
+				<span className={`block max-w-2xl ${CARD_BODY}`}>{post.excerpt}</span>
+			</a>
+			{/* Proof: what the community built on it in its first week */}
+			{post.builds && (
+				<div
+					className={`flex flex-wrap items-center gap-x-6 gap-y-2 border-t px-6 py-3 ${LINE}`}
+				>
+					<span className={MICRO}>Already built on it</span>
+					{post.builds.map((b) => (
+						<a
+							key={b.url}
+							href={b.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="group inline-flex items-center gap-1 text-sm text-zinc-700 transition-colors hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+						>
+							{b.title}
+							<span className="text-zinc-500">· {b.by}</span>
+							<Icon
+								name="arrow-up-right"
+								aria-hidden="true"
+								className="text-xs text-zinc-400 group-hover:text-zinc-900 dark:text-zinc-600 dark:group-hover:text-white"
+							/>
+						</a>
+					))}
+				</div>
+			)}
+		</div>
+	);
+}
+
+/** One small item in the bottom row: badge, title, one line. */
+function FocusCell({
+	badge,
+	accent,
+	when,
+	title,
+	line,
+	href,
+	mono,
+}: {
+	badge: string;
+	accent: Accent;
+	when?: string;
+	title: string;
+	line: string;
+	href: string;
+	mono?: boolean;
+}) {
+	return (
+		<a
+			href={href}
+			{...externalProps(href)}
+			className={`block min-w-0 p-6 ${PANEL_BG} ${HOVER} ${FOCUS}`}
+		>
+			<span
+				className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
+			>
+				<Badge accent={accent}>{badge}</Badge>
+				{when && <span className="shrink-0">{when}</span>}
+			</span>
+			<span className={`mt-4 block truncate ${SMALL_HEADING}`}>{title}</span>
+			<span
+				className={`block truncate ${CARD_BODY} ${mono ? "font-mono" : ""}`}
+			>
+				{line}
+			</span>
+		</a>
+	);
+}
+
+function FocusLayout({ now }: { now: number }) {
+	const published = (p: BlogPost) => Date.parse(p.date) <= now;
+	const lead = BLOG_POSTS.filter(
+		(p) => p.tags.includes("Release") && published(p),
+	).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0];
+	const module = MODULES.find(published);
+	const patch = STATS.find((s) => s.label === "Latest patch");
+	const event = EVENTS.filter((e) => Date.parse(e.ends) > now).sort(
+		(a, b) => Date.parse(a.starts) - Date.parse(b.starts),
+	)[0];
+
+	return (
+		<div
+			className={`grid grid-cols-1 gap-px border border-zinc-300 sm:grid-cols-3 dark:border-[#303034] ${LINE_FILL}`}
+		>
+			{lead && (
+				<div className="grid sm:col-span-3">
+					<FocusLead post={lead} now={now} />
+				</div>
+			)}
+			{patch && (
+				<FocusCell
+					badge="Latest patch"
+					accent={ACCENTS.community}
+					title={`Effect ${patch.value}`}
+					line={patch.note ?? ""}
+					href={patch.href}
+				/>
+			)}
+			{module && (
+				<FocusCell
+					badge={`Module of the Week · ${String(entryOf(module)).padStart(2, "0")}`}
+					accent={ACCENTS.module}
+					title={module.headline ?? moduleTitle(module)}
+					line={module.packageName ?? ""}
+					href={getAssetPath(MOTW_URL)}
+					mono
+				/>
+			)}
+			{event && (
+				<FocusCell
+					badge="Next event"
+					accent={ACCENTS.event}
+					when={relative(Date.parse(event.starts), now)}
+					title={event.title}
+					line={[event.date, event.place.split(",")[0], event.status]
+						.filter(Boolean)
+						.join(" · ")}
+					href={eventHref(event)}
+				/>
+			)}
+		</div>
+	);
+}
+
 /* ─── Section ───────────────────────────────────────────────────────────── */
 
 /**
  * What's new: split by where it happened. The library on the left, the
  * ecosystem on the right.
  */
-export function WhatsNewSection({ tone = "mono" }: { tone?: Tone }) {
+export type Layout = "split" | "focus";
+
+export function WhatsNewSection({
+	tone = "mono",
+	layout = "split",
+}: {
+	tone?: Tone;
+	layout?: Layout;
+}) {
 	const now = Date.now();
+	const issue = BLOG_POSTS.filter(
+		(p) => p.tags.includes("This Week In Effect") && Date.parse(p.date) <= now,
+	).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0];
 	// Sits straight under the hero (no divider), whose own bottom padding
 	// already opens the gap: together they match the page rhythm
 	return (
 		<ToneContext.Provider value={tone}>
 			<section className="relative w-full pt-12 pb-24 md:pt-16">
 				<div className="mx-auto w-full max-w-[73.75rem] px-4">
-					{/* Small label (styleguide eyebrow) so the panel leads; still the h2 */}
-					<h2 className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
-						// What's new
-					</h2>
-					<div
-						className={`grid grid-cols-1 gap-px overflow-hidden border border-zinc-300 lg:grid-cols-2 dark:border-[#303034] ${LINE_FILL}`}
-					>
-						<CoreColumn now={now} />
-						<EcosystemColumn now={now} />
+					{/* Eyebrow (styleguide); the focused layout credits its source beside it */}
+					<div className="mb-3 flex items-baseline justify-between gap-3">
+						<h2 className="font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
+							// What's new
+						</h2>
+						{layout === "focus" && issue && (
+							<a
+								href={getPostUrl(issue)}
+								target="_blank"
+								rel="noopener noreferrer"
+								className={`${MICRO} ${LINK_MICRO} max-sm:hidden`}
+							>
+								From {issue.title}
+								<Icon
+									name="arrow-up-right"
+									aria-hidden="true"
+									className="text-xs"
+								/>
+							</a>
+						)}
 					</div>
+					{layout === "focus" ? (
+						<FocusLayout now={now} />
+					) : (
+						<div
+							className={`grid grid-cols-1 gap-px overflow-hidden border border-zinc-300 lg:grid-cols-2 dark:border-[#303034] ${LINE_FILL}`}
+						>
+							<CoreColumn now={now} />
+							<EcosystemColumn now={now} />
+						</div>
+					)}
 				</div>
 			</section>
 		</ToneContext.Provider>

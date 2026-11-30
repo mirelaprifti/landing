@@ -48,6 +48,8 @@ export interface BlogPost {
 	community?: CommunityPick[];
 	/** Where the post lives when it isn't an effect.website blog post. */
 	url?: string;
+	/** Things people already built on it (launches), as proof it matters. */
+	builds?: { title: string; by: string; url: string }[];
 }
 
 /**
@@ -170,6 +172,29 @@ export const BLOG_POSTS: BlogPost[] = [
 		authors: [],
 		url: "https://ui.effect.website/",
 		headline: "Effect UI: frontends on the Elm Architecture",
+		// From This Week in Effect #146, Community Highlights
+		builds: [
+			{
+				title: "Native mobile views",
+				by: "Nathan Walker",
+				url: "https://twitter.com/wwwalkerrun/status/2126392481482956972",
+			},
+			{
+				title: "SwiftUI controls",
+				by: "Tanvesh Sarve",
+				url: "https://twitter.com/Sarve___tanvesh/status/2126704115439055308",
+			},
+			{
+				title: "A video engine",
+				by: "Federico Minaya",
+				url: "https://twitter.com/fedeminaya/status/2127242291026780437",
+			},
+			{
+				title: "An OBS stream switcher",
+				by: "Devin Jameson",
+				url: "https://github.com/devinjameson/stream-switcher",
+			},
+		],
 		highlights: [
 			"Elm Architecture",
 			"Carries on from Foldkit",

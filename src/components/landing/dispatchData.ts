@@ -113,6 +113,7 @@ export const STATS = [
 		// TWiE #146, Nov 30 2026
 		value: "4.1.7",
 		label: "Latest patch",
+		note: "Bounded OTLP export, a smaller runtime",
 		href: "https://github.com/Effect-TS/effect/releases",
 	},
 	{
