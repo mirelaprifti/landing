@@ -374,9 +374,7 @@ function ModuleBlock({ module }: { module: BlogPost }) {
 			<span className="flex items-center gap-3">
 				<Meta kind="Module of the Week" accent={accent} />
 				{module.packageName && (
-					<span
-						className={`truncate font-mono text-xs ${tone === "bold" ? accent.text : "text-zinc-500 dark:text-zinc-400"}`}
-					>
+					<span className="truncate font-mono text-xs text-zinc-500 dark:text-zinc-400">
 						{module.packageName}
 					</span>
 				)}
