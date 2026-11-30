@@ -61,10 +61,23 @@ export const EVENTS: Event[] = [
 		date: "Dec 9–11",
 		place: "Livorno, Italy",
 		status: "Sold out",
+		// TWiE #146: Warp sponsors; Kyle Mistele, Joel Hooks, Julia Ortiz join
+		detail: "Warp sponsors; three new speakers",
 		starts: "2026-12-09",
 		ends: "2026-12-12",
 		href: "/effect-days",
 		image: "/assets/effect-days/ed-25-3.png",
+	},
+	{
+		title: "Effect Berlin #4",
+		date: "Dec 16",
+		place: "Berlin, Germany",
+		starts: "2026-12-16",
+		ends: "2026-12-17",
+		href: "https://luma.com/wk09nldi",
+		detail: "At the acemate office",
+		image:
+			"https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=2,background=white,quality=75,width=96,height=96/event-social/su/dc858efb-8937-4adc-bfd2-f039f023c434.png",
 	},
 ];
 
@@ -97,8 +110,8 @@ export const eventHref = (e: Event) =>
  */
 export const STATS = [
 	{
-		// TWiE #144, Nov 16 2026
-		value: "4.1.4",
+		// TWiE #146, Nov 30 2026
+		value: "4.1.7",
 		label: "Latest patch",
 		href: "https://github.com/Effect-TS/effect/releases",
 	},
@@ -129,8 +142,8 @@ const COMMUNITY_SLOTS = 6;
 const COMMUNITY_DAYS = 31;
 
 /**
- * Community work from the past month of This Week in Effect: top picks
- * first, then newest issue first. External links, called out as such.
+ * Community work from the past month of This Week in Effect: newest issue
+ * first, its top picks leading. External links, called out as such.
  */
 export function communityPicks(now: number) {
 	return BLOG_POSTS.filter(
@@ -145,7 +158,7 @@ export function communityPicks(now: number) {
 		)
 		.sort(
 			(a, b) =>
-				Number(!!b.pick.top) - Number(!!a.pick.top) || a.order - b.order,
+				a.order - b.order || Number(!!b.pick.top) - Number(!!a.pick.top),
 		)
 		.slice(0, COMMUNITY_SLOTS);
 }

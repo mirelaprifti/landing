@@ -155,16 +155,15 @@ function CodeWindow({ code, file }: { code: string; file: string }) {
 
 function ReleaseBlock({ release, now }: { release: BlogPost; now: number }) {
 	const version = release.title.replace(/^Effect\s+/, "");
+	// A version number is a release; a new library (Effect UI) is a launch
+	const kind = /\d/.test(version) ? `Release · ${version}` : "New library";
 	return (
 		<a
 			href={getPostUrl(release)}
+			{...externalProps(getPostUrl(release))}
 			className={`block p-6 ${LEAD_BG} ${HOVER} ${FOCUS}`}
 		>
-			<Meta
-				kind={`Release · ${version}`}
-				date={Date.parse(release.date)}
-				now={now}
-			/>
+			<Meta kind={kind} date={Date.parse(release.date)} now={now} />
 			<span className={`mt-3 block ${CARD_TITLE}`}>
 				{release.headline ?? `${release.title} is out`}
 			</span>

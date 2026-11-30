@@ -46,6 +46,8 @@ export interface BlogPost {
 	 * from the issue's "Community Highlights"; the homepage shows the top few.
 	 */
 	community?: CommunityPick[];
+	/** Where the post lives when it isn't an effect.website blog post. */
+	url?: string;
 }
 
 /**
@@ -57,6 +59,7 @@ export interface BlogPost {
  * - All other posts link to effect.website using the slug directly.
  */
 export function getPostUrl(post: BlogPost): string {
+	if (post.url) return post.url;
 	if (post.hasLocalContent) {
 		return `/blog/${post.slug}`;
 	}
@@ -157,6 +160,24 @@ export const BLOG_POSTS: BlogPost[] = [
 		hasLocalContent: true,
 	},
 	{
+		slug: "effect-ui",
+		title: "Effect UI",
+		excerpt:
+			"A frontend library built on Effect and the Elm Architecture, carrying on from Foldkit.",
+		date: "Nov 26, 2026",
+		readingTime: "",
+		tags: ["Release", "Effect"],
+		authors: [],
+		url: "https://ui.effect.website/",
+		headline: "Effect UI: frontends on the Elm Architecture",
+		highlights: [
+			"Elm Architecture",
+			"Carries on from Foldkit",
+			"Built-in devtools",
+			"Foldkit migration guide soon",
+		],
+	},
+	{
 		slug: "releases/effect/41",
 		title: "Effect 4.1",
 		excerpt:
@@ -189,6 +210,26 @@ Glob.match(sources, "src/.cache/index.ts") // => false`,
 		tags: ["Release", "Effect"],
 		authors: [],
 		highlights: ["Dependency-free core", "Long-term support"],
+	},
+	{
+		slug: "module-of-the-week/event-log",
+		title: "Module of the Week - EventLog",
+		excerpt:
+			"Offline-first sync with effect/eventlog: typed event journals, encrypted remotes, and conflict resolution per event or per field.",
+		date: "Nov 23, 2026",
+		readingTime: "",
+		tags: ["Module of the Week"],
+		authors: [AUTHORS.maxwell],
+		packageName: "effect/eventlog",
+		video: { youtubeId: "mZENB_CjK5M", duration: "" },
+		headline: "Offline-first sync with EventLog",
+		snippet: `import { EventGroup } from "effect/eventlog"
+
+export const VaultEvents = EventGroup.empty
+  .add({
+    tag: "IdeaLogged",
+    // Events with the same primaryKey belong to the same vault entry
+    primaryKey: (payload) => payload.slug,`,
 	},
 	{
 		slug: "module-of-the-week/cluster-workflow",
@@ -279,6 +320,76 @@ const joke = yield* Activity.make({
 		authors: [],
 		packageName: "effect/unstable/persistence",
 		video: { youtubeId: "Fzmdn4wWGpU", duration: "38:54" },
+	},
+	{
+		slug: "this-week-in-effect-146",
+		title: "This Week in Effect #146",
+		excerpt:
+			"Effect UI launches, carrying on from Foldkit. Plus Effect 4.1.6 and 4.1.7, Module of the Week on EventLog, and three new Effect Days speakers.",
+		date: "Nov 30, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+		highlights: [
+			"Effect UI launches",
+			"Effect 4.1.6 and 4.1.7 ship",
+			"Module of the Week: EventLog",
+			"Kyle Mistele, Joel Hooks and Julia Ortiz join Effect Days",
+			"Warp sponsors Effect Days",
+		],
+		headline: "Effect UI launches",
+		community: [
+			{
+				title: "Chad",
+				image: "https://github.com/tim-smart.png?size=96",
+				by: "Tim Smart",
+				kind: "Tool",
+				url: "https://github.com/tim-smart/chad",
+				note: "A Discord assistant that writes its own missing features",
+				top: true,
+			},
+			{
+				title: "nativescript-effect-ui",
+				image: "https://github.com/NathanWalker.png?size=96",
+				by: "Nathan Walker",
+				kind: "Library",
+				url: "https://twitter.com/wwwalkerrun/status/2126392481482956972",
+				note: "Effect UI views on native mobile and desktop",
+				top: true,
+			},
+			{
+				title: "EffectViz 4.0",
+				image: "https://github.com/topheman.png?size=96",
+				by: "topheman",
+				kind: "Tool",
+				url: "https://github.com/topheman/effect-viz/releases/tag/v4.0.0",
+				note: "The Effect runtime visualizer, now on Effect 4",
+			},
+			{
+				title: "Qadi",
+				image: "https://github.com/leaderiop.png?size=96",
+				by: "leaderiop",
+				kind: "Library",
+				url: "https://github.com/leaderiop/qadi",
+				note: "Effect-native authorization for TypeScript",
+			},
+			{
+				title: "stream-switcher",
+				image: "https://github.com/devinjameson.png?size=96",
+				by: "Devin Jameson",
+				kind: "Tool",
+				url: "https://github.com/devinjameson/stream-switcher",
+				note: "An OBS stream switcher built in Effect UI",
+			},
+			{
+				title: "sszvis MCP server",
+				image: "https://github.com/StatistikStadtZuerich.png?size=96",
+				by: "StatistikStadtZuerich",
+				kind: "Tool",
+				url: "https://github.com/StatistikStadtZuerich/sszvis/tree/master/apps/mcp-server",
+				note: "A prototype MCP server built on McpServer",
+			},
+		],
 	},
 	{
 		slug: "this-week-in-effect-144",
