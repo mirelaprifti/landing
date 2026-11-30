@@ -432,8 +432,7 @@ function PickRow({ pick }: { pick: CommunityPick }) {
 	);
 }
 
-/** The event's banner, cropped square. A wide banner keeps its left side
- *  (where the title is), nudged in so the photo beside it doesn't peek in. */
+/** The event's banner: a square poster, shown whole. */
 function EventBanner({
 	event,
 	className = "w-full",
@@ -442,17 +441,11 @@ function EventBanner({
 	className?: string;
 }) {
 	const src = isExternal(event.image) ? event.image : getAssetPath(event.image);
-	const left = event.imageFocus === "left";
 	return (
 		<span
 			className={`block aspect-square shrink-0 overflow-hidden border border-zinc-200 dark:border-zinc-800 ${className}`}
 		>
-			<img
-				src={src}
-				alt=""
-				loading="lazy"
-				className={`size-full object-cover ${left ? "origin-left scale-[1.04] object-left" : ""}`}
-			/>
+			<img src={src} alt="" loading="lazy" className="size-full object-cover" />
 		</span>
 	);
 }

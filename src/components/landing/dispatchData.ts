@@ -29,8 +29,6 @@ export type Event = {
 	image: string;
 	/** The image is a mark, not a photo: inset it on white, like a Luma cover. */
 	logo?: boolean;
-	/** Where a wide banner keeps its title when cropped square. */
-	imageFocus?: "left";
 	/** One line on what's happening, for when the event is the top story. */
 	detail?: string;
 };
@@ -68,10 +66,9 @@ export const EVENTS: Event[] = [
 		starts: "2026-12-09",
 		ends: "2026-12-12",
 		href: "/effect-days",
-		// The official banner (effect.website/og/effect-days.png): Effect Days
-		// isn't a Luma event. Cropped square from the left, it keeps the title.
-		image: "/assets/effect-days/effect-days-banner.png",
-		imageFocus: "left",
+		// The sold-out poster (square, like the Luma covers): Effect Days isn't
+		// a Luma event, so it has no cover there
+		image: "/assets/test-logos/ed-26-soldout.png",
 	},
 	{
 		title: "Effect Berlin #4",
