@@ -374,13 +374,26 @@ function ModuleBlock({ module }: { module: BlogPost }) {
 				{module.headline ?? moduleTitle(module)}
 				<Icon name="arrow-right" aria-hidden="true" className="text-xs" />
 			</a>
-			{module.packageName && (
-				<span
-					className={`block truncate font-mono ${CARD_BODY} ${tone === "bold" ? accent.text : ""}`}
-				>
-					{module.packageName}
-				</span>
-			)}
+			{/* The post's own description, then who wrote it and the package */}
+			<p className={CARD_BODY}>{module.excerpt}</p>
+			<span className={`mt-2 flex flex-wrap items-center gap-x-2 ${CARD_BODY}`}>
+				{module.authors[0] && (
+					<span>
+						by{" "}
+						<span className="text-zinc-900 dark:text-white">
+							{module.authors[0].name}
+						</span>
+					</span>
+				)}
+				{module.authors[0] && module.packageName && (
+					<span aria-hidden="true">·</span>
+				)}
+				{module.packageName && (
+					<span className={`font-mono ${tone === "bold" ? accent.text : ""}`}>
+						{module.packageName}
+					</span>
+				)}
+			</span>
 			{Demo ? (
 				<div className="mt-5 flex flex-1 flex-col">
 					<Demo />

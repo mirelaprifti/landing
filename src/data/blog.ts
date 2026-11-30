@@ -238,7 +238,7 @@ Glob.match(sources, "src/.cache/index.ts") // => false`,
 		slug: "module-of-the-week/event-log",
 		title: "Module of the Week - EventLog",
 		excerpt:
-			"Offline-first sync with effect/eventlog: typed event journals, encrypted remotes, and conflict resolution per event or per field.",
+			"Record typed events on each device, sync them through an end-to-end encrypted server, and settle conflicting edits per event or per field.",
 		date: "Nov 23, 2026",
 		readingTime: "",
 		tags: ["Module of the Week"],
