@@ -364,7 +364,17 @@ function ModuleBlock({ module }: { module: BlogPost }) {
 			className="flex flex-1 flex-col p-6"
 			style={wash(tone, accent, "block")}
 		>
-			<Meta kind="Module of the Week" accent={accent} />
+			{/* Eyebrow: the series, then the package it covers */}
+			<span className="flex items-center gap-3">
+				<Meta kind="Module of the Week" accent={accent} />
+				{module.packageName && (
+					<span
+						className={`truncate font-mono text-xs ${tone === "bold" ? accent.text : "text-zinc-500 dark:text-zinc-400"}`}
+					>
+						{module.packageName}
+					</span>
+				)}
+			</span>
 			<a
 				href={getAssetPath(MOTW_URL)}
 				className={`mt-3 inline-flex items-center gap-1.5 self-start transition-colors hover:text-zinc-600 dark:hover:text-zinc-300 ${SMALL_HEADING} ${FOCUS}`}
@@ -372,26 +382,16 @@ function ModuleBlock({ module }: { module: BlogPost }) {
 				{module.headline ?? moduleTitle(module)}
 				<Icon name="arrow-right" aria-hidden="true" className="text-xs" />
 			</a>
-			{/* The post's own description, then who wrote it and the package */}
+			{/* The post's own description, then who wrote it */}
 			<p className={CARD_BODY}>{module.excerpt}</p>
-			<span className={`mt-2 flex flex-wrap items-center gap-x-2 ${CARD_BODY}`}>
-				{module.authors[0] && (
-					<span>
-						by{" "}
-						<span className="text-zinc-900 dark:text-white">
-							{module.authors[0].name}
-						</span>
+			{module.authors[0] && (
+				<span className={`mt-2 block ${CARD_BODY}`}>
+					by{" "}
+					<span className="text-zinc-900 dark:text-white">
+						{module.authors[0].name}
 					</span>
-				)}
-				{module.authors[0] && module.packageName && (
-					<span aria-hidden="true">·</span>
-				)}
-				{module.packageName && (
-					<span className={`font-mono ${tone === "bold" ? accent.text : ""}`}>
-						{module.packageName}
-					</span>
-				)}
-			</span>
+				</span>
+			)}
 			{Demo ? (
 				<div className="mt-5 flex flex-1 flex-col">
 					<Demo />
