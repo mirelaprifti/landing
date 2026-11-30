@@ -29,6 +29,8 @@ export type Event = {
 	image: string;
 	/** The image is a mark, not a photo: inset it on white, like a Luma cover. */
 	logo?: boolean;
+	/** Where a wide banner keeps its title when cropped square. */
+	imageFocus?: "left";
 	/** One line on what's happening, for when the event is the top story. */
 	detail?: string;
 };
@@ -66,7 +68,10 @@ export const EVENTS: Event[] = [
 		starts: "2026-12-09",
 		ends: "2026-12-12",
 		href: "/effect-days",
-		image: "/assets/effect-days/ed-25-3.png",
+		// The official banner (effect.website/og/effect-days.png): Effect Days
+		// isn't a Luma event. Cropped square from the left, it keeps the title.
+		image: "/assets/effect-days/effect-days-banner.png",
+		imageFocus: "left",
 	},
 	{
 		title: "Effect Berlin #4",
@@ -77,7 +82,8 @@ export const EVENTS: Event[] = [
 		href: "https://luma.com/wk09nldi",
 		detail: "At the acemate office",
 		image:
-			"https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=2,background=white,quality=75,width=96,height=96/event-social/su/dc858efb-8937-4adc-bfd2-f039f023c434.png",
+			// The meetup's own Luma cover (square poster), not Luma's share card
+			"https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=2,quality=75,width=400,height=400/uploads/t3/5a6d11e2-ca36-4556-af4a-ddd0b1c22ce3.png",
 	},
 ];
 

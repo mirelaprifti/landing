@@ -14,7 +14,6 @@ import {
 	EVENTS,
 	eventHref,
 	LUMA_URL,
-	relative,
 	STATS,
 } from "./dispatchData";
 import { entryOf, MODULES, MOTW_URL, moduleTitle } from "./moduleOfTheWeek";
@@ -26,7 +25,6 @@ import { entryOf, MODULES, MOTW_URL, moduleTitle } from "./moduleOfTheWeek";
  * events. Neither column repeats the other.
  */
 const EVENT_LEAD_DAYS = 60;
-const NEW_DAYS = 7;
 
 /* ─── Color ───────────────────────────────────────────────────────────────
  * Each kind of news keeps the hue the blog already gives its tag (TAG_COLORS):
@@ -145,24 +143,11 @@ function Header({
 	);
 }
 
-/** Kind on the left (a badge in its hue when colored), freshness right. */
-function Meta({
-	kind,
-	accent,
-	date,
-	now,
-}: {
-	kind: string;
-	accent: Accent;
-	date: number;
-	now: number;
-}) {
+/** The kind of news: a badge in its hue (bold), colored text, or plain. */
+function Meta({ kind, accent }: { kind: string; accent: Accent }) {
 	const tone = useTone();
-	const fresh = now - date <= NEW_DAYS * DAY;
 	return (
-		<span
-			className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
-		>
+		<span className={`flex items-center tabular-nums ${MICRO}`}>
 			{tone === "bold" ? (
 				<span className={`min-w-0 truncate px-1.5 py-0.5 ${accent.tile}`}>
 					{kind}
@@ -174,9 +159,6 @@ function Meta({
 					{kind}
 				</span>
 			)}
-			<span className={`shrink-0 ${fresh ? INK : ""}`}>
-				{relative(date, now)}
-			</span>
 		</span>
 	);
 }
@@ -263,7 +245,9 @@ function CodeWindow({ code, file }: { code: string; file: string }) {
 		? "from-zinc-950 dark:from-black"
 		: "from-zinc-50 dark:from-zinc-900";
 	return (
-		<div className={`relative h-36 overflow-hidden border ${surface}`}>
+		<div
+			className={`relative min-h-36 flex-1 overflow-hidden border ${surface}`}
+		>
 			<div
 				className={`flex items-center gap-2 border-b px-3 py-1 font-mono text-[0.6875rem] text-zinc-500 ${bold ? "border-zinc-800" : "border-zinc-200 dark:border-zinc-800"}`}
 			>
@@ -294,7 +278,7 @@ function CodeWindow({ code, file }: { code: string; file: string }) {
 
 /* ─── In Effect ─────────────────────────────────────────────────────────── */
 
-function ReleaseBlock({ release, now }: { release: BlogPost; now: number }) {
+function ReleaseBlock({ release }: { release: BlogPost }) {
 	const tone = useTone();
 	const accent = ACCENTS.release;
 	const version = release.title.replace(/^Effect\s+/, "");
@@ -307,12 +291,7 @@ function ReleaseBlock({ release, now }: { release: BlogPost; now: number }) {
 			className={`block p-6 ${LEAD_BG} ${HOVER} ${FOCUS}`}
 			style={wash(tone, accent, "lead")}
 		>
-			<Meta
-				kind={kind}
-				accent={accent}
-				date={Date.parse(release.date)}
-				now={now}
-			/>
+			<Meta kind={kind} accent={accent} />
 			<span className={`mt-3 block ${CARD_TITLE}`}>
 				{release.headline ?? `${release.title} is out`}
 			</span>
@@ -355,7 +334,7 @@ function ReleaseBlock({ release, now }: { release: BlogPost; now: number }) {
 	);
 }
 
-function ModuleBlock({ module, now }: { module: BlogPost; now: number }) {
+function ModuleBlock({ module }: { module: BlogPost }) {
 	const tone = useTone();
 	const accent = ACCENTS.module;
 	const n = String(entryOf(module)).padStart(2, "0");
@@ -368,12 +347,7 @@ function ModuleBlock({ module, now }: { module: BlogPost; now: number }) {
 			className={`flex flex-1 flex-col p-6 ${HOVER} ${FOCUS}`}
 			style={wash(tone, accent, "block")}
 		>
-			<Meta
-				kind={`Module of the Week · ${n}`}
-				accent={accent}
-				date={Date.parse(module.date)}
-				now={now}
-			/>
+			<Meta kind={`Module of the Week · ${n}`} accent={accent} />
 			<span className={`mt-3 block ${SMALL_HEADING}`}>
 				{module.headline ?? moduleTitle(module)}
 			</span>
@@ -385,7 +359,7 @@ function ModuleBlock({ module, now }: { module: BlogPost; now: number }) {
 				</span>
 			)}
 			{module.snippet && (
-				<span className="mt-4 block">
+				<span className="mt-4 flex flex-1 flex-col">
 					<CodeWindow code={module.snippet} file={file} />
 				</span>
 			)}
@@ -418,8 +392,8 @@ function CoreColumn({ now }: { now: number }) {
 				}
 			/>
 			<div className={`flex flex-1 flex-col ${DIVIDE}`}>
-				{release && <ReleaseBlock release={release} now={now} />}
-				{module && <ModuleBlock module={module} now={now} />}
+				{release && <ReleaseBlock release={release} />}
+				{module && <ModuleBlock module={module} />}
 			</div>
 		</div>
 	);
@@ -437,15 +411,6 @@ function PickRow({ pick }: { pick: CommunityPick }) {
 				rel="noopener noreferrer"
 				className={`group flex min-w-0 flex-1 items-center gap-4 px-6 py-4 ${HOVER} ${FOCUS}`}
 			>
-				{/* The creator's avatar, square like the event covers, in its own colours */}
-				{pick.image && (
-					<img
-						src={pick.image}
-						alt=""
-						loading="lazy"
-						className={`size-10 shrink-0 border object-cover ${LINE}`}
-					/>
-				)}
 				<span className="min-w-0 flex-1">
 					<span className={`block truncate ${SMALL_HEADING}`}>
 						{pick.title}
@@ -467,61 +432,55 @@ function PickRow({ pick }: { pick: CommunityPick }) {
 	);
 }
 
-const MONTH = /^([A-Za-z]{3})\s+(.+)$/;
-
-function EventRow({ event, now }: { event: Event; now: number }) {
-	const tone = useTone();
-	const accent = ACCENTS.event;
-	const external = isExternal(event.href);
-	const [, month, days] = event.date.match(MONTH) ?? [, "", event.date];
+/** The event's banner, cropped square. A wide banner keeps its left side
+ *  (where the title is), nudged in so the photo beside it doesn't peek in. */
+function EventBanner({
+	event,
+	className = "w-full",
+}: {
+	event: Event;
+	className?: string;
+}) {
+	const src = isExternal(event.image) ? event.image : getAssetPath(event.image);
+	const left = event.imageFocus === "left";
 	return (
-		<li className="flex">
+		<span
+			className={`block aspect-square shrink-0 overflow-hidden border border-zinc-200 dark:border-zinc-800 ${className}`}
+		>
+			<img
+				src={src}
+				alt=""
+				loading="lazy"
+				className={`size-full object-cover ${left ? "origin-left scale-[1.04] object-left" : ""}`}
+			/>
+		</span>
+	);
+}
+
+/** One upcoming event, shown with its own banner (the Luma cover, or the
+ *  event's official banner when it isn't on Luma). The banner carries the
+ *  name and date; the caption repeats them for scanning and screen readers. */
+function EventCard({ event }: { event: Event }) {
+	const tone = useTone();
+	return (
+		<li className={`flex min-w-0 ${PANEL_BG}`}>
 			<a
 				href={eventHref(event)}
 				{...externalProps(event.href)}
-				className={`flex min-w-0 flex-1 items-center gap-4 px-6 py-4 ${HOVER} ${FOCUS}`}
+				className={`flex min-w-0 flex-1 flex-col p-4 ${HOVER} ${FOCUS}`}
 			>
-				<img
-					src={external ? event.image : getAssetPath(event.image)}
-					alt=""
-					loading="lazy"
-					className={`size-10 shrink-0 border border-zinc-200 dark:border-zinc-800 ${
-						event.logo ? "bg-white object-contain p-2" : "object-cover"
-					}`}
-				/>
-				<span className="min-w-0 flex-1">
-					<span className={`block truncate ${SMALL_HEADING}`}>
-						{event.title}
-					</span>
-					<span className={`block truncate ${CARD_BODY}`}>
-						{event.place}
-						{event.status && (
-							<span className={tone === "mono" ? "" : accent.text}>
-								{` · ${event.status}`}
-							</span>
-						)}
-					</span>
+				<EventBanner event={event} />
+				<span className={`mt-3 block truncate ${SMALL_HEADING}`}>
+					{event.title}
 				</span>
-				{tone === "bold" ? (
-					// A small calendar tile in the event hue
-					<span
-						className={`flex w-16 shrink-0 flex-col items-center py-1.5 font-mono tabular-nums ${accent.tile}`}
-					>
-						<span className="text-[0.625rem] font-medium tracking-wider uppercase">
-							{month}
+				<span className={`block truncate ${CARD_BODY}`}>
+					{event.date} · {event.place.split(",")[0]}
+					{event.status && (
+						<span className={tone === "mono" ? "" : ACCENTS.event.text}>
+							{` · ${event.status}`}
 						</span>
-						<span className="text-sm font-semibold">{days}</span>
-					</span>
-				) : (
-					<span className={`shrink-0 text-right tabular-nums ${MICRO}`}>
-						<span className={`block ${tone === "mono" ? INK : accent.text}`}>
-							{event.date}
-						</span>
-						<span className="mt-1 block">
-							{relative(Date.parse(event.starts), now)}
-						</span>
-					</span>
-				)}
+					)}
+				</span>
 			</a>
 		</li>
 	);
@@ -582,9 +541,9 @@ function EcosystemColumn({ now }: { now: number }) {
 							}}
 						/>
 					</div>
-					<ul className={DIVIDE}>
+					<ul className={`grid grid-cols-2 gap-px ${LINE_FILL}`}>
 						{events.map((e) => (
-							<EventRow key={e.title} event={e} now={now} />
+							<EventCard key={e.title} event={e} />
 						))}
 					</ul>
 				</>
@@ -606,7 +565,7 @@ function Badge({ accent, children }: { accent: Accent; children: string }) {
 	);
 }
 
-function FocusLead({ post, now }: { post: BlogPost; now: number }) {
+function FocusLead({ post }: { post: BlogPost }) {
 	const href = getPostUrl(post);
 	const version = post.title.replace(/^Effect\s+/, "");
 	const kind = /\d/.test(version) ? `Release · ${version}` : "New library";
@@ -621,9 +580,6 @@ function FocusLead({ post, now }: { post: BlogPost; now: number }) {
 					className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
 				>
 					<Badge accent={ACCENTS.release}>{kind}</Badge>
-					<span className="shrink-0">
-						{relative(Date.parse(post.date), now)}
-					</span>
 				</span>
 				<span className={`mt-4 block ${CARD_TITLE}`}>
 					{post.headline ?? post.title}
@@ -663,38 +619,41 @@ function FocusLead({ post, now }: { post: BlogPost; now: number }) {
 function FocusCell({
 	badge,
 	accent,
-	when,
 	title,
 	line,
 	href,
 	mono,
+	image,
 }: {
 	badge: string;
 	accent: Accent;
-	when?: string;
 	title: string;
 	line: string;
 	href: string;
 	mono?: boolean;
+	/** A banner beside the text (events). */
+	image?: React.ReactNode;
 }) {
 	return (
 		<a
 			href={href}
 			{...externalProps(href)}
-			className={`block min-w-0 p-6 ${PANEL_BG} ${HOVER} ${FOCUS}`}
+			className={`flex min-w-0 items-start gap-4 p-6 ${PANEL_BG} ${HOVER} ${FOCUS}`}
 		>
-			<span
-				className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
-			>
-				<Badge accent={accent}>{badge}</Badge>
-				{when && <span className="shrink-0">{when}</span>}
+			<span className="min-w-0 flex-1">
+				<span
+					className={`flex items-center justify-between gap-3 tabular-nums ${MICRO}`}
+				>
+					<Badge accent={accent}>{badge}</Badge>
+				</span>
+				<span className={`mt-4 block truncate ${SMALL_HEADING}`}>{title}</span>
+				<span
+					className={`block truncate ${CARD_BODY} ${mono ? "font-mono" : ""}`}
+				>
+					{line}
+				</span>
 			</span>
-			<span className={`mt-4 block truncate ${SMALL_HEADING}`}>{title}</span>
-			<span
-				className={`block truncate ${CARD_BODY} ${mono ? "font-mono" : ""}`}
-			>
-				{line}
-			</span>
+			{image}
 		</a>
 	);
 }
@@ -716,7 +675,7 @@ function FocusLayout({ now }: { now: number }) {
 		>
 			{lead && (
 				<div className="grid sm:col-span-3">
-					<FocusLead post={lead} now={now} />
+					<FocusLead post={lead} />
 				</div>
 			)}
 			{patch && (
@@ -742,12 +701,12 @@ function FocusLayout({ now }: { now: number }) {
 				<FocusCell
 					badge="Next event"
 					accent={ACCENTS.event}
-					when={relative(Date.parse(event.starts), now)}
 					title={event.title}
 					line={[event.date, event.place.split(",")[0], event.status]
 						.filter(Boolean)
 						.join(" · ")}
 					href={eventHref(event)}
+					image={<EventBanner event={event} className="w-20" />}
 				/>
 			)}
 		</div>

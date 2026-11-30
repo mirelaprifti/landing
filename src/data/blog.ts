@@ -248,12 +248,22 @@ Glob.match(sources, "src/.cache/index.ts") // => false`,
 		packageName: "effect/eventlog",
 		video: { youtubeId: "mZENB_CjK5M", duration: "" },
 		headline: "Offline-first sync with EventLog",
-		snippet: `import { EventGroup } from "effect/eventlog"
+		snippet: `import { Schema } from "effect"
+import { EventGroup } from "effect/eventlog"
 
 export const VaultEvents = EventGroup.empty
   .add({
     tag: "IdeaLogged",
     // Events with the same primaryKey belong to the same vault entry
+    primaryKey: (payload) => payload.slug,
+    // Validates the payload and encodes it to bytes for storage and sync
+    payload: Schema.Struct({
+      slug: Schema.String,
+      pitch: Schema.String,
+    }),
+  })
+  .add({
+    tag: "NerdSniped",
     primaryKey: (payload) => payload.slug,`,
 	},
 	{
@@ -383,14 +393,6 @@ const joke = yield* Activity.make({
 				top: true,
 			},
 			{
-				title: "EffectViz 4.0",
-				image: "https://github.com/topheman.png?size=96",
-				by: "topheman",
-				kind: "Tool",
-				url: "https://github.com/topheman/effect-viz/releases/tag/v4.0.0",
-				note: "The Effect runtime visualizer, now on Effect 4",
-			},
-			{
 				title: "Qadi",
 				image: "https://github.com/leaderiop.png?size=96",
 				by: "leaderiop",
@@ -405,6 +407,14 @@ const joke = yield* Activity.make({
 				kind: "Tool",
 				url: "https://github.com/devinjameson/stream-switcher",
 				note: "An OBS stream switcher built in Effect UI",
+			},
+			{
+				title: "EffectViz 4.0",
+				image: "https://github.com/topheman.png?size=96",
+				by: "topheman",
+				kind: "Tool",
+				url: "https://github.com/topheman/effect-viz/releases/tag/v4.0.0",
+				note: "The Effect runtime visualizer, now on Effect 4",
 			},
 			{
 				title: "sszvis MCP server",
