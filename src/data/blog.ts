@@ -198,11 +198,7 @@ export const BLOG_POSTS: BlogPost[] = [
 				url: "https://github.com/devinjameson/stream-switcher",
 			},
 		],
-		highlights: [
-			"Carries on from Foldkit",
-			"Built-in devtools",
-			"Foldkit migration guide soon",
-		],
+		highlights: ["Built-in devtools", "Foldkit migration guide soon"],
 	},
 	{
 		slug: "releases/effect/41",

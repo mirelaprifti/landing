@@ -285,7 +285,7 @@ function LaunchLogo({ src }: { src: string }) {
 		<img
 			src={getAssetPath(src)}
 			alt=""
-			className="h-10 w-auto shrink-0 invert dark:invert-0"
+			className="h-8 w-auto shrink-0 invert dark:invert-0"
 		/>
 	);
 }
@@ -469,7 +469,7 @@ function PickRow({ pick }: { pick: CommunityPick }) {
 /** The event's banner: a square poster, shown whole. */
 function EventBanner({
 	event,
-	className = "w-full",
+	className = "w-full border border-zinc-200 dark:border-zinc-800",
 }: {
 	event: Event;
 	className?: string;
@@ -477,7 +477,7 @@ function EventBanner({
 	const src = isExternal(event.image) ? event.image : getAssetPath(event.image);
 	return (
 		<span
-			className={`block aspect-square shrink-0 overflow-hidden border border-zinc-200 dark:border-zinc-800 ${className}`}
+			className={`block aspect-square shrink-0 overflow-hidden ${className}`}
 		>
 			<img src={src} alt="" loading="lazy" className="size-full object-cover" />
 		</span>
@@ -488,25 +488,30 @@ function EventBanner({
  *  event's official banner when it isn't on Luma). The banner carries the
  *  name and date; the caption repeats them for scanning and screen readers. */
 function EventCard({ event }: { event: Event }) {
-	const tone = useTone();
 	return (
-		<li className={`flex min-w-0 ${PANEL_BG}`}>
+		// Inset in its cell, so the banners sit apart with room around them
+		<li className={`flex min-w-0 p-4 ${PANEL_BG}`}>
 			<a
 				href={eventHref(event)}
 				{...externalProps(event.href)}
-				className={`flex min-w-0 flex-1 flex-col p-4 ${HOVER} ${FOCUS}`}
+				className={`group relative block min-w-0 flex-1 self-start overflow-hidden border border-zinc-200 dark:border-zinc-800 ${FOCUS}`}
 			>
-				<EventBanner event={event} />
-				<span className={`mt-3 block truncate ${SMALL_HEADING}`}>
-					{event.title}
-				</span>
-				<span className={`block truncate ${CARD_BODY}`}>
-					{event.date} · {event.place.split(",")[0]}
-					{event.status && (
-						<span className={tone === "mono" ? "" : ACCENTS.event.text}>
-							{` · ${event.status}`}
-						</span>
-					)}
+				<EventBanner
+					event={event}
+					className="w-full transition-[filter] group-hover:brightness-110"
+				/>
+				{/* Details set into the foot of the banner, on the same scrim as the
+				    Effect Days speaker cards: dark in both themes, light ink */}
+				<span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/60 to-transparent p-3 pt-12 lg:p-4 lg:pt-16">
+					<span className="block truncate text-base leading-[1.1] font-semibold text-white lg:text-lg lg:leading-[1.1]">
+						{event.title}
+					</span>
+					<span className="mt-1 block truncate text-xs leading-normal text-zinc-300 lg:text-sm">
+						{event.date} · {event.place.split(",")[0]}
+						{event.status && (
+							<span className="text-amber-300">{` · ${event.status}`}</span>
+						)}
+					</span>
 				</span>
 			</a>
 		</li>
@@ -568,7 +573,7 @@ function EcosystemColumn({ now }: { now: number }) {
 							}}
 						/>
 					</div>
-					<ul className={`grid grid-cols-2 gap-px ${LINE_FILL}`}>
+					<ul className={`grid grid-cols-1 gap-px sm:grid-cols-2 ${LINE_FILL}`}>
 						{events.map((e) => (
 							<EventCard key={e.title} event={e} />
 						))}
@@ -736,7 +741,12 @@ function FocusLayout({ now }: { now: number }) {
 						.filter(Boolean)
 						.join(" · ")}
 					href={eventHref(event)}
-					image={<EventBanner event={event} className="w-20" />}
+					image={
+						<EventBanner
+							event={event}
+							className="w-20 border border-zinc-200 dark:border-zinc-800"
+						/>
+					}
 				/>
 			)}
 		</div>
