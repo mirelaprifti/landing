@@ -399,17 +399,19 @@ function EcosystemColumn({ now }: { now: number }) {
 /* ─── Section ───────────────────────────────────────────────────────────── */
 
 /**
- * The Effect Dispatch: what's new, split by where it happened. The library
+ * What's new: split by where it happened. The library
  * on the left, the ecosystem on the right.
  */
 export function WhatsNewSection() {
 	const now = Date.now();
+	// Sits straight under the hero (no divider), whose own bottom padding
+	// already opens the gap: together they match the page rhythm
 	return (
-		<section className="relative w-full py-24 md:pt-40">
+		<section className="relative w-full pt-12 pb-24 md:pt-16">
 			<div className="mx-auto w-full max-w-[73.75rem] px-4">
 				{/* Small label (styleguide eyebrow) so the panel leads; still the h2 */}
 				<h2 className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
-					// The Effect Dispatch
+					// What's new
 				</h2>
 				<div
 					className={`grid grid-cols-1 gap-px border border-zinc-300 lg:grid-cols-2 dark:border-[#303034] ${LINE_FILL}`}
