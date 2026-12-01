@@ -14,18 +14,13 @@ const LAYOUTS: { layout: Layout; label: string; note: string }[] = [
 export function DispatchColorStudy() {
 	return (
 		<div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-white">
-			{LAYOUTS.map(({ layout, label, note }) => (
+			{LAYOUTS.map(({ layout }) => (
 				<div
 					key={layout}
 					id={layout}
 					className="border-b border-zinc-200 dark:border-zinc-800"
 				>
-					<div className="mx-auto max-w-[73.75rem] px-4 pt-12">
-						<p className="font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase">
-							{label}
-						</p>
-						<p className="mt-1 text-sm text-zinc-500">{note}</p>
-					</div>
+					{/* No study label: the page shows the one chosen layout as-is */}
 					<WhatsNewSection tone="bold" layout={layout} />
 				</div>
 			))}
