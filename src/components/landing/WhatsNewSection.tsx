@@ -950,22 +950,8 @@ export function WhatsNewSection({
 		<ToneContext.Provider value={tone}>
 			<section className="relative w-full pt-12 pb-24 md:pt-16">
 				<div className="mx-auto w-full max-w-[73.75rem] px-4">
-					{/* Roomy: the page's section header (eyebrow + title), like the
-					    sections below */}
-					{(layout === "roomy" || layout === "carousel") && (
-						<div className="mb-12">
-							<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
-								// What's new
-							</p>
-							<h2 className="leading-tighter text-2xl font-semibold text-zinc-900 md:text-3xl dark:text-white">
-								Latest from Effect
-							</h2>
-						</div>
-					)}
 					{/* Eyebrow (styleguide); the focused layout credits its source beside it */}
-					<div
-						className={`mb-3 flex items-baseline justify-between gap-3 ${layout === "roomy" || layout === "carousel" ? "hidden" : ""}`}
-					>
+					<div className="mb-3 flex items-baseline justify-between gap-3">
 						<h2 className="font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
 							// What's new
 						</h2>

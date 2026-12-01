@@ -44,6 +44,15 @@ const BADGE = {
 	event: "bg-amber-400/15 text-amber-700 dark:text-amber-200",
 };
 
+/** "Native mobile views" → "native mobile views" mid-sentence; a name with
+ *  capitals inside its first word ("SwiftUI controls") stays as written. */
+const midSentence = (title: string) => {
+	const [first] = title.split(" ");
+	return /[A-Z]/.test(first.slice(1))
+		? title
+		: title.charAt(0).toLowerCase() + title.slice(1);
+};
+
 const isExternal = (href: string) => href.startsWith("http");
 const externalProps = (href: string) =>
 	isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
@@ -153,9 +162,7 @@ function buildSlides(now: number): Slide[] {
 								rel="noopener noreferrer"
 								className="text-zinc-900 underline decoration-zinc-400 underline-offset-2 hover:decoration-zinc-900 dark:text-white dark:decoration-zinc-600 dark:hover:decoration-white"
 							>
-								{/^[A-Z][a-z]/.test(b.title)
-									? b.title.charAt(0).toLowerCase() + b.title.slice(1)
-									: b.title}
+								{midSentence(b.title)}
 							</a>
 						</span>
 					))}
