@@ -67,7 +67,7 @@ export function LandingPage() {
 			<main id="main-content" className="relative w-full pt-16">
 				<HeroSection />
 				<SectionDivider />
-				<WhatsNewSection tone="bold" />
+				<WhatsNewSection tone="bold" layout="carousel" />
 				<SectionDivider />
 				<TestimonialsSection />
 				<SectionDivider />
