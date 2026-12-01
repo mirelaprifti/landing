@@ -153,7 +153,9 @@ function buildSlides(now: number): Slide[] {
 								rel="noopener noreferrer"
 								className="text-zinc-900 underline decoration-zinc-400 underline-offset-2 hover:decoration-zinc-900 dark:text-white dark:decoration-zinc-600 dark:hover:decoration-white"
 							>
-								{b.title.charAt(0).toLowerCase() + b.title.slice(1)}
+								{/^[A-Z][a-z]/.test(b.title)
+									? b.title.charAt(0).toLowerCase() + b.title.slice(1)
+									: b.title}
 							</a>
 						</span>
 					))}
@@ -310,7 +312,7 @@ function ArrowButton({
 			type="button"
 			onClick={onClick}
 			aria-label={dir === "prev" ? "Previous story" : "Next story"}
-			className={`flex size-9 items-center justify-center border border-zinc-300 text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-900 ${FOCUS}`}
+			className={`flex w-12 items-center justify-center border-l text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white ${LINE} ${FOCUS}`}
 		>
 			<Icon
 				name={dir === "prev" ? "arrow-left" : "arrow-right"}
@@ -369,7 +371,7 @@ export function CarouselLayout({ now }: { now: number }) {
 						</button>
 					))}
 				</div>
-				<div className="flex shrink-0 items-center gap-2 pr-3">
+				<div className="flex shrink-0 items-stretch">
 					<ArrowButton dir="prev" onClick={() => go(index - 1)} />
 					<ArrowButton dir="next" onClick={() => go(index + 1)} />
 				</div>

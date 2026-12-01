@@ -371,16 +371,8 @@ const joke = yield* Activity.make({
 			"Warp sponsors Effect Days",
 		],
 		headline: "Effect UI launches",
+		// Chad (Tim Smart) is left out: it's from the Effect team, not the community
 		community: [
-			{
-				title: "Chad",
-				image: "https://github.com/tim-smart.png?size=96",
-				by: "Tim Smart",
-				kind: "Tool",
-				url: "https://github.com/tim-smart/chad",
-				note: "A Discord assistant that writes its own missing features",
-				top: true,
-			},
 			{
 				title: "nativescript-effect-ui",
 				image: "https://github.com/NathanWalker.png?size=96",
@@ -397,6 +389,14 @@ const joke = yield* Activity.make({
 				kind: "Post",
 				url: "https://twitter.com/SandroMaglione/status/2124978765289955342",
 				note: "A first look at one Effect model for state machines, on any runtime",
+			},
+			{
+				title: "An MCP server for Zurich's charts",
+				image: "https://github.com/StatistikStadtZuerich.png?size=96",
+				by: "Statistik Stadt Zürich",
+				kind: "Tool",
+				url: "https://github.com/StatistikStadtZuerich/sszvis/tree/master/apps/mcp-server",
+				note: "The City of Zurich's statistics office prototypes one on Effect's McpServer",
 			},
 			{
 				title: "stream-switcher",
@@ -421,14 +421,6 @@ const joke = yield* Activity.make({
 				kind: "Library",
 				url: "https://github.com/leaderiop/qadi",
 				note: "Effect-native authorization for TypeScript",
-			},
-			{
-				title: "sszvis MCP server",
-				image: "https://github.com/StatistikStadtZuerich.png?size=96",
-				by: "StatistikStadtZuerich",
-				kind: "Tool",
-				url: "https://github.com/StatistikStadtZuerich/sszvis/tree/master/apps/mcp-server",
-				note: "A prototype MCP server built on McpServer",
 			},
 		],
 	},
