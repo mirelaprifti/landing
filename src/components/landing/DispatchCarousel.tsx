@@ -370,9 +370,6 @@ export function CarouselLayout({ now }: { now: number }) {
 					))}
 				</div>
 				<div className="flex shrink-0 items-center gap-2 pr-3">
-					<span className={`tabular-nums max-sm:hidden ${MICRO}`}>
-						{index + 1} / {slides.length}
-					</span>
 					<ArrowButton dir="prev" onClick={() => go(index - 1)} />
 					<ArrowButton dir="next" onClick={() => go(index + 1)} />
 				</div>
