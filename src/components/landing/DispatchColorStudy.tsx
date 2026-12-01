@@ -1,26 +1,13 @@
 import { type Layout, WhatsNewSection } from "./WhatsNewSection";
 
 /** Design study: the What's new section, current split vs. focused. */
+// Narrowed to the carousel; the split, roomy and focused layouts are
+// still in WhatsNewSection if they're needed again
 const LAYOUTS: { layout: Layout; label: string; note: string }[] = [
-	{
-		layout: "split",
-		label: "A · Split (current)",
-		note: "In Effect | Around Effect, everything at once.",
-	},
 	{
 		layout: "carousel",
 		label: "D · Carousel",
 		note: "One story at a time with room and a picture; picks say what they are.",
-	},
-	{
-		layout: "roomy",
-		label: "C · Roomy",
-		note: "A real section title, the launch on its own row, room for everything.",
-	},
-	{
-		layout: "focus",
-		label: "B · Focused",
-		note: "One lead with proof, then one quiet row of three.",
 	},
 ];
 
