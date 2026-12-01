@@ -44,15 +44,6 @@ const BADGE = {
 	event: "bg-amber-400/15 text-amber-700 dark:text-amber-200",
 };
 
-/** "Native mobile views" → "native mobile views" mid-sentence; a name with
- *  capitals inside its first word ("SwiftUI controls") stays as written. */
-const midSentence = (title: string) => {
-	const [first] = title.split(" ");
-	return /[A-Z]/.test(first.slice(1))
-		? title
-		: title.charAt(0).toLowerCase() + title.slice(1);
-};
-
 const isExternal = (href: string) => href.startsWith("http");
 const externalProps = (href: string) =>
 	isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
@@ -150,24 +141,6 @@ function buildSlides(now: number): Slide[] {
 			title: launch.headline ?? launch.title,
 			// The line break only matters at the narrow width of the old card
 			body: launch.excerpt.replace(/\n/g, " "),
-			meta: launch.builds && (
-				<>
-					Already built on it:{" "}
-					{launch.builds.slice(0, 3).map((b, i) => (
-						<span key={b.url}>
-							{i > 0 && ", "}
-							<a
-								href={b.url}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="text-zinc-900 underline decoration-zinc-400 underline-offset-2 hover:decoration-zinc-900 dark:text-white dark:decoration-zinc-600 dark:hover:decoration-white"
-							>
-								{midSentence(b.title)}
-							</a>
-						</span>
-					))}
-				</>
-			),
 			ctas: [{ label: "Read the announcement", href: getPostUrl(launch) }],
 			visual: launch.logo ? <LogoVisual src={launch.logo} /> : null,
 		});
