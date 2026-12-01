@@ -37,10 +37,9 @@ const HOVER = "transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900";
 const FOCUS =
 	"focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-400";
 
-/** Badge type: the styleguide's rowLabel, "one step up from text.micro
- *  for readability". No color here, so the badge's own ink isn't
- *  overridden by micro's grey. */
-const BADGE_TYPE = "font-mono text-sm font-medium tracking-wider uppercase";
+/** Badge type: text.micro's size, without its grey, so the badge's own
+ *  ink isn't overridden (that grey-on-grey made them hard to read). */
+const BADGE_TYPE = "font-mono text-xs font-medium tracking-wider uppercase";
 
 /** Square badges, as in the rest of the section. */
 const BADGE = {
@@ -254,11 +253,11 @@ function SlideView({ slide }: { slide: Slide }) {
 		<div className="grid gap-px lg:h-[28rem] lg:grid-cols-2">
 			<div className={`flex flex-col justify-center p-8 md:p-12 ${LEAD_BG}`}>
 				<span className="flex items-center gap-3">
-					<span className={`px-2 py-1 ${BADGE_TYPE} ${slide.badgeStyle}`}>
+					<span className={`px-1.5 py-0.5 ${BADGE_TYPE} ${slide.badgeStyle}`}>
 						{slide.badge}
 					</span>
 					{slide.aside && (
-						<span className="font-mono text-sm text-zinc-500 dark:text-zinc-400">
+						<span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
 							{slide.aside}
 						</span>
 					)}
