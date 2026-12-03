@@ -1,0 +1,546 @@
+import { useEffect, useState } from "react";
+import { Link } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
+import { getAssetPath } from "../../utils/assetPath";
+import { GridOverlay } from "../GridOverlay";
+import { SPEAKERS, SpeakerPhotoGrade } from "./EffectDaysLivornoPage";
+import { EffectDaysNavigation } from "./EffectDaysNavigation";
+import { EnjoyEffectDaysCTA } from "./EnjoyEffectDaysCTA";
+import { Footer } from "./Footer";
+
+/* Canonical text styles copied verbatim from TypographyStyleguidePage (/styleguide). */
+const text = {
+	pageTitleSub:
+		"leading-[1.1] text-3xl font-bold tracking-tight text-zinc-900 md:text-4xl dark:text-white",
+	sectionTitle:
+		"leading-tighter text-2xl font-bold text-zinc-900 md:text-3xl dark:text-white",
+	subtitle: "mt-4 text-lg text-zinc-600 dark:text-zinc-400",
+	smallHeading: "text-base font-semibold text-zinc-900 dark:text-white",
+	cardBody: "mt-1 text-sm leading-normal text-zinc-600 dark:text-zinc-400",
+	micro:
+		"font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400",
+};
+
+const container = "mx-auto w-full max-w-[73.75rem] px-4";
+/* Same boxed mono chip as the Effect Days page ("Next stop", pass tags). */
+const chip =
+	"border border-zinc-400 bg-white px-2 py-0.5 dark:border-zinc-600 dark:bg-zinc-950";
+
+/* ── Schedule data ─────────────────────────────────────────────────────────
+   One entry per slot, start time only: a slot runs until the next one starts,
+   so durations never drift out of step with the times. `end` is only for the
+   last slot of a day, which has nothing after it — a rough close that only
+   bounds the "Now" marker and is never shown.
+
+   kind:
+   - session  — the content: a talk, a workshop block, a community activity
+   - break    — coffee and lunch; set on a tinted row so the day's rhythm
+                reads at a glance
+   - logistics — doors, closing, venue changes; muted, untinted */
+
+type Slot = {
+	time: string;
+	end?: string;
+	kind: "session" | "break" | "logistics";
+	title: string;
+	/** Speaker or host — matched against SPEAKERS for portrait and company. */
+	person?: string;
+	/** Short secondary line under the title. */
+	detail?: string;
+};
+
+type Day = {
+	id: string;
+	/** Tab label. */
+	label: string;
+	weekday: string;
+	date: string;
+	/** ISO date in Livorno, used to light up "today" and "now". */
+	iso: string;
+	title: string;
+	slots: Slot[];
+};
+
+const DAYS: Day[] = [
+	{
+		id: "workshop",
+		label: "Workshop",
+		weekday: "Wed",
+		date: "Dec 9",
+		iso: "2026-12-09",
+		title: "Workshop Day",
+		slots: [
+			{
+				time: "08:30",
+				kind: "logistics",
+				title: "Doors open",
+				detail: "Breakfast",
+			},
+			{
+				time: "09:30",
+				kind: "session",
+				title: "Workshop",
+				person: "John A. De Goes",
+				detail: "Morning, part 1",
+			},
+			{ time: "11:00", kind: "break", title: "Coffee break" },
+			{
+				time: "11:30",
+				kind: "session",
+				title: "Workshop",
+				person: "John A. De Goes",
+				detail: "Morning, part 2",
+			},
+			{ time: "12:45", kind: "break", title: "Lunch" },
+			{
+				time: "14:15",
+				kind: "session",
+				title: "Workshop",
+				person: "Maximilian Schwarzmüller",
+				detail: "Afternoon, part 1",
+			},
+			{ time: "15:45", kind: "break", title: "Coffee break" },
+			{
+				time: "16:15",
+				kind: "session",
+				title: "Workshop",
+				person: "Maximilian Schwarzmüller",
+				detail: "Afternoon, part 2",
+			},
+			{ time: "17:30", end: "18:00", kind: "logistics", title: "Closing" },
+		],
+	},
+	{
+		id: "conference",
+		label: "Conference",
+		weekday: "Thu",
+		date: "Dec 10",
+		iso: "2026-12-10",
+		title: "Conference Day",
+		slots: [
+			{ time: "08:00", kind: "logistics", title: "Check-in" },
+			{
+				time: "09:00",
+				kind: "session",
+				title: "Welcome & opening keynote",
+				person: "Kit Langton",
+			},
+			{
+				time: "09:30",
+				kind: "session",
+				title: "Talk",
+				person: "Leonie Gräßel",
+			},
+			{ time: "10:00", kind: "session", title: "Talk", person: "Adam Rankin" },
+			{
+				time: "10:30",
+				kind: "session",
+				title: "Talk",
+				person: "Rhys Sullivan",
+			},
+			{ time: "11:00", kind: "break", title: "Coffee break" },
+			{
+				time: "11:30",
+				kind: "session",
+				title: "Talk",
+				person: "Devin Jameson",
+			},
+			{ time: "12:00", kind: "session", title: "Talk", person: "Kyle Mistele" },
+			{
+				time: "12:30",
+				kind: "session",
+				title: "Talk",
+				person: "John A. De Goes",
+			},
+			{ time: "13:00", kind: "break", title: "Lunch" },
+			{
+				time: "14:30",
+				kind: "session",
+				title: "Talk",
+				person: "Eric Clemmons",
+			},
+			{ time: "15:00", kind: "session", title: "Talk", person: "Sam Goodwin" },
+			{
+				time: "15:30",
+				kind: "session",
+				title: "Talk",
+				person: "Maximilian Schwarzmüller",
+			},
+			{ time: "16:00", kind: "session", title: "Talk", person: "Joel Hooks" },
+			{ time: "16:30", kind: "break", title: "Coffee break" },
+			{
+				time: "17:00",
+				kind: "session",
+				title: "Talk",
+				person: "Julius Marminge",
+			},
+			{ time: "17:30", kind: "session", title: "Talk", person: "Julia Ortiz" },
+			{
+				time: "18:00",
+				kind: "session",
+				title: "Closing remarks",
+				person: "Michael Arnaldi",
+			},
+			{ time: "18:30", kind: "logistics", title: "Venue closes" },
+			{ time: "19:30", end: "23:00", kind: "break", title: "Afterparty" },
+		],
+	},
+	{
+		id: "community",
+		label: "Community",
+		weekday: "Fri",
+		date: "Dec 11",
+		iso: "2026-12-11",
+		title: "Community Day",
+		slots: [
+			{ time: "09:00", kind: "logistics", title: "Doors open" },
+			{ time: "09:45", kind: "session", title: "Project showcase" },
+			{ time: "11:00", kind: "break", title: "Coffee break" },
+			{
+				time: "11:30",
+				kind: "session",
+				title: "Unconference table discussions",
+			},
+			{ time: "13:00", kind: "break", title: "Lunch" },
+			{ time: "14:30", kind: "session", title: "Table takeaways" },
+			{ time: "15:45", kind: "break", title: "Coffee break" },
+			{
+				time: "16:15",
+				kind: "session",
+				title: "Open discussion & co-working",
+			},
+			{ time: "16:45", kind: "session", title: "Wrap-up" },
+			{
+				time: "17:30",
+				end: "20:00",
+				kind: "logistics",
+				title: "Dinner & drinks",
+				detail: "Optional",
+			},
+		],
+	},
+];
+
+/* ── Time helpers ──────────────────────────────────────────────────────── */
+
+const toMinutes = (time: string) => {
+	const [h, m] = time.split(":").map(Number);
+	return h * 60 + m;
+};
+
+const formatDuration = (minutes: number) => {
+	const h = Math.floor(minutes / 60);
+	const m = minutes % 60;
+	if (!h) return `${m}m`;
+	return m ? `${h}h ${m}m` : `${h}h`;
+};
+
+/** Where each slot ends: the next one's start, or its own `end`. */
+const slotEnd = (slots: Slot[], index: number) =>
+	slots[index + 1]?.time ?? slots[index].end ?? slots[index].time;
+
+/** Current date and time in Livorno, whatever the visitor's own zone. */
+function livornoNow() {
+	const parts = new Intl.DateTimeFormat("en-CA", {
+		timeZone: "Europe/Rome",
+		year: "numeric",
+		month: "2-digit",
+		day: "2-digit",
+		hour: "2-digit",
+		minute: "2-digit",
+		hourCycle: "h23",
+	}).formatToParts(new Date());
+	const get = (type: string) => parts.find((p) => p.type === type)?.value;
+	return {
+		iso: `${get("year")}-${get("month")}-${get("day")}`,
+		minutes: Number(get("hour")) * 60 + Number(get("minute")),
+	};
+}
+
+/** Ticks once a minute, so "now" follows the day along. */
+function useLivornoNow() {
+	const [now, setNow] = useState<ReturnType<typeof livornoNow> | null>(null);
+	useEffect(() => {
+		setNow(livornoNow());
+		const timer = window.setInterval(() => setNow(livornoNow()), 60_000);
+		return () => window.clearInterval(timer);
+	}, []);
+	return now;
+}
+
+/* ── Pieces ────────────────────────────────────────────────────────────── */
+
+/** Small square portrait in the same grade as the speaker grid. */
+function Avatar({ name }: { name: string }) {
+	const speaker = SPEAKERS.find((s) => s.name === name);
+	if (!speaker?.photo) {
+		const initials = name
+			.split(" ")
+			.map((part) => part[0])
+			.join("")
+			.slice(0, 2);
+		return (
+			<span className="flex h-10 w-10 shrink-0 items-center justify-center border border-dashed border-zinc-700 font-mono text-xs font-medium tracking-wider text-zinc-400">
+				{initials}
+			</span>
+		);
+	}
+	return (
+		<img
+			src={getAssetPath(speaker.photo)}
+			alt=""
+			className="h-10 w-10 shrink-0 object-cover [filter:url(#speaker-photo-grade)]"
+		/>
+	);
+}
+
+function SlotRow({
+	slot,
+	duration,
+	isNow,
+}: {
+	slot: Slot;
+	duration: number;
+	isNow: boolean;
+}) {
+	const company = slot.person
+		? SPEAKERS.find((s) => s.name === slot.person)?.company
+		: undefined;
+	const muted = slot.kind !== "session";
+
+	/* Talks lead with the person; everything else leads with the title. */
+	const isTalk = slot.title === "Talk" && slot.person;
+
+	return (
+		<li
+			className={`relative grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 border-b border-zinc-800 px-4 py-4 sm:grid-cols-[7rem_1fr_auto] sm:px-6 ${
+				slot.kind === "break" ? "bg-zinc-900/60" : ""
+			} ${isNow ? "bg-zinc-900" : ""}`}
+		>
+			{/* "Now" — a white rule on the row's leading edge */}
+			{isNow && <span className="absolute inset-y-0 left-0 w-0.5 bg-white" />}
+
+			<div className="flex flex-col items-start gap-1.5">
+				<time
+					className={`font-mono text-sm tabular-nums ${
+						muted ? "text-zinc-500" : "text-white"
+					}`}
+				>
+					{slot.time}
+				</time>
+				{isNow && <span className={`${text.micro} ${chip}`}>Now</span>}
+			</div>
+
+			<div className="flex min-w-0 items-center gap-4">
+				{slot.person && <Avatar name={slot.person} />}
+				<div className="min-w-0">
+					{isTalk ? (
+						<>
+							<p className={text.smallHeading}>{slot.person}</p>
+							{company && <p className={text.cardBody}>{company}</p>}
+						</>
+					) : (
+						<>
+							<p
+								className={
+									muted ? "text-base text-zinc-400" : text.smallHeading
+								}
+							>
+								{slot.title}
+							</p>
+							{(slot.person || slot.detail) && (
+								<p className={text.cardBody}>
+									{[slot.person, slot.detail].filter(Boolean).join(" · ")}
+								</p>
+							)}
+						</>
+					)}
+				</div>
+			</div>
+
+			<span className={`${text.micro} hidden sm:block`}>
+				{/* Housekeeping rows and a day's open-ended last slot carry no
+				    length: "1h" against "Venue closes" would mean nothing. */}
+				{slot.kind !== "logistics" && !slot.end && formatDuration(duration)}
+			</span>
+		</li>
+	);
+}
+
+/* ── Page ──────────────────────────────────────────────────────────────── */
+
+const dayFromHash = () =>
+	typeof window === "undefined"
+		? undefined
+		: DAYS.find((d) => `#${d.id}` === window.location.hash)?.id;
+
+export function EffectDaysSchedulePage() {
+	const now = useLivornoNow();
+	const [activeId, setActiveId] = useState(DAYS[0].id);
+
+	/* Opening the page: a #day link wins; during the event, today's tab;
+	   otherwise day one. */
+	useEffect(() => {
+		const today = DAYS.find((d) => d.iso === livornoNow().iso)?.id;
+		const initial = dayFromHash() ?? today;
+		if (initial) setActiveId(initial);
+		const onHash = () => {
+			const id = dayFromHash();
+			if (id) setActiveId(id);
+		};
+		window.addEventListener("hashchange", onHash);
+		return () => window.removeEventListener("hashchange", onHash);
+	}, []);
+
+	const select = (id: string) => {
+		setActiveId(id);
+		window.history.replaceState(null, "", `#${id}`);
+	};
+
+	const day = DAYS.find((d) => d.id === activeId) ?? DAYS[0];
+	const isToday = now?.iso === day.iso;
+	const weekdayLong = {
+		Wed: "Wednesday",
+		Thu: "Thursday",
+		Fri: "Friday",
+	}[day.weekday];
+
+	return (
+		<div className="relative min-h-screen bg-zinc-950 text-white">
+			{/* Dithered background overlay */}
+			<div
+				className="pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
+				style={{
+					backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='white'/%3E%3Crect x='2' y='2' width='1' height='1' fill='white'/%3E%3C/svg%3E")`,
+					backgroundSize: "4px 4px",
+				}}
+			/>
+			<a
+				href="#main-content"
+				className="absolute -left-[9999px] z-999 rounded-br-lg bg-zinc-800 px-6 py-4 font-semibold text-white no-underline focus:top-0 focus:left-0"
+			>
+				Skip to main content
+			</a>
+
+			<EffectDaysNavigation activePath="/effect-days/schedule" />
+			<GridOverlay />
+			<SpeakerPhotoGrade />
+
+			{/* Container edge lines, as on the other Effect Days pages */}
+			<div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-0 hidden lg:block">
+				<div className="relative mx-auto h-full w-full max-w-[73.75rem]">
+					<div className="absolute top-0 bottom-0 left-0 w-px bg-zinc-800" />
+					<div className="absolute top-0 right-0 bottom-0 w-px bg-zinc-800" />
+				</div>
+			</div>
+
+			<main id="main-content" className="relative z-10 w-full pt-16">
+				{/* Hero — compact: this page is a tool, not a pitch */}
+				<section className="pt-16 pb-12 md:pt-24 md:pb-16">
+					<div className={container}>
+						<Link
+							href={getAssetPath("/effect-days")}
+							variant="subtle"
+							className="inline-flex items-center gap-1.5 font-medium"
+						>
+							<Icon name="arrow-left" className="text-xs" />
+							Back to Effect Days
+						</Link>
+						<h1 className={`${text.pageTitleSub} mt-6`}>Schedule</h1>
+						<p className={text.subtitle}>
+							Three days at Palazzo Pancaldi, Livorno. All times are local
+							(CET).
+						</p>
+					</div>
+				</section>
+
+				{/* Day switcher — sticky under the navbar so the other days stay
+				    one tap away while scrolling a long day */}
+				<div className="sticky top-16 z-40 border-y border-zinc-800 bg-zinc-950/90 backdrop-blur-sm">
+					<div className={container}>
+						<div
+							role="tablist"
+							aria-label="Event day"
+							className="flex sm:gap-10"
+						>
+							{DAYS.map((d) => {
+								const active = d.id === day.id;
+								return (
+									<button
+										key={d.id}
+										type="button"
+										role="tab"
+										id={`tab-${d.id}`}
+										aria-selected={active}
+										aria-controls="schedule-panel"
+										onClick={() => select(d.id)}
+										className={`relative flex flex-1 cursor-pointer flex-col items-start gap-0.5 py-3.5 text-left font-mono text-sm tracking-wider uppercase transition-colors sm:flex-none sm:flex-row sm:items-baseline sm:gap-2 ${
+											active
+												? "text-white"
+												: "text-zinc-500 hover:text-zinc-300"
+										}`}
+									>
+										<span className="font-medium">{d.label}</span>
+										<span className="text-xs text-zinc-500">
+											{d.weekday} {d.date.replace("Dec ", "")}
+										</span>
+										{active && (
+											<span className="absolute right-0 -bottom-px left-0 h-0.5 bg-white" />
+										)}
+									</button>
+								);
+							})}
+						</div>
+					</div>
+				</div>
+
+				<section
+					id="schedule-panel"
+					role="tabpanel"
+					aria-labelledby={`tab-${day.id}`}
+					className="pt-12 pb-16 md:pt-16 md:pb-24"
+				>
+					<div className={container}>
+						<div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+							<h2 className={text.sectionTitle}>{day.title}</h2>
+							<p className={text.micro}>
+								{weekdayLong}, {day.date.replace("Dec", "December")}
+								{isToday && " · Today"}
+							</p>
+						</div>
+
+						<ol className="border-t border-zinc-800 lg:border-x">
+							{day.slots.map((slot, index) => {
+								const start = toMinutes(slot.time);
+								const end = toMinutes(slotEnd(day.slots, index));
+								const isNow =
+									isToday &&
+									now !== null &&
+									now.minutes >= start &&
+									now.minutes < end;
+								return (
+									<SlotRow
+										key={slot.time}
+										slot={slot}
+										duration={end - start}
+										isNow={isNow}
+									/>
+								);
+							})}
+						</ol>
+
+						<p className={`${text.cardBody} mt-6`}>
+							Talk titles are announced closer to the event. Times may shift
+							slightly on the day.
+						</p>
+					</div>
+				</section>
+
+				<div className="border-t border-zinc-800" />
+				<EnjoyEffectDaysCTA />
+			</main>
+
+			<Footer activePath="/events" hideCommunityBorder />
+		</div>
+	);
+}

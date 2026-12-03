@@ -40,6 +40,7 @@ const PROGRAM = [
 		step: "01",
 		day: "Wed",
 		date: "Dec 9",
+		id: "workshop",
 		title: "Effect Workshop",
 		description: "Full-day sessions led by Effect experts.",
 	},
@@ -47,6 +48,7 @@ const PROGRAM = [
 		step: "02",
 		day: "Thu",
 		date: "Dec 10",
+		id: "conference",
 		title: "Effect Conference",
 		description: "Engaging talks, afterparty & swags!",
 	},
@@ -54,6 +56,7 @@ const PROGRAM = [
 		step: "03",
 		day: "Fri",
 		date: "Dec 11",
+		id: "community",
 		title: "Community Day",
 		description: "More learning, networking, and fun!",
 	},
@@ -70,7 +73,7 @@ const PROGRAM = [
 
    From md up every row runs four across (see SPEAKER_ROWS);
    the order above fills them left to right. */
-const SPEAKERS: {
+export const SPEAKERS: {
 	name: string;
 	company: string;
 	photo?: string;
@@ -488,8 +491,15 @@ const FAQS: Array<{ question: string; answer: React.ReactNode }> = [
 	},
 	{
 		question: "3. What is the schedule of the conference?",
-		answer:
-			"The conference schedule will be shared as we get closer to the event.",
+		answer: (
+			<>
+				The full schedule for all three days is on the{" "}
+				<Link href={getAssetPath("/effect-days/schedule")} variant="inline">
+					schedule page
+				</Link>
+				. Talk titles will be added as we get closer to the event.
+			</>
+		),
 	},
 	{
 		question: "4. Will the Effect Days conference be recorded?",
@@ -761,7 +771,7 @@ function SpeakerPlaceholder({ name }: { name: string }) {
  *  black and white with a faint cool cast, and the darker tones pulled
  *  down while the highlights stay put. Rendered once; portraits point at
  *  it by id. */
-function SpeakerPhotoGrade() {
+export function SpeakerPhotoGrade() {
 	return (
 		<svg aria-hidden="true" className="absolute h-0 w-0">
 			<filter id="speaker-photo-grade" colorInterpolationFilters="sRGB">
@@ -1106,9 +1116,10 @@ export function EffectDaysLivornoPage() {
 
 						<div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
 							{PROGRAM.map((step) => (
-								<div
+								<a
 									key={step.step}
-									className="border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950"
+									href={getAssetPath(`/effect-days/schedule#${step.id}`)}
+									className="group block border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600"
 								>
 									{/* Header row — number chip and day/date share one line */}
 									<div className="flex items-center justify-between">
@@ -1121,7 +1132,13 @@ export function EffectDaysLivornoPage() {
 									</div>
 									<h3 className={`${text.cardTitle} mt-6`}>{step.title}</h3>
 									<p className={text.cardBody}>{step.description}</p>
-								</div>
+									<span
+										className={`${text.micro} mt-6 inline-flex items-center gap-1.5 transition-colors group-hover:text-white`}
+									>
+										View schedule
+										<Icon name="arrow-right" className="text-xs" />
+									</span>
+								</a>
 							))}
 						</div>
 					</div>
