@@ -274,7 +274,7 @@ type Day = {
 const DAYS: Day[] = [
 	{
 		id: "workshop",
-		label: "Workshop",
+		label: "Workshop Day",
 		weekday: "Wed",
 		date: "Dec 9",
 		iso: "2026-12-09",
@@ -333,7 +333,7 @@ const DAYS: Day[] = [
 	},
 	{
 		id: "conference",
-		label: "Conference",
+		label: "Conference Day",
 		weekday: "Thu",
 		date: "Dec 10",
 		iso: "2026-12-10",
@@ -454,7 +454,7 @@ const DAYS: Day[] = [
 	},
 	{
 		id: "community",
-		label: "Community",
+		label: "Community Day",
 		weekday: "Fri",
 		date: "Dec 11",
 		iso: "2026-12-11",
@@ -981,7 +981,7 @@ export function EffectDaysSchedulePage() {
 						<div
 							role="tablist"
 							aria-label="Event day"
-							className="flex sm:gap-10"
+							className="flex gap-4 sm:gap-10"
 						>
 							{DAYS.map((d) => {
 								const active = d.id === day.id;
@@ -998,7 +998,14 @@ export function EffectDaysSchedulePage() {
 											active ? "text-white" : "text-zinc-400 hover:text-white"
 										}`}
 									>
-										<span className="font-medium">{d.label}</span>
+										{/* Phones break before "Day", so all three tabs stack the same way
+										    instead of one fitting on a line and the others wrapping. */}
+										<span className="font-medium">
+											{d.label.replace(/ Day$/, "")}
+											<br className="sm:hidden" />
+											<span className="hidden sm:inline"> </span>
+											Day
+										</span>
 										<span className="text-xs text-zinc-400">
 											{d.weekday} {d.date.replace("Dec ", "")}
 										</span>
