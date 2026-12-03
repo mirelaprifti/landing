@@ -15,6 +15,7 @@ const text = {
 	sectionTitle:
 		"leading-tighter text-2xl font-bold text-zinc-900 md:text-3xl dark:text-white",
 	subtitle: "mt-4 text-lg text-zinc-600 dark:text-zinc-400",
+	cardTitle: "text-lg font-semibold text-zinc-900 dark:text-white",
 	smallHeading: "text-base font-semibold text-zinc-900 dark:text-white",
 	cardBody: "mt-1 text-sm leading-normal text-zinc-600 dark:text-zinc-400",
 	micro:
@@ -65,6 +66,65 @@ const EXTRA_PEOPLE: { name: string; company?: string; photo?: string }[] = [
 		photo: "/assets/effect-days/eric-clemmons.jpg",
 	},
 ];
+
+/* Company marks for the Company column, flattened to one white ink like the
+   sponsor wall, so no brand's own colour outshouts the rest. Heights are set
+   by eye so wordmarks, stacked lockups and short marks read at one optical
+   size. A company without a mark here (egghead.io, silklang.org, HumanLayer —
+   no usable file yet) falls back to its name. */
+const COMPANY_LOGOS: Record<
+	string,
+	{
+		src: string;
+		className: string;
+		/** Already white-on-dark, and flattening would fill its counters in. */
+		keepInk?: boolean;
+	}
+> = {
+	OpenCode: {
+		src: "/assets/effect-jobs-logos/opencode-wordmark-dark.svg",
+		className: "h-4",
+		keepInk: true,
+	},
+	Novelcrafter: {
+		src: "/assets/effect-days/novelcrafter.svg",
+		className: "h-6",
+	},
+	Warp: { src: "/assets/effect-days/warp.svg", className: "h-5" },
+	Executor: { src: "/assets/effect-days/executor-mono.png", className: "h-5" },
+	Foldkit: { src: "/assets/ecosystem/foldkit-logo.svg", className: "h-5" },
+	Ziverge: { src: "/assets/effect-days/ziverge.svg", className: "h-3.5" },
+	Cloudflare: { src: "/assets/effect-days/cloudflare.svg", className: "h-7" },
+	Alchemy: { src: "/assets/effect-days/alchemy.svg", className: "h-6" },
+	Academind: { src: "/assets/effect-days/academind.svg", className: "h-9" },
+	"T3 Code": { src: "/assets/test-logos/T3.svg", className: "h-4.5" },
+	"Effectful Technologies": {
+		src: "/assets/effect-days/Effectful-white.svg",
+		className: "h-5",
+	},
+};
+
+/** A company's mark, or its name where there is no mark. */
+function CompanyMark({ company, small }: { company: string; small?: boolean }) {
+	const logo = COMPANY_LOGOS[company];
+	if (!logo) {
+		return (
+			<span
+				className={small ? "text-sm text-zinc-300" : "text-base text-zinc-300"}
+			>
+				{company}
+			</span>
+		);
+	}
+	return (
+		<img
+			src={getAssetPath(logo.src)}
+			alt={company}
+			/* On phones the mark sits under the name at three quarters size. */
+			className={`w-auto max-w-[9rem] object-contain object-left ${logo.keepInk ? "" : "brightness-0 invert"} ${logo.className} ${small ? "origin-left scale-75" : ""}`}
+		/>
+	);
+}
 
 const findPerson = (name: string) =>
 	SPEAKERS.find((s) => s.name === name) ??
@@ -328,8 +388,9 @@ function useLivornoNow() {
 /* ── Pieces ────────────────────────────────────────────────────────────── */
 
 /* Portraits and break pictures share one square, so they line up down the
-   table: 40px from md up (the table's own column), 32px on phones. */
-const media = "h-8 w-8 shrink-0 md:h-10 md:w-10";
+   table: 56px from md up, 48px on phones — big enough that the faces lead
+   the row. */
+const media = "h-12 w-12 shrink-0 md:h-14 md:w-14";
 
 /** Small square portrait, in its original colour. */
 function Avatar({ name }: { name: string }) {
@@ -362,7 +423,7 @@ function BreakPicture({ emoji }: { emoji: string }) {
 	return (
 		<span
 			aria-hidden="true"
-			className={`${media} flex items-center justify-center bg-zinc-800 text-base leading-none md:text-lg`}
+			className={`${media} flex items-center justify-center bg-zinc-800 text-xl leading-none md:text-2xl`}
 		>
 			{emoji}
 		</span>
@@ -475,11 +536,20 @@ function SlotRow({
 						<Avatar name={slot.person} />
 						<div className="min-w-0">
 							<p className={text.smallHeading}>{slot.title}</p>
-							<p className="mt-0.5 text-sm text-zinc-400">
-								{[slot.person, slot.detail ?? company]
-									.filter(Boolean)
-									.join(" · ")}
+							<p className="mt-1 text-sm font-semibold text-white">
+								{slot.person}
+								{slot.detail && (
+									<span className="font-normal text-zinc-400">
+										{" "}
+										· {slot.detail}
+									</span>
+								)}
 							</p>
+							{company && (
+								<div className="mt-2">
+									<CompanyMark company={company} small />
+								</div>
+							)}
 						</div>
 					</div>
 				) : (
@@ -490,13 +560,13 @@ function SlotRow({
 			{/* md up */}
 			{slot.person ? (
 				<>
-					<div className="hidden min-w-0 items-center gap-3 md:flex">
+					<div className="hidden min-w-0 items-center gap-4 md:flex">
 						<Avatar name={slot.person} />
-						<span className={text.smallHeading}>{slot.person}</span>
+						<span className={text.cardTitle}>{slot.person}</span>
 					</div>
-					<span className="hidden min-w-0 text-base text-zinc-300 md:block">
-						{company}
-					</span>
+					<div className="hidden min-w-0 items-center md:flex">
+						{company && <CompanyMark company={company} />}
+					</div>
 					<div className="hidden min-w-0 md:block">
 						<Title slot={slot} besideSpeaker />
 					</div>
