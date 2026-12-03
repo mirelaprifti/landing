@@ -797,10 +797,15 @@ function SlotRow({
 			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} border-b border-zinc-800 py-4 ${
 				slot.kind === "break" || isNow ? "bg-zinc-900" : ""
 			} ${
-				/* Talks and workshop blocks get room to breathe on desktop:
-				   128px at least, so a two-line title never crowds its rules.
-				   Breaks and housekeeping rows stay short — they're pauses. */
-				slot.person ? "md:min-h-32" : ""
+				/* Every session — talks, workshop blocks, community activities —
+				   gets room to breathe on desktop: 128px at least, so a two-line
+				   title never crowds its rules. Breaks get a little extra padding
+				   but stay well under that — they're pauses. */
+				slot.kind === "session"
+					? "md:min-h-32"
+					: slot.kind === "break"
+						? "md:py-6"
+						: ""
 			}`}
 		>
 			{/* "Now" — a white rule on the row's leading edge */}
