@@ -261,7 +261,7 @@ const DAYS: Day[] = [
 			{
 				time: "11:30",
 				kind: "session",
-				title: "The E Stack",
+				title: "Frontend for Agents & Humans",
 				person: "Devin Jameson",
 			},
 			{
