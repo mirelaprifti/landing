@@ -585,7 +585,9 @@ function BreakPicture({ emoji }: { emoji: string }) {
 			aria-hidden="true"
 			className={`${media} flex items-center justify-center bg-zinc-800 text-xl leading-none md:text-2xl`}
 		>
-			{emoji}
+			{/* Same pale ink as the food drawings, so no break picture is the
+			    one splash of colour in the table. */}
+			<span className={foodInk}>{emoji}</span>
 		</span>
 	);
 }
@@ -681,7 +683,7 @@ function MenuStrip({ slot, menu }: { slot: Slot; menu: Dish[] }) {
 						<img
 							src={getAssetPath(item.src)}
 							alt={item.name}
-							className="h-6 w-auto md:h-8"
+							className={`h-6 w-auto md:h-8 ${foodInk}`}
 						/>
 					</li>
 				))}
@@ -689,6 +691,12 @@ function MenuStrip({ slot, menu }: { slot: Slot; menu: Dish[] }) {
 		</div>
 	);
 }
+
+/* Food drawings render in white and light grey, not their own colours:
+   colour would pull the eye from the sessions, which are the content. The
+   contrast is squeezed toward light so dark dishes (brownie, muffin) still
+   sit in the same pale range, while each drawing keeps its line detail. */
+const foodInk = "[filter:grayscale(1)_brightness(1.9)_contrast(0.45)]";
 
 /* Which three pictures each compact break shows. Every menu is dealt out
    like a shuffled deck: a menu's first compact row takes the first three
@@ -767,7 +775,7 @@ function CompactMenu({
 						<img
 							src={getAssetPath(item.src)}
 							alt={item.name}
-							className="h-5 w-auto md:h-6"
+							className={`h-5 w-auto md:h-6 ${foodInk}`}
 						/>
 					</li>
 				))}
