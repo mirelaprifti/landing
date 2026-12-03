@@ -771,7 +771,7 @@ function SpeakerPlaceholder({ name }: { name: string }) {
  *  black and white with a faint cool cast, and the darker tones pulled
  *  down while the highlights stay put. Rendered once; portraits point at
  *  it by id. */
-export function SpeakerPhotoGrade() {
+function SpeakerPhotoGrade() {
 	return (
 		<svg aria-hidden="true" className="absolute h-0 w-0">
 			<filter id="speaker-photo-grade" colorInterpolationFilters="sRGB">

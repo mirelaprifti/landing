@@ -3,7 +3,7 @@ import { Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
 import { GridOverlay } from "../GridOverlay";
-import { SPEAKERS, SpeakerPhotoGrade } from "./EffectDaysLivornoPage";
+import { SPEAKERS } from "./EffectDaysLivornoPage";
 import { EffectDaysNavigation } from "./EffectDaysNavigation";
 import { EnjoyEffectDaysCTA } from "./EnjoyEffectDaysCTA";
 import { Footer } from "./Footer";
@@ -47,7 +47,24 @@ type Slot = {
 	person?: string;
 	/** Short secondary line under the title. */
 	detail?: string;
+	/** Breaks only: a small picture in the portrait slot. */
+	emoji?: string;
 };
+
+/* People on the schedule who aren't in the speaker grid: workshop hosts and
+   late additions. Looked up after SPEAKERS. */
+const EXTRA_PEOPLE: { name: string; company?: string; photo?: string }[] = [
+	{
+		name: "Maxwell Brown",
+		company: "Effectful Technologies",
+		photo: "/assets/images/maxwell_brown.png",
+	},
+	{ name: "Eric Clemmons", photo: "/assets/effect-days/eric-clemmons.jpg" },
+];
+
+const findPerson = (name: string) =>
+	SPEAKERS.find((s) => s.name === name) ??
+	EXTRA_PEOPLE.find((p) => p.name === name);
 
 type Day = {
 	id: string;
@@ -75,6 +92,7 @@ const DAYS: Day[] = [
 				kind: "logistics",
 				title: "Doors open",
 				detail: "Breakfast",
+				emoji: "🥐",
 			},
 			{
 				time: "09:30",
@@ -83,7 +101,7 @@ const DAYS: Day[] = [
 				person: "John A. De Goes",
 				detail: "Morning, part 1",
 			},
-			{ time: "11:00", kind: "break", title: "Coffee break" },
+			{ time: "11:00", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
 				time: "11:30",
 				kind: "session",
@@ -91,20 +109,20 @@ const DAYS: Day[] = [
 				person: "John A. De Goes",
 				detail: "Morning, part 2",
 			},
-			{ time: "12:45", kind: "break", title: "Lunch" },
+			{ time: "12:45", kind: "break", title: "Lunch", emoji: "🍝" },
 			{
 				time: "14:15",
 				kind: "session",
 				title: "Workshop",
-				person: "Maximilian Schwarzmüller",
+				person: "Maxwell Brown",
 				detail: "Afternoon, part 1",
 			},
-			{ time: "15:45", kind: "break", title: "Coffee break" },
+			{ time: "15:45", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
 				time: "16:15",
 				kind: "session",
 				title: "Workshop",
-				person: "Maximilian Schwarzmüller",
+				person: "Maxwell Brown",
 				detail: "Afternoon, part 2",
 			},
 			{ time: "17:30", end: "18:00", kind: "logistics", title: "Closing" },
@@ -138,7 +156,7 @@ const DAYS: Day[] = [
 				title: "Talk",
 				person: "Rhys Sullivan",
 			},
-			{ time: "11:00", kind: "break", title: "Coffee break" },
+			{ time: "11:00", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
 				time: "11:30",
 				kind: "session",
@@ -152,7 +170,7 @@ const DAYS: Day[] = [
 				title: "Talk",
 				person: "John A. De Goes",
 			},
-			{ time: "13:00", kind: "break", title: "Lunch" },
+			{ time: "13:00", kind: "break", title: "Lunch", emoji: "🍝" },
 			{
 				time: "14:30",
 				kind: "session",
@@ -167,7 +185,7 @@ const DAYS: Day[] = [
 				person: "Maximilian Schwarzmüller",
 			},
 			{ time: "16:00", kind: "session", title: "Talk", person: "Joel Hooks" },
-			{ time: "16:30", kind: "break", title: "Coffee break" },
+			{ time: "16:30", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
 				time: "17:00",
 				kind: "session",
@@ -182,7 +200,13 @@ const DAYS: Day[] = [
 				person: "Michael Arnaldi",
 			},
 			{ time: "18:30", kind: "logistics", title: "Venue closes" },
-			{ time: "19:30", end: "23:00", kind: "break", title: "Afterparty" },
+			{
+				time: "19:30",
+				end: "23:00",
+				kind: "break",
+				title: "Afterparty",
+				emoji: "🎉",
+			},
 		],
 	},
 	{
@@ -195,15 +219,15 @@ const DAYS: Day[] = [
 		slots: [
 			{ time: "09:00", kind: "logistics", title: "Doors open" },
 			{ time: "09:45", kind: "session", title: "Project showcase" },
-			{ time: "11:00", kind: "break", title: "Coffee break" },
+			{ time: "11:00", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
 				time: "11:30",
 				kind: "session",
 				title: "Unconference table discussions",
 			},
-			{ time: "13:00", kind: "break", title: "Lunch" },
+			{ time: "13:00", kind: "break", title: "Lunch", emoji: "🍝" },
 			{ time: "14:30", kind: "session", title: "Table takeaways" },
-			{ time: "15:45", kind: "break", title: "Coffee break" },
+			{ time: "15:45", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
 				time: "16:15",
 				kind: "session",
@@ -215,6 +239,7 @@ const DAYS: Day[] = [
 				end: "20:00",
 				kind: "logistics",
 				title: "Dinner & drinks",
+				emoji: "🍷",
 				detail: "Optional",
 			},
 		],
@@ -270,27 +295,45 @@ function useLivornoNow() {
 
 /* ── Pieces ────────────────────────────────────────────────────────────── */
 
-/** Small square portrait in the same grade as the speaker grid. */
+/* Every portrait and picture sits in the same 32px square, so names and
+   titles line up down the table. */
+const media = "h-8 w-8 shrink-0";
+
+/** Small square portrait, in its original colour. */
 function Avatar({ name }: { name: string }) {
-	const speaker = SPEAKERS.find((s) => s.name === name);
-	if (!speaker?.photo) {
+	const person = findPerson(name);
+	if (!person?.photo) {
 		const initials = name
 			.split(" ")
 			.map((part) => part[0])
 			.join("")
 			.slice(0, 2);
 		return (
-			<span className="flex h-10 w-10 shrink-0 items-center justify-center border border-dashed border-zinc-700 font-mono text-xs font-medium tracking-wider text-zinc-400">
+			<span
+				className={`${media} flex items-center justify-center border border-dashed border-zinc-700 font-mono text-[0.625rem] font-medium tracking-wider text-zinc-400`}
+			>
 				{initials}
 			</span>
 		);
 	}
 	return (
 		<img
-			src={getAssetPath(speaker.photo)}
+			src={getAssetPath(person.photo)}
 			alt=""
-			className="h-10 w-10 shrink-0 object-cover [filter:url(#speaker-photo-grade)]"
+			className={`${media} object-cover`}
 		/>
+	);
+}
+
+/** A break's picture, in a quiet tile the size of a portrait. */
+function BreakPicture({ emoji }: { emoji: string }) {
+	return (
+		<span
+			aria-hidden="true"
+			className={`${media} flex items-center justify-center bg-zinc-800/70 text-base leading-none`}
+		>
+			{emoji}
+		</span>
 	);
 }
 
@@ -298,29 +341,32 @@ function SlotRow({
 	slot,
 	duration,
 	isNow,
+	reserveMedia,
 }: {
 	slot: Slot;
 	duration: number;
 	isNow: boolean;
+	/** Keep the portrait slot open on rows without one, so text aligns. */
+	reserveMedia: boolean;
 }) {
-	const company = slot.person
-		? SPEAKERS.find((s) => s.name === slot.person)?.company
-		: undefined;
+	const company = slot.person ? findPerson(slot.person)?.company : undefined;
 	const muted = slot.kind !== "session";
 
 	/* Talks lead with the person; everything else leads with the title. */
 	const isTalk = slot.title === "Talk" && slot.person;
+	/* Keynote and closing remarks are talk-length too. */
+	const isConferenceSlot = Boolean(slot.person) && !slot.detail;
 
 	return (
 		<li
-			className={`relative grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 border-b border-zinc-800 px-4 py-4 sm:grid-cols-[7rem_1fr_auto] sm:px-6 ${
+			className={`relative grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 border-b border-zinc-800 px-4 py-2.5 sm:grid-cols-[7rem_1fr_auto] sm:px-6 ${
 				slot.kind === "break" ? "bg-zinc-900/60" : ""
 			} ${isNow ? "bg-zinc-900" : ""}`}
 		>
 			{/* "Now" — a white rule on the row's leading edge */}
 			{isNow && <span className="absolute inset-y-0 left-0 w-0.5 bg-white" />}
 
-			<div className="flex flex-col items-start gap-1.5">
+			<div className="flex flex-wrap items-center gap-2">
 				<time
 					className={`font-mono text-sm tabular-nums ${
 						muted ? "text-zinc-500" : "text-white"
@@ -331,37 +377,41 @@ function SlotRow({
 				{isNow && <span className={`${text.micro} ${chip}`}>Now</span>}
 			</div>
 
-			<div className="flex min-w-0 items-center gap-4">
-				{slot.person && <Avatar name={slot.person} />}
-				<div className="min-w-0">
-					{isTalk ? (
-						<>
-							<p className={text.smallHeading}>{slot.person}</p>
-							{company && <p className={text.cardBody}>{company}</p>}
-						</>
-					) : (
-						<>
-							<p
-								className={
-									muted ? "text-base text-zinc-400" : text.smallHeading
-								}
-							>
-								{slot.title}
-							</p>
-							{(slot.person || slot.detail) && (
-								<p className={text.cardBody}>
-									{[slot.person, slot.detail].filter(Boolean).join(" · ")}
-								</p>
-							)}
-						</>
-					)}
-				</div>
+			<div className="flex min-w-0 items-center gap-3">
+				{slot.person ? (
+					<Avatar name={slot.person} />
+				) : slot.emoji ? (
+					<BreakPicture emoji={slot.emoji} />
+				) : (
+					reserveMedia && <span className={media} />
+				)}
+				{/* One line from sm up: the lead, then the secondary text beside it
+				    in grey. On phones the secondary drops under the lead. */}
+				<p className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-2">
+					<span
+						className={muted ? "text-base text-zinc-400" : text.smallHeading}
+					>
+						{isTalk ? slot.person : slot.title}
+					</span>
+					{(() => {
+						const secondary = isTalk
+							? company
+							: [slot.person, slot.detail].filter(Boolean).join(" · ");
+						return secondary ? (
+							<span className="text-sm text-zinc-500">{secondary}</span>
+						) : null;
+					})()}
+				</p>
 			</div>
 
 			<span className={`${text.micro} hidden sm:block`}>
-				{/* Housekeeping rows and a day's open-ended last slot carry no
-				    length: "1h" against "Venue closes" would mean nothing. */}
-				{slot.kind !== "logistics" && !slot.end && formatDuration(duration)}
+				{/* Lengths only where they vary: workshop blocks and breaks. Talks
+				    are all 30 minutes, housekeeping rows have no length worth
+				    giving, and a day's open-ended last slot has none. */}
+				{!isConferenceSlot &&
+					slot.kind !== "logistics" &&
+					!slot.end &&
+					formatDuration(duration)}
 			</span>
 		</li>
 	);
@@ -424,7 +474,6 @@ export function EffectDaysSchedulePage() {
 
 			<EffectDaysNavigation activePath="/effect-days/schedule" />
 			<GridOverlay />
-			<SpeakerPhotoGrade />
 
 			{/* Container edge lines, as on the other Effect Days pages */}
 			<div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-0 hidden lg:block">
@@ -524,14 +573,16 @@ export function EffectDaysSchedulePage() {
 										slot={slot}
 										duration={end - start}
 										isNow={isNow}
+										reserveMedia={day.slots.some((s) => s.person || s.emoji)}
 									/>
 								);
 							})}
 						</ol>
 
 						<p className={`${text.cardBody} mt-6`}>
-							Talk titles are announced closer to the event. Times may shift
-							slightly on the day.
+							{day.id === "conference" &&
+								"Talk titles are announced closer to the event. "}
+							Times may shift slightly on the day.
 						</p>
 					</div>
 				</section>
