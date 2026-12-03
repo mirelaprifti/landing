@@ -17,7 +17,6 @@ const text = {
 	subtitle: "mt-4 text-lg text-zinc-600 dark:text-zinc-400",
 	cardTitle: "text-lg font-semibold text-zinc-900 dark:text-white",
 	smallHeading: "text-base font-semibold text-zinc-900 dark:text-white",
-	cardBody: "mt-1 text-sm leading-normal text-zinc-600 dark:text-zinc-400",
 	micro:
 		"font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400",
 };
@@ -70,8 +69,7 @@ const EXTRA_PEOPLE: { name: string; company?: string; photo?: string }[] = [
 /* Company marks for the Company column, flattened to one white ink like the
    sponsor wall, so no brand's own colour outshouts the rest. Heights are set
    by eye so wordmarks, stacked lockups and short marks read at one optical
-   size. A company without a mark here (Anomaly, RatStack — no usable file
-   yet) falls back to its name. */
+   size. A company without a mark here (Anomaly — no usable file yet) falls back to its name. */
 const COMPANY_LOGOS: Record<
 	string,
 	{
@@ -87,6 +85,7 @@ const COMPANY_LOGOS: Record<
 	Warp: { src: "/assets/effect-days/warp.svg", className: "h-5" },
 	Executor: { src: "/assets/effect-days/executor-mono.png", className: "h-5" },
 	Foldkit: { src: "/assets/ecosystem/foldkit-logo.svg", className: "h-5" },
+	"Rat Stack": { src: "/assets/effect-days/ratstack.svg", className: "h-4.5" },
 	Factory: { src: "/assets/effect-days/factory.svg", className: "h-3.5" },
 	Ziverge: { src: "/assets/effect-days/ziverge.svg", className: "h-3.5" },
 	Cloudflare: { src: "/assets/effect-days/cloudflare.svg", className: "h-7" },
@@ -743,10 +742,6 @@ export function EffectDaysSchedulePage() {
 								);
 							})}
 						</ol>
-
-						<p className={`${text.cardBody} mt-6`}>
-							Times may shift slightly on the day.
-						</p>
 					</div>
 				</section>
 

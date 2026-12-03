@@ -137,7 +137,7 @@ export const SPEAKERS: {
 	},
 	{
 		name: "Joel Hooks",
-		company: "RatStack",
+		company: "Rat Stack",
 		photo: "/assets/effect-days/joel-hooks.jpg",
 		x: "joelhooks",
 	},
