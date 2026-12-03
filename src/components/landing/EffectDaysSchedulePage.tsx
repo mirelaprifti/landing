@@ -696,6 +696,13 @@ const COMPACT_PICKS = (() => {
 			);
 		}
 	}
+	/* Editorial swap: Conference and Community Day trade lunch pictures. */
+	const conferenceLunch = picks.get("conference-13:00");
+	const communityLunch = picks.get("community-13:00");
+	if (conferenceLunch && communityLunch) {
+		picks.set("conference-13:00", communityLunch);
+		picks.set("community-13:00", conferenceLunch);
+	}
 	return picks;
 })();
 
