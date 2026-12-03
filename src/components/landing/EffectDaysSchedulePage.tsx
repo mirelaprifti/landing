@@ -722,13 +722,13 @@ function CompactMenu({
 	return (
 		<div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
 			<p className="text-base text-zinc-300">{slot.title}</p>
-			<ul aria-label="On the menu" className="flex items-center gap-2">
+			<ul aria-label="On the menu" className="flex items-center gap-1.5">
 				{picks.map((item) => (
 					<li key={item.name} title={item.name}>
 						<img
 							src={getAssetPath(item.src)}
 							alt={item.name}
-							className="h-5 w-auto md:h-6"
+							className="h-4 w-auto md:h-5"
 						/>
 					</li>
 				))}
