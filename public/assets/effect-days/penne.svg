@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- A bowl of penne in tomato sauce with a basil leaf, emoji-style. -->
+  <!-- sauce mound -->
+  <path d="M10 34 C12 22 22 16 32 16 C42 16 52 22 54 34 Z" fill="#D9452B"/>
+  <!-- penne: angled tubes with cut ends -->
+  <g stroke="#B9791A" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M14 30 L26 20 L30 24 L18 34 Z" fill="#F6C453"/>
+    <path d="M26 31 L36 18 L40 21 L30 34 Z" fill="#F8CF6A"/>
+    <path d="M34 30 L48 22 L50 27 L37 34 Z" fill="#F6C453"/>
+    <path d="M20 26 L33 27 L32 32 L19 31 Z" fill="#F8CF6A"/>
+    <path d="M39 25 L46 32 L42 35 L35 28 Z" fill="#EDB64A"/>
+  </g>
+  <!-- tube ridges -->
+  <g stroke="#E0A63A" stroke-width="1.2" stroke-linecap="round">
+    <path d="M19 27 L23 31 M22 25 L26 29"/>
+    <path d="M30 25 L34 28 M33 21.5 L37 24.5"/>
+    <path d="M39 26.5 L41 31 M43 24.5 L45 29"/>
+  </g>
+  <!-- sauce drips over the pasta -->
+  <path d="M24 22 C26 20 29 21 28 23 C27 25 24 24 24 22 Z" fill="#D9452B"/>
+  <path d="M40 27 C42 26 44 27 43 29 C42 30 39 29 40 27 Z" fill="#D9452B"/>
+  <!-- basil leaf -->
+  <path d="M31 17 C34 12 40 11 42 13 C40 17 35 19 31 17 Z" fill="#4CAF50" stroke="#2E7D32" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M32.5 16.5 L40 13.5" stroke="#2E7D32" stroke-width="1" stroke-linecap="round"/>
+  <!-- bowl -->
+  <path d="M6 33 H58 C58 45 47 54 32 54 C17 54 6 45 6 33 Z" fill="#F4F4F5" stroke="#A1A1AA" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M6 33 H58" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"/>
+  <!-- bowl band -->
+  <path d="M10 39 C18 41 46 41 54 39" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- bowl shine -->
+  <path d="M14 43 C16 47 20 50 24 51" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <!-- foot -->
+  <path d="M24 54 H40 L38 58 H26 Z" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="2" stroke-linejoin="round"/>
+</svg>

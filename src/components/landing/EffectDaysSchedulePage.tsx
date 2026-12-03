@@ -48,6 +48,7 @@ type Slot = {
 	/** Short secondary line under the title. */
 	detail?: string;
 	/** Breaks only: a small picture in the portrait slot. */
+	/** An emoji, or a path to a drawn picture where no emoji fits. */
 	emoji?: string;
 };
 
@@ -154,6 +155,10 @@ const findPerson = (name: string) =>
 	SPEAKERS.find((s) => s.name === name) ??
 	EXTRA_PEOPLE.find((p) => p.name === name);
 
+/* There's only one pasta emoji, and it's spaghetti — a bowl of penne is drawn
+   instead, in the same emoji style. */
+const LUNCH_PICTURE = "/assets/effect-days/penne.svg";
+
 /** Every day opens on the same row; only the time changes. */
 const doorsOpen = (time: string): Slot => ({
 	time,
@@ -200,7 +205,7 @@ const DAYS: Day[] = [
 				person: "John A. De Goes",
 				detail: "Morning session 2",
 			},
-			{ time: "12:45", kind: "break", title: "Lunch", emoji: "🍝" },
+			{ time: "12:45", kind: "break", title: "Lunch", emoji: LUNCH_PICTURE },
 			{
 				time: "14:15",
 				kind: "session",
@@ -271,7 +276,7 @@ const DAYS: Day[] = [
 				title: "Introducing Shem: Principled Agents & Beyond",
 				person: "John A. De Goes",
 			},
-			{ time: "13:00", kind: "break", title: "Lunch", emoji: "🍝" },
+			{ time: "13:00", kind: "break", title: "Lunch", emoji: LUNCH_PICTURE },
 			{
 				time: "14:30",
 				kind: "session",
@@ -341,7 +346,7 @@ const DAYS: Day[] = [
 				kind: "session",
 				title: "Unconference table discussions",
 			},
-			{ time: "13:00", kind: "break", title: "Lunch", emoji: "🍝" },
+			{ time: "13:00", kind: "break", title: "Lunch", emoji: LUNCH_PICTURE },
 			{ time: "14:30", kind: "session", title: "Table takeaways" },
 			{ time: "15:45", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
@@ -449,7 +454,15 @@ function BreakPicture({ emoji }: { emoji: string }) {
 			aria-hidden="true"
 			className={`${media} flex items-center justify-center bg-zinc-800 text-xl leading-none md:text-2xl`}
 		>
-			{emoji}
+			{emoji.startsWith("/") ? (
+				<img
+					src={getAssetPath(emoji)}
+					alt=""
+					className="h-6 w-6 md:h-7 md:w-7"
+				/>
+			) : (
+				emoji
+			)}
 		</span>
 	);
 }
