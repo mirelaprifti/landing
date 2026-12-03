@@ -650,7 +650,7 @@ export function EffectDaysSchedulePage() {
 				</section>
 
 				<div className="border-t border-zinc-800" />
-				<EnjoyEffectDaysCTA />
+				<EnjoyEffectDaysCTA showScheduleLink={false} />
 			</main>
 
 			<Footer activePath="/events" hideCommunityBorder />

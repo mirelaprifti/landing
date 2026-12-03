@@ -1,4 +1,6 @@
-import { SoldOutButton } from "@/components/ui";
+import { Button } from "@/components/ui";
+import { Icon } from "@/components/ui/Icon";
+import { getAssetPath } from "../../utils/assetPath";
 import { SaveToCalendar } from "./SaveToCalendar";
 
 /**
@@ -6,7 +8,8 @@ import { SaveToCalendar } from "./SaveToCalendar";
  *
  * Rendered on both the Effect Days page and About Livorno, which used to keep
  * byte-identical copies. It is one component so a change lands on both — the
- * pages differ only in where the ticket button points.
+ * schedule page drops the "View schedule" button, which would only point
+ * back at itself.
  *
  * Callers still place their own <SectionDivider /> above it.
  */
@@ -23,7 +26,11 @@ const text = {
 /* Styleguide chrome strings — copy verbatim. */
 const container = "mx-auto w-full max-w-[73.75rem] px-4";
 
-export function EnjoyEffectDaysCTA() {
+export function EnjoyEffectDaysCTA({
+	showScheduleLink = true,
+}: {
+	showScheduleLink?: boolean;
+} = {}) {
 	return (
 		<section className="relative overflow-hidden py-24 md:py-32">
 			{/* Single horizontal line — sits on the CTA heading's first-line baseline.
@@ -72,7 +79,18 @@ export function EnjoyEffectDaysCTA() {
 							<span className="absolute right-0 bottom-0 h-3 w-3 border-r border-b border-zinc-300 dark:border-zinc-700" />
 
 							{/* Matches Save to calendar's text-sm / py-3.5 below it. */}
-							<SoldOutButton size="lg" className="w-full py-3.5 text-sm" />
+							{/* Tickets are gone, so the lead CTA is the schedule. */}
+							{showScheduleLink && (
+								<Button
+									href={getAssetPath("/effect-days/schedule")}
+									variant="primary"
+									size="lg"
+									className="w-full py-3.5 text-sm"
+								>
+									View schedule
+									<Icon name="arrow-right" className="text-base" />
+								</Button>
+							)}
 							{/* With tickets gone the date is the one thing left to take away. */}
 							<SaveToCalendar fullWidth />
 						</div>
