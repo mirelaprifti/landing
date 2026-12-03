@@ -50,6 +50,8 @@ type Slot = {
 	/** Breaks only: a small picture in the portrait slot. */
 	/** An emoji, or a path to a drawn picture where no emoji fits. */
 	emoji?: string;
+	/** Lunch only: what's on the buffet, as a strip of small pictures. */
+	menu?: Dish[];
 };
 
 /* People on the schedule who aren't in the speaker grid: workshop hosts and
@@ -155,6 +157,35 @@ const findPerson = (name: string) =>
 	SPEAKERS.find((s) => s.name === name) ??
 	EXTRA_PEOPLE.find((p) => p.name === name);
 
+/* The venue's three buffet menus, one per day in order. Each dish worth
+   picturing gets an emoji; the name is its hover label and accessible text.
+   Water and coffee come with every buffet and aren't shown, and neither is
+   the trofie with pumpkin, served every day: the plate in the row's tile
+   already stands for the pasta (and the only pumpkin emoji is a carved
+   jack-o'-lantern). */
+type Dish = { emoji: string; name: string };
+const dish = {
+	salad: { emoji: "🥗", name: "Radicchio, apple & balsamic salad" },
+	quiche: { emoji: "🥧", name: "Quiche Lorraine" },
+	girella: {
+		emoji: "🧀",
+		name: "Fresh pasta roll with roast ham, cheese fondue & thyme béchamel",
+	},
+	pork: {
+		emoji: "🥩",
+		name: "Cinta senese pork bites with sage cannellini beans",
+	},
+	beans: { emoji: "🫘", name: "Cannellini beans with sage" },
+	bread: { emoji: "🥖", name: "Artisan bread" },
+	dessert: { emoji: "🍰", name: "Dessert of the day" },
+	wine: { emoji: "🍷", name: "Tuscan red & white wines" },
+} satisfies Record<string, Dish>;
+const MENUS: Dish[][] = [
+	[dish.salad, dish.quiche, dish.bread, dish.dessert, dish.wine],
+	[dish.salad, dish.quiche, dish.girella, dish.bread, dish.dessert, dish.wine],
+	[dish.pork, dish.beans, dish.bread, dish.dessert, dish.wine],
+];
+
 /* There's only one pasta emoji, and it's spaghetti — a plate of penne is drawn
    instead, in the same emoji style. */
 const LUNCH_PICTURE = "/assets/effect-days/penne.svg";
@@ -205,7 +236,13 @@ const DAYS: Day[] = [
 				person: "John A. De Goes",
 				detail: "Morning session 2",
 			},
-			{ time: "12:45", kind: "break", title: "Lunch", emoji: LUNCH_PICTURE },
+			{
+				time: "12:45",
+				kind: "break",
+				title: "Lunch",
+				emoji: LUNCH_PICTURE,
+				menu: MENUS[0],
+			},
 			{
 				time: "14:15",
 				kind: "session",
@@ -276,7 +313,13 @@ const DAYS: Day[] = [
 				title: "Introducing Shem: Principled Agents & Beyond",
 				person: "John A. De Goes",
 			},
-			{ time: "13:00", kind: "break", title: "Lunch", emoji: LUNCH_PICTURE },
+			{
+				time: "13:00",
+				kind: "break",
+				title: "Lunch",
+				emoji: LUNCH_PICTURE,
+				menu: MENUS[1],
+			},
 			{
 				time: "14:30",
 				kind: "session",
@@ -346,7 +389,13 @@ const DAYS: Day[] = [
 				kind: "session",
 				title: "Unconference table discussions",
 			},
-			{ time: "13:00", kind: "break", title: "Lunch", emoji: LUNCH_PICTURE },
+			{
+				time: "13:00",
+				kind: "break",
+				title: "Lunch",
+				emoji: LUNCH_PICTURE,
+				menu: MENUS[2],
+			},
 			{ time: "14:30", kind: "session", title: "Table takeaways" },
 			{ time: "15:45", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
@@ -455,11 +504,7 @@ function BreakPicture({ emoji }: { emoji: string }) {
 			className={`${media} flex items-center justify-center bg-zinc-800 text-xl leading-none md:text-2xl`}
 		>
 			{emoji.startsWith("/") ? (
-				<img
-					src={getAssetPath(emoji)}
-					alt=""
-					className="h-auto w-8 md:w-9"
-				/>
+				<img src={getAssetPath(emoji)} alt="" className="h-auto w-8 md:w-9" />
 			) : (
 				emoji
 			)}
@@ -505,20 +550,37 @@ function Title({ slot, lead }: { slot: Slot; lead?: boolean }) {
 	return (
 		<div className="flex min-w-0 items-center gap-3">
 			{slot.emoji && <BreakPicture emoji={slot.emoji} />}
-			<div className="min-w-0">
-				<p
-					className={
-						muted
-							? "text-base text-zinc-300"
-							: lead
-								? text.cardTitle
-								: text.smallHeading
-					}
-				>
-					{slot.title}
-				</p>
-				{slot.detail && (
-					<p className="mt-0.5 text-sm text-zinc-400">{slot.detail}</p>
+			{/* With a menu, the strip sits beside the title from md up and
+			    drops under it on phones. */}
+			<div className="flex min-w-0 flex-col gap-1.5 md:flex-row md:items-center md:gap-5">
+				<div className="min-w-0">
+					<p
+						className={
+							muted
+								? "text-base text-zinc-300"
+								: lead
+									? text.cardTitle
+									: text.smallHeading
+						}
+					>
+						{slot.title}
+					</p>
+					{slot.detail && (
+						<p className="mt-0.5 text-sm text-zinc-400">{slot.detail}</p>
+					)}
+				</div>
+				{slot.menu && (
+					<ul
+						aria-label="On the menu"
+						className="flex gap-1 text-sm leading-none md:gap-1.5 md:text-lg"
+					>
+						{slot.menu.map((item) => (
+							<li key={item.name} title={item.name}>
+								<span aria-hidden="true">{item.emoji}</span>
+								<span className="sr-only">{item.name}</span>
+							</li>
+						))}
+					</ul>
 				)}
 			</div>
 		</div>
