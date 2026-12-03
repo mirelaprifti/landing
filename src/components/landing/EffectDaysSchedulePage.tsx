@@ -486,15 +486,7 @@ const DAYS: Day[] = [
 				kind: "session",
 				title: "Open discussion & networking",
 			},
-			{ time: "16:45", kind: "session", title: "Wrap-up" },
-			{
-				time: "17:30",
-				end: "20:00",
-				kind: "logistics",
-				title: "Dinner & drinks",
-				emoji: "🍷",
-				detail: "Optional",
-			},
+			{ time: "16:45", end: "17:30", kind: "session", title: "Wrap-up" },
 		],
 	},
 ];
