@@ -70,8 +70,8 @@ const EXTRA_PEOPLE: { name: string; company?: string; photo?: string }[] = [
 /* Company marks for the Company column, flattened to one white ink like the
    sponsor wall, so no brand's own colour outshouts the rest. Heights are set
    by eye so wordmarks, stacked lockups and short marks read at one optical
-   size. A company without a mark here (Anomaly, RatStack, HumanLayer — no
-   usable file yet) falls back to its name. */
+   size. A company without a mark here (Anomaly, RatStack — no usable file
+   yet) falls back to its name. */
 const COMPANY_LOGOS: Record<
 	string,
 	{
@@ -87,6 +87,7 @@ const COMPANY_LOGOS: Record<
 	Warp: { src: "/assets/effect-days/warp.svg", className: "h-5" },
 	Executor: { src: "/assets/effect-days/executor-mono.png", className: "h-5" },
 	Foldkit: { src: "/assets/ecosystem/foldkit-logo.svg", className: "h-5" },
+	Factory: { src: "/assets/effect-days/factory.svg", className: "h-3.5" },
 	Ziverge: { src: "/assets/effect-days/ziverge.svg", className: "h-3.5" },
 	Cloudflare: { src: "/assets/effect-days/cloudflare.svg", className: "h-7" },
 	Alchemy: { src: "/assets/effect-days/alchemy.svg", className: "h-6" },

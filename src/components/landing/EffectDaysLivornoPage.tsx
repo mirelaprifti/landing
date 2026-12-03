@@ -161,7 +161,7 @@ export const SPEAKERS: {
 	},
 	{
 		name: "Kyle Mistele",
-		company: "HumanLayer",
+		company: "Factory",
 		photo: "/assets/effect-days/kyle-mistele.png",
 		x: "0xblacklight",
 	},
