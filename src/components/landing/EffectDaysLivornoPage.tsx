@@ -402,11 +402,10 @@ const SPONSORS: {
 		name: "Academind",
 		tier: "Community",
 		/* Stacked lockup — mark over two lines of type — so it sets taller
-		   than its one-line row-mates; at this height its letters match
-		   Cloudflare's stacked wordmark a row up, while its footprint stays
-		   smaller than a partner mark's. */
+		   than its one-line row-mates, but only enough that its letters sit
+		   at their size; any taller and its solid mark outweighs the row. */
 		logo: "/assets/effect-days/academind.svg",
-		logoHeight: "h-12",
+		logoHeight: "h-10",
 		websiteUrl: "https://academind.com/",
 	},
 	{
