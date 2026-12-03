@@ -87,7 +87,7 @@ export const SPEAKERS: {
 }[] = [
 	{
 		name: "Kit Langton",
-		company: "OpenCode",
+		company: "Anomaly",
 		photo: "/assets/effect-days/kit-langton.png",
 		x: "kitlangton",
 		host: true,
@@ -137,7 +137,7 @@ export const SPEAKERS: {
 	},
 	{
 		name: "Joel Hooks",
-		company: "egghead.io",
+		company: "RatStack",
 		photo: "/assets/effect-days/joel-hooks.jpg",
 		x: "joelhooks",
 	},

@@ -70,22 +70,16 @@ const EXTRA_PEOPLE: { name: string; company?: string; photo?: string }[] = [
 /* Company marks for the Company column, flattened to one white ink like the
    sponsor wall, so no brand's own colour outshouts the rest. Heights are set
    by eye so wordmarks, stacked lockups and short marks read at one optical
-   size. A company without a mark here (egghead.io, silklang.org, HumanLayer —
-   no usable file yet) falls back to its name. */
+   size. A company without a mark here (Anomaly, RatStack, HumanLayer — no
+   usable file yet) falls back to its name. */
 const COMPANY_LOGOS: Record<
 	string,
 	{
 		src: string;
 		className: string;
-		/** Already white-on-dark, and flattening would fill its counters in. */
-		keepInk?: boolean;
 	}
 > = {
-	OpenCode: {
-		src: "/assets/effect-jobs-logos/opencode-wordmark-dark.svg",
-		className: "h-4",
-		keepInk: true,
-	},
+	"silklang.org": { src: "/assets/effect-days/silk.svg", className: "h-7" },
 	Novelcrafter: {
 		src: "/assets/effect-days/novelcrafter.svg",
 		className: "h-6",
@@ -121,7 +115,7 @@ function CompanyMark({ company, small }: { company: string; small?: boolean }) {
 			src={getAssetPath(logo.src)}
 			alt={company}
 			/* On phones the mark sits under the name at three quarters size. */
-			className={`w-auto max-w-[9rem] object-contain object-left ${logo.keepInk ? "" : "brightness-0 invert"} ${logo.className} ${small ? "origin-left scale-75" : ""}`}
+			className={`w-auto max-w-[9rem] object-contain object-left brightness-0 invert ${logo.className} ${small ? "origin-left scale-75" : ""}`}
 		/>
 	);
 }
