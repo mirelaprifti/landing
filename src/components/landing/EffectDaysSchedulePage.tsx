@@ -383,9 +383,9 @@ function useLivornoNow() {
 /* ── Pieces ────────────────────────────────────────────────────────────── */
 
 /* Portraits and break pictures share one square, so they line up down the
-   table: 56px from md up, 48px on phones — big enough that the faces lead
-   the row. */
-const media = "h-12 w-12 shrink-0 md:h-14 md:w-14";
+   table: 48px from md up, 40px on phones — present, but a step behind the
+   talk title. */
+const media = "h-10 w-10 shrink-0 md:h-12 md:w-12";
 
 /** Small square portrait, in its original colour. */
 function Avatar({ name }: { name: string }) {
@@ -426,15 +426,16 @@ function BreakPicture({ emoji }: { emoji: string }) {
 }
 
 /* The table's columns. From md up, on days with speakers:
-   start · speaker · company · session · length. The speaker leads, so a
-   talk row reads "who" first; the session column is the widest, since talk
-   titles run long. Rows without a speaker (breaks, doors) run their title across the
-   speaker, company and session columns. A day without any speakers
+   start · session · speaker · company · length. The talk title leads — it
+   is what people choose a slot by — in the widest column and the boldest
+   type; the speaker follows in a quieter weight. Rows without a speaker
+   (breaks, doors) run their title across the session, speaker and company
+   columns. A day without any speakers
    (Community) is start · session · length.
    Phones: start · one stacked cell · length. */
 const columns = {
 	people:
-		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1.1fr)_minmax(0,0.8fr)_minmax(0,1.6fr)_5rem]",
+		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1.7fr)_minmax(0,1.1fr)_minmax(0,0.7fr)_5rem]",
 	plain: "grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1fr)_5rem]",
 };
 const rowBase = "relative grid items-center gap-4 px-4 sm:px-6";
@@ -447,23 +448,17 @@ function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
 			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} hidden border-b border-zinc-800 bg-zinc-900 py-3 md:grid`}
 		>
 			<span className={text.micro}>Start</span>
+			<span className={text.micro}>Session</span>
 			{hasPeople && <span className={text.micro}>Speaker</span>}
 			{hasPeople && <span className={text.micro}>Company</span>}
-			<span className={text.micro}>Session</span>
 			<span />
 		</li>
 	);
 }
 
-/** A row's title and its note underneath. Beside a speaker (md up) the
- *  title steps down to regular weight, so the bold name leads the row. */
-function Title({
-	slot,
-	besideSpeaker,
-}: {
-	slot: Slot;
-	besideSpeaker?: boolean;
-}) {
+/** A row's title and its note underneath. A talk title (`lead`) is set a
+ *  size up from the rest, so it outranks the speaker beside it. */
+function Title({ slot, lead }: { slot: Slot; lead?: boolean }) {
 	const muted = slot.kind !== "session";
 	return (
 		<div className="flex min-w-0 items-center gap-3">
@@ -473,8 +468,8 @@ function Title({
 					className={
 						muted
 							? "text-base text-zinc-300"
-							: besideSpeaker
-								? "text-base text-zinc-100"
+							: lead
+								? text.cardTitle
 								: text.smallHeading
 					}
 				>
@@ -523,7 +518,7 @@ function SlotRow({
 				{isNow && <span className={`${text.micro} ${chip}`}>Now</span>}
 			</div>
 
-			{/* Phones — one stacked cell: the title, then the speaker with their
+			{/* Phones — one stacked cell: the title leads, the speaker with their
 			    company (or the workshop block) under it. */}
 			<div className="min-w-0 md:hidden">
 				{slot.person ? (
@@ -531,7 +526,7 @@ function SlotRow({
 						<Avatar name={slot.person} />
 						<div className="min-w-0">
 							<p className={text.smallHeading}>{slot.title}</p>
-							<p className="mt-1 text-sm font-semibold text-white">
+							<p className="mt-1 text-sm text-zinc-300">
 								{slot.person}
 								{slot.detail && (
 									<span className="font-normal text-zinc-400">
@@ -555,15 +550,15 @@ function SlotRow({
 			{/* md up */}
 			{slot.person ? (
 				<>
-					<div className="hidden min-w-0 items-center gap-4 md:flex">
+					<div className="hidden min-w-0 md:block">
+						<Title slot={slot} lead />
+					</div>
+					<div className="hidden min-w-0 items-center gap-3 md:flex">
 						<Avatar name={slot.person} />
-						<span className={text.cardTitle}>{slot.person}</span>
+						<span className="text-base text-zinc-200">{slot.person}</span>
 					</div>
 					<div className="hidden min-w-0 items-center md:flex">
 						{company && <CompanyMark company={company} />}
-					</div>
-					<div className="hidden min-w-0 md:block">
-						<Title slot={slot} besideSpeaker />
 					</div>
 				</>
 			) : (
