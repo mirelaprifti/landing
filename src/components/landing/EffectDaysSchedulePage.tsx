@@ -59,7 +59,11 @@ const EXTRA_PEOPLE: { name: string; company?: string; photo?: string }[] = [
 		company: "Effectful Technologies",
 		photo: "/assets/images/maxwell_brown.png",
 	},
-	{ name: "Eric Clemmons", photo: "/assets/effect-days/eric-clemmons.jpg" },
+	{
+		name: "Eric Clemmons",
+		company: "Cloudflare",
+		photo: "/assets/effect-days/eric-clemmons.jpg",
+	},
 ];
 
 const findPerson = (name: string) =>
@@ -143,59 +147,84 @@ const DAYS: Day[] = [
 			{
 				time: "09:00",
 				kind: "session",
-				title: "Welcome & opening keynote",
+				title: "Opening keynote",
 				person: "Kit Langton",
 			},
 			{
 				time: "09:30",
 				kind: "session",
-				title: "Talk",
+				title: "Building Resilient Software for Unpredictable Users",
 				person: "Leonie Gräßel",
 			},
-			{ time: "10:00", kind: "session", title: "Talk", person: "Adam Rankin" },
+			{
+				time: "10:00",
+				kind: "session",
+				title: "Scaling Warp on Effect",
+				person: "Adam Rankin",
+			},
 			{
 				time: "10:30",
 				kind: "session",
-				title: "Talk",
+				title: "Building an Apps Framework on Effect",
 				person: "Rhys Sullivan",
 			},
 			{ time: "11:00", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
 				time: "11:30",
 				kind: "session",
-				title: "Talk",
+				title: "Foldkit: Frontend for Agents and Humans",
 				person: "Devin Jameson",
 			},
-			{ time: "12:00", kind: "session", title: "Talk", person: "Kyle Mistele" },
+			{
+				time: "12:00",
+				kind: "session",
+				title: "Stop Teaching Your Team Effect",
+				person: "Kyle Mistele",
+			},
 			{
 				time: "12:30",
 				kind: "session",
-				title: "Talk",
+				title: "Introducing Shem: Principled Agents & Beyond",
 				person: "John A. De Goes",
 			},
 			{ time: "13:00", kind: "break", title: "Lunch", emoji: "🍝" },
 			{
 				time: "14:30",
 				kind: "session",
-				title: "Talk",
+				title: "Effect at Cloudflare",
 				person: "Eric Clemmons",
 			},
-			{ time: "15:00", kind: "session", title: "Talk", person: "Sam Goodwin" },
+			{
+				time: "15:00",
+				kind: "session",
+				title: "Building Alchemy with Effect",
+				person: "Sam Goodwin",
+			},
 			{
 				time: "15:30",
 				kind: "session",
-				title: "Talk",
+				title: "How We Built With CA(F)E: Shipping Fast Without Losing Sleep",
 				person: "Maximilian Schwarzmüller",
 			},
-			{ time: "16:00", kind: "session", title: "Talk", person: "Joel Hooks" },
+			{
+				time: "16:00",
+				kind: "session",
+				title: "Your Next Million Users Will Ask Their Agent First",
+				person: "Joel Hooks",
+			},
 			{ time: "16:30", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
 				time: "17:00",
 				kind: "session",
-				title: "Talk",
+				title: "Code Is Cheap, Attention Isn’t",
 				person: "Julius Marminge",
 			},
-			{ time: "17:30", kind: "session", title: "Talk", person: "Julia Ortiz" },
+			{
+				time: "17:30",
+				kind: "session",
+				title: "What Remains When AI Changes Everything?",
+				person: "Julia Ortiz",
+			},
 			{
 				time: "18:00",
 				kind: "session",
@@ -341,16 +370,15 @@ function BreakPicture({ emoji }: { emoji: string }) {
 }
 
 /* The table's columns. From md up, on days with speakers:
-   start · speaker · company · session · length. The speaker leads, so talk
-   rows read as "who" first and the session column only carries something
-   worth reading (the keynote, a workshop block) — never "Talk" over and
-   over. Rows without a speaker (breaks, doors) run their title across the
+   start · speaker · company · session · length. The speaker leads, so a
+   talk row reads "who" first; the session column is the widest, since talk
+   titles run long. Rows without a speaker (breaks, doors) run their title across the
    speaker, company and session columns. A day without any speakers
    (Community) is start · session · length.
    Phones: start · one stacked cell · length. */
 const columns = {
 	people:
-		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)_5rem]",
+		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1.1fr)_minmax(0,0.8fr)_minmax(0,1.6fr)_5rem]",
 	plain: "grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1fr)_5rem]",
 };
 const rowBase = "relative grid items-center gap-4 px-4 sm:px-6";
@@ -371,14 +399,29 @@ function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
 	);
 }
 
-/** A row's title and its note underneath. */
-function Title({ slot }: { slot: Slot }) {
+/** A row's title and its note underneath. Beside a speaker (md up) the
+ *  title steps down to regular weight, so the bold name leads the row. */
+function Title({
+	slot,
+	besideSpeaker,
+}: {
+	slot: Slot;
+	besideSpeaker?: boolean;
+}) {
 	const muted = slot.kind !== "session";
 	return (
 		<div className="flex min-w-0 items-center gap-3">
 			{slot.emoji && <BreakPicture emoji={slot.emoji} />}
 			<div className="min-w-0">
-				<p className={muted ? "text-base text-zinc-300" : text.smallHeading}>
+				<p
+					className={
+						muted
+							? "text-base text-zinc-300"
+							: besideSpeaker
+								? "text-base text-zinc-100"
+								: text.smallHeading
+					}
+				>
 					{slot.title}
 				</p>
 				{slot.detail && (
@@ -403,9 +446,6 @@ function SlotRow({
 }) {
 	const company = slot.person ? findPerson(slot.person)?.company : undefined;
 	const muted = slot.kind !== "session";
-	/* A plain talk has nothing to say in the session column until titles
-	   are in, so it stays empty rather than repeating "Talk". */
-	const isTalk = slot.title === "Talk";
 
 	return (
 		<li
@@ -427,20 +467,18 @@ function SlotRow({
 				{isNow && <span className={`${text.micro} ${chip}`}>Now</span>}
 			</div>
 
-			{/* Phones — one stacked cell. Talks lead with the speaker; anything
-			    else leads with its title, the speaker under it. */}
+			{/* Phones — one stacked cell: the title, then the speaker with their
+			    company (or the workshop block) under it. */}
 			<div className="min-w-0 md:hidden">
 				{slot.person ? (
-					<div className="flex items-center gap-3">
+					<div className="flex items-start gap-3">
 						<Avatar name={slot.person} />
 						<div className="min-w-0">
-							<p className={text.smallHeading}>
-								{isTalk ? slot.person : slot.title}
-							</p>
+							<p className={text.smallHeading}>{slot.title}</p>
 							<p className="mt-0.5 text-sm text-zinc-400">
-								{isTalk
-									? company
-									: [slot.person, slot.detail].filter(Boolean).join(" · ")}
+								{[slot.person, slot.detail ?? company]
+									.filter(Boolean)
+									.join(" · ")}
 							</p>
 						</div>
 					</div>
@@ -460,7 +498,7 @@ function SlotRow({
 						{company}
 					</span>
 					<div className="hidden min-w-0 md:block">
-						{!isTalk && <Title slot={slot} />}
+						<Title slot={slot} besideSpeaker />
 					</div>
 				</>
 			) : (
@@ -642,8 +680,6 @@ export function EffectDaysSchedulePage() {
 						</ol>
 
 						<p className={`${text.cardBody} mt-6`}>
-							{day.id === "conference" &&
-								"Talk titles are announced closer to the event. "}
 							Times may shift slightly on the day.
 						</p>
 					</div>
