@@ -79,10 +79,10 @@ const COMPANY_LOGOS: Record<
 		mainSponsor?: boolean;
 	}
 > = {
-	"silklang.org": { src: "/assets/effect-days/silk.svg", className: "h-7" },
+	"silklang.org": { src: "/assets/effect-days/silk.svg", className: "h-6" },
 	Novelcrafter: {
 		src: "/assets/effect-days/novelcrafter.svg",
-		className: "h-6",
+		className: "h-5.5",
 	},
 	Warp: {
 		src: "/assets/effect-days/warp.svg",
@@ -92,23 +92,23 @@ const COMPANY_LOGOS: Record<
 	Executor: { src: "/assets/effect-days/executor-mono.png", className: "h-5" },
 	Foldkit: { src: "/assets/ecosystem/foldkit-logo.svg", className: "h-5" },
 	Anomaly: { src: "/assets/effect-days/anomaly.svg", className: "h-8" },
-	"Rat Stack": { src: "/assets/effect-days/ratstack.svg", className: "h-4.5" },
+	"Rat Stack": { src: "/assets/effect-days/ratstack.svg", className: "h-3.5" },
 	Factory: { src: "/assets/effect-days/factory.svg", className: "h-3.5" },
 	Ziverge: {
 		src: "/assets/effect-days/ziverge.svg",
 		className: "h-3.5",
 		mainSponsor: true,
 	},
-	Cloudflare: { src: "/assets/effect-days/cloudflare.svg", className: "h-7" },
-	Alchemy: { src: "/assets/effect-days/alchemy.svg", className: "h-6" },
-	Academind: { src: "/assets/effect-days/academind.svg", className: "h-9" },
-	"T3 Code": { src: "/assets/test-logos/T3.svg", className: "h-4.5" },
+	Cloudflare: { src: "/assets/effect-days/cloudflare.svg", className: "h-8" },
+	Alchemy: { src: "/assets/effect-days/alchemy.svg", className: "h-5" },
+	Academind: { src: "/assets/effect-days/academind.svg", className: "h-10" },
+	"T3 Code": { src: "/assets/test-logos/T3.svg", className: "h-4" },
 	"Effectful Technologies": {
 		src: "/assets/effect-days/Effectful-white.svg",
 		/* The hexagon fills the file's full height but the wordmark only
 		   the middle half, so it needs a taller box than the one-line marks
 		   for its lettering to read at their size. */
-		className: "h-7",
+		className: "h-6.5",
 		mainSponsor: true,
 	},
 };
