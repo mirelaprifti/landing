@@ -707,7 +707,7 @@ const COMPACT_PICKS = (() => {
 	return picks;
 })();
 
-/** A break: three small pictures and no title — enough to say what's served without taking over a
+/** A break: its name, then three small pictures — enough to say what's served without taking over a
  *  row that sits between single sessions. */
 function CompactMenu({
 	slot,
@@ -721,8 +721,7 @@ function CompactMenu({
 	const picks = COMPACT_PICKS.get(pickKey) ?? menu.slice(0, 3);
 	return (
 		<div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-			{/* The pictures say it; the word stays for screen readers. */}
-			<p className="sr-only">{slot.title}</p>
+			<p className="text-base text-zinc-300">{slot.title}</p>
 			<ul aria-label="On the menu" className="flex items-center gap-2">
 				{picks.map((item) => (
 					<li key={item.name} title={item.name}>
