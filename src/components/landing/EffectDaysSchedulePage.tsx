@@ -244,7 +244,7 @@ const DAYS: Day[] = [
 			{
 				time: "11:30",
 				kind: "session",
-				title: "Foldkit: Frontend for Agents and Humans",
+				title: "The E Stack",
 				person: "Devin Jameson",
 			},
 			{
