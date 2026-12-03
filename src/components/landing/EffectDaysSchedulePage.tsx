@@ -629,12 +629,13 @@ function Title({
 }: {
 	slot: Slot;
 	lead?: boolean;
-	/** Breaks: title plus small pictures instead of a full strip. */
-	compact?: boolean;
+	/** Breaks: title plus small pictures instead of a full strip. Set, it
+	 *  is the key that picks which pictures. */
+	compact?: string;
 }) {
 	if (slot.menu) {
 		return compact ? (
-			<CompactMenu slot={slot} menu={slot.menu} />
+			<CompactMenu slot={slot} menu={slot.menu} pickKey={compact} />
 		) : (
 			<MenuStrip slot={slot} menu={slot.menu} />
 		);
@@ -689,15 +690,79 @@ function MenuStrip({ slot, menu }: { slot: Slot; menu: Dish[] }) {
 	);
 }
 
-/** A break on a short day: its name, quiet, with a handful of small
- *  pictures after it — enough to say what's served without taking over a
+/* Which three pictures each compact break shows. Every menu is dealt out
+   like a shuffled deck: a menu's first compact row takes the first three
+   dishes of its shuffle, its next row the next three, and so on, wrapping
+   round — so two breaks with the same menu (the morning coffee on Workshop
+   and Community Day) show different dishes, and no dish shows twice in a
+   day. Fixed shuffles, so server and client render the same. */
+const COMPACT_PICKS = (() => {
+	const shuffle = (menu: Dish[], seed: number) => {
+		const order = menu.map((_, index) => index);
+		for (let i = order.length - 1; i > 0; i--) {
+			seed = (seed * 1103515245 + 12345) % 2147483648;
+			const j = seed % (i + 1);
+			[order[i], order[j]] = [order[j], order[i]];
+		}
+		return order;
+	};
+	const dealt = new Map<Dish[], number>();
+	const picks = new Map<string, Dish[]>();
+	const shownEver = new Set<string>();
+	for (const day of DAYS) {
+		if (!day.compactBreaks) continue;
+		/* A dish shown once today (coffee, juice) is skipped later today. */
+		const shownToday = new Set<string>();
+		for (const slot of day.slots) {
+			const menu = slot.menu;
+			if (!menu) continue;
+			const deck = shuffle(menu, menu.length * 7 + 3);
+			const cursor = dealt.get(menu) ?? 0;
+			/* First pass also skips anything another day already showed (the
+			   lunches share bread and dessert); a second pass fills any gap. */
+			const hand: number[] = [];
+			for (const avoidOtherDays of [true, false]) {
+				for (let k = 0; hand.length < 3 && k < deck.length; k++) {
+					const index = deck[(cursor + k) % deck.length];
+					const { name } = menu[index];
+					if (hand.includes(index) || shownToday.has(name)) continue;
+					if (avoidOtherDays && shownEver.has(name)) continue;
+					hand.push(index);
+				}
+			}
+			dealt.set(menu, cursor + 3);
+			hand.sort((x, y) => x - y);
+			for (const index of hand) {
+				shownToday.add(menu[index].name);
+				shownEver.add(menu[index].name);
+			}
+			picks.set(
+				`${day.id}-${slot.time}`,
+				hand.map((index) => menu[index]),
+			);
+		}
+	}
+	return picks;
+})();
+
+/** A break on a short day: three small pictures and no title — enough to say what's served without taking over a
  *  row that sits between single sessions. */
-function CompactMenu({ slot, menu }: { slot: Slot; menu: Dish[] }) {
+function CompactMenu({
+	slot,
+	menu,
+	pickKey,
+}: {
+	slot: Slot;
+	menu: Dish[];
+	pickKey: string;
+}) {
+	const picks = COMPACT_PICKS.get(pickKey) ?? menu.slice(0, 3);
 	return (
 		<div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-			<p className="text-base text-zinc-300">{slot.title}</p>
+			{/* The pictures say it; the word stays for screen readers. */}
+			<p className="sr-only">{slot.title}</p>
 			<ul aria-label="On the menu" className="flex items-center gap-2">
-				{menu.slice(0, 4).map((item) => (
+				{picks.map((item) => (
 					<li key={item.name} title={item.name}>
 						<img
 							src={getAssetPath(item.src)}
@@ -721,7 +786,8 @@ function SlotRow({
 	isNow: boolean;
 	/** The day has speakers: show the speaker and company columns. */
 	hasPeople: boolean;
-	compactBreaks?: boolean;
+	/** The day's id when its breaks are compact. */
+	compactBreaks?: string;
 }) {
 	const company = slot.person ? findPerson(slot.person)?.company : undefined;
 	const muted = slot.kind !== "session";
@@ -777,7 +843,12 @@ function SlotRow({
 						</div>
 					</div>
 				) : (
-					<Title slot={slot} compact={compactBreaks} />
+					<Title
+						slot={slot}
+						compact={
+							compactBreaks ? `${compactBreaks}-${slot.time}` : undefined
+						}
+					/>
 				)}
 			</div>
 
@@ -804,7 +875,12 @@ function SlotRow({
 				<div
 					className={`hidden min-w-0 md:block ${hasPeople ? "md:col-span-3" : ""}`}
 				>
-					<Title slot={slot} compact={compactBreaks} />
+					<Title
+						slot={slot}
+						compact={
+							compactBreaks ? `${compactBreaks}-${slot.time}` : undefined
+						}
+					/>
 				</div>
 			)}
 		</li>
@@ -967,7 +1043,7 @@ export function EffectDaysSchedulePage() {
 										slot={slot}
 										isNow={isNow}
 										hasPeople={hasPeople}
-										compactBreaks={day.compactBreaks}
+										compactBreaks={day.compactBreaks ? day.id : undefined}
 									/>
 								);
 							})}
