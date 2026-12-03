@@ -99,7 +99,7 @@ const DAYS: Day[] = [
 				kind: "session",
 				title: "Workshop",
 				person: "John A. De Goes",
-				detail: "Morning, part 1",
+				detail: "Morning session 1",
 			},
 			{ time: "11:00", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
@@ -107,7 +107,7 @@ const DAYS: Day[] = [
 				kind: "session",
 				title: "Workshop",
 				person: "John A. De Goes",
-				detail: "Morning, part 2",
+				detail: "Morning session 2",
 			},
 			{ time: "12:45", kind: "break", title: "Lunch", emoji: "🍝" },
 			{
@@ -115,7 +115,7 @@ const DAYS: Day[] = [
 				kind: "session",
 				title: "Workshop",
 				person: "Maxwell Brown",
-				detail: "Afternoon, part 1",
+				detail: "Afternoon session 1",
 			},
 			{ time: "15:45", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
@@ -123,7 +123,7 @@ const DAYS: Day[] = [
 				kind: "session",
 				title: "Workshop",
 				person: "Maxwell Brown",
-				detail: "Afternoon, part 2",
+				detail: "Afternoon session 2",
 			},
 			{ time: "17:30", end: "18:00", kind: "logistics", title: "Closing" },
 		],
