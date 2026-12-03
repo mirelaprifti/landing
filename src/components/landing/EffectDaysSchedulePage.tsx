@@ -295,9 +295,9 @@ function useLivornoNow() {
 
 /* ── Pieces ────────────────────────────────────────────────────────────── */
 
-/* Every portrait and picture sits in the same 32px square, so names and
-   titles line up down the table. */
-const media = "h-8 w-8 shrink-0";
+/* Portraits and break pictures share one square, so they line up down the
+   table: 40px from md up (the table's own column), 32px on phones. */
+const media = "h-8 w-8 shrink-0 md:h-10 md:w-10";
 
 /** Small square portrait, in its original colour. */
 function Avatar({ name }: { name: string }) {
@@ -310,7 +310,7 @@ function Avatar({ name }: { name: string }) {
 			.slice(0, 2);
 		return (
 			<span
-				className={`${media} flex items-center justify-center border border-dashed border-zinc-700 font-mono text-[0.625rem] font-medium tracking-wider text-zinc-400`}
+				className={`${media} flex items-center justify-center border border-dashed border-zinc-600 font-mono text-[0.625rem] font-medium tracking-wider text-zinc-300`}
 			>
 				{initials}
 			</span>
@@ -330,10 +330,37 @@ function BreakPicture({ emoji }: { emoji: string }) {
 	return (
 		<span
 			aria-hidden="true"
-			className={`${media} flex items-center justify-center bg-zinc-800/70 text-base leading-none`}
+			className={`${media} flex items-center justify-center bg-zinc-800 text-base leading-none md:text-lg`}
 		>
 			{emoji}
 		</span>
+	);
+}
+
+/* The table's columns. Phones: start · session · length, with the speaker
+   folded into the session cell. From md up the speaker and company get
+   columns of their own, so a row reads across the full width — on days with
+   speakers. A day without any (Community) keeps the three columns. */
+const columns = {
+	people:
+		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)_5rem]",
+	plain: "grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1fr)_5rem]",
+};
+const rowBase = "relative grid items-center gap-4 px-4 sm:px-6";
+
+/** Column labels, md up — the Notion source's header row. */
+function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
+	return (
+		<li
+			aria-hidden="true"
+			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} hidden border-b border-zinc-800 bg-zinc-900 py-3 md:grid`}
+		>
+			<span className={text.micro}>Start</span>
+			<span className={text.micro}>Session</span>
+			{hasPeople && <span className={text.micro}>Speaker</span>}
+			{hasPeople && <span className={text.micro}>Company</span>}
+			<span className={`${text.micro} text-right`}>Length</span>
+		</li>
 	);
 }
 
@@ -341,35 +368,30 @@ function SlotRow({
 	slot,
 	duration,
 	isNow,
-	reserveMedia,
+	hasPeople,
 }: {
 	slot: Slot;
 	duration: number;
 	isNow: boolean;
-	/** Keep the portrait slot open on rows without one, so text aligns. */
-	reserveMedia: boolean;
+	/** The day has speakers: show the speaker and company columns. */
+	hasPeople: boolean;
 }) {
 	const company = slot.person ? findPerson(slot.person)?.company : undefined;
 	const muted = slot.kind !== "session";
 
-	/* Talks lead with the person; everything else leads with the title. */
-	const isTalk = slot.title === "Talk" && slot.person;
-	/* Keynote and closing remarks are talk-length too. */
-	const isConferenceSlot = Boolean(slot.person) && !slot.detail;
-
 	return (
 		<li
-			className={`relative grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 border-b border-zinc-800 px-4 py-2.5 sm:grid-cols-[7rem_1fr_auto] sm:px-6 ${
-				slot.kind === "break" ? "bg-zinc-900/60" : ""
-			} ${isNow ? "bg-zinc-900" : ""}`}
+			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} border-b border-zinc-800 py-4 ${
+				slot.kind === "break" || isNow ? "bg-zinc-900" : ""
+			}`}
 		>
 			{/* "Now" — a white rule on the row's leading edge */}
 			{isNow && <span className="absolute inset-y-0 left-0 w-0.5 bg-white" />}
 
-			<div className="flex flex-wrap items-center gap-2">
+			<div className="flex flex-wrap items-center gap-2 self-start pt-0.5 md:self-center md:pt-0">
 				<time
 					className={`font-mono text-sm tabular-nums ${
-						muted ? "text-zinc-500" : "text-white"
+						muted ? "text-zinc-400" : "text-white"
 					}`}
 				>
 					{slot.time}
@@ -377,41 +399,48 @@ function SlotRow({
 				{isNow && <span className={`${text.micro} ${chip}`}>Now</span>}
 			</div>
 
+			{/* Session — break picture, title, and any note under it. On phones
+			    the speaker follows here too. */}
 			<div className="flex min-w-0 items-center gap-3">
-				{slot.person ? (
-					<Avatar name={slot.person} />
-				) : slot.emoji ? (
-					<BreakPicture emoji={slot.emoji} />
-				) : (
-					reserveMedia && <span className={media} />
-				)}
-				{/* One line from sm up: the lead, then the secondary text beside it
-				    in grey. On phones the secondary drops under the lead. */}
-				<p className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-2">
-					<span
-						className={muted ? "text-base text-zinc-400" : text.smallHeading}
-					>
-						{isTalk ? slot.person : slot.title}
-					</span>
-					{(() => {
-						const secondary = isTalk
-							? company
-							: [slot.person, slot.detail].filter(Boolean).join(" · ");
-						return secondary ? (
-							<span className="text-sm text-zinc-500">{secondary}</span>
-						) : null;
-					})()}
-				</p>
+				{slot.emoji && <BreakPicture emoji={slot.emoji} />}
+				<div className="min-w-0">
+					<p className={muted ? "text-base text-zinc-300" : text.smallHeading}>
+						{slot.title}
+					</p>
+					{slot.detail && (
+						<p className="mt-0.5 text-sm text-zinc-400">{slot.detail}</p>
+					)}
+					{slot.person && (
+						<div className="mt-2 flex items-center gap-2.5 md:hidden">
+							<Avatar name={slot.person} />
+							<p className="min-w-0 text-sm text-zinc-300">
+								{slot.person}
+								{company && <span className="text-zinc-400"> · {company}</span>}
+							</p>
+						</div>
+					)}
+				</div>
 			</div>
 
-			<span className={`${text.micro} hidden sm:block`}>
-				{/* Lengths only where they vary: workshop blocks and breaks. Talks
-				    are all 30 minutes, housekeeping rows have no length worth
-				    giving, and a day's open-ended last slot has none. */}
-				{!isConferenceSlot &&
-					slot.kind !== "logistics" &&
-					!slot.end &&
-					formatDuration(duration)}
+			{hasPeople && (
+				<div className="hidden min-w-0 items-center gap-3 md:flex">
+					{slot.person && (
+						<>
+							<Avatar name={slot.person} />
+							<span className={text.smallHeading}>{slot.person}</span>
+						</>
+					)}
+				</div>
+			)}
+			{hasPeople && (
+				<span className="hidden min-w-0 text-base text-zinc-300 md:block">
+					{company}
+				</span>
+			)}
+
+			{/* Breaks only: the length is what people plan around. */}
+			<span className="text-right font-mono text-xs font-medium tracking-wider text-zinc-300 uppercase">
+				{slot.kind === "break" && !slot.end && formatDuration(duration)}
 			</span>
 		</li>
 	);
@@ -449,6 +478,7 @@ export function EffectDaysSchedulePage() {
 
 	const day = DAYS.find((d) => d.id === activeId) ?? DAYS[0];
 	const isToday = now?.iso === day.iso;
+	const hasPeople = day.slots.some((slot) => slot.person);
 	const weekdayLong = {
 		Wed: "Wednesday",
 		Thu: "Thursday",
@@ -524,13 +554,11 @@ export function EffectDaysSchedulePage() {
 										aria-controls="schedule-panel"
 										onClick={() => select(d.id)}
 										className={`relative flex flex-1 cursor-pointer flex-col items-start gap-0.5 py-3.5 text-left font-mono text-sm tracking-wider uppercase transition-colors sm:flex-none sm:flex-row sm:items-baseline sm:gap-2 ${
-											active
-												? "text-white"
-												: "text-zinc-500 hover:text-zinc-300"
+											active ? "text-white" : "text-zinc-400 hover:text-white"
 										}`}
 									>
 										<span className="font-medium">{d.label}</span>
-										<span className="text-xs text-zinc-500">
+										<span className="text-xs text-zinc-400">
 											{d.weekday} {d.date.replace("Dec ", "")}
 										</span>
 										{active && (
@@ -552,13 +580,14 @@ export function EffectDaysSchedulePage() {
 					<div className={container}>
 						<div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
 							<h2 className={text.sectionTitle}>{day.title}</h2>
-							<p className={text.micro}>
+							<p className={`${text.micro} dark:text-zinc-300`}>
 								{weekdayLong}, {day.date.replace("Dec", "December")}
 								{isToday && " · Today"}
 							</p>
 						</div>
 
 						<ol className="border-t border-zinc-800 lg:border-x">
+							<HeaderRow hasPeople={hasPeople} />
 							{day.slots.map((slot, index) => {
 								const start = toMinutes(slot.time);
 								const end = toMinutes(slotEnd(day.slots, index));
@@ -573,7 +602,7 @@ export function EffectDaysSchedulePage() {
 										slot={slot}
 										duration={end - start}
 										isNow={isNow}
-										reserveMedia={day.slots.some((s) => s.person || s.emoji)}
+										hasPeople={hasPeople}
 									/>
 								);
 							})}
