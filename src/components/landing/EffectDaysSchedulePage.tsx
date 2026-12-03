@@ -161,7 +161,7 @@ const findPerson = (name: string) =>
    picturing has a small drawing, in the same style as the lunch plate; the
    name is its hover label and accessible text. Water and coffee come with
    every buffet and aren't shown, and neither is the trofie with pumpkin,
-   served every day: the plate in the row's tile already stands for it.
+   served every day: the pasta plate leads the strip for it.
    The pork bites are served with sage cannellini, so day three shows both. */
 type Dish = { src: string; name: string };
 const food = (file: string) => `/assets/effect-days/food/${file}.svg`;
@@ -187,6 +187,7 @@ const MENUS: Dish[][] = [
 /* There's only one pasta emoji, and it's spaghetti — a plate of penne is drawn
    instead, in the same emoji style. */
 const LUNCH_PICTURE = "/assets/effect-days/penne.svg";
+const PASTA_NAME = "Fresh trofie with pumpkin, sage & Parmigiano";
 
 /** Every day opens on the same row; only the time changes. */
 const doorsOpen = (time: string): Slot => ({
@@ -544,43 +545,56 @@ function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
 /** A row's title and its note underneath. A talk title (`lead`) is set a
  *  size up from the rest, so it outranks the speaker beside it. */
 function Title({ slot, lead }: { slot: Slot; lead?: boolean }) {
+	if (slot.menu) return <MenuStrip slot={slot} menu={slot.menu} />;
 	const muted = slot.kind !== "session";
 	return (
 		<div className="flex min-w-0 items-center gap-3">
 			{slot.emoji && <BreakPicture emoji={slot.emoji} />}
-			{/* With a menu, the strip sits beside the title from md up and
-			    drops under it on phones. */}
-			<div className="flex min-w-0 flex-col gap-1.5 md:flex-row md:items-center md:gap-5">
-				<div className="min-w-0">
-					<p
-						className={
-							muted
-								? "text-base text-zinc-300"
-								: lead
-									? text.cardTitle
-									: text.smallHeading
-						}
-					>
-						{slot.title}
-					</p>
-					{slot.detail && (
-						<p className="mt-0.5 text-sm text-zinc-400">{slot.detail}</p>
-					)}
-				</div>
-				{slot.menu && (
-					<ul aria-label="On the menu" className="flex gap-1 md:gap-1.5">
-						{slot.menu.map((item) => (
-							<li key={item.name} title={item.name}>
-								<img
-									src={getAssetPath(item.src)}
-									alt={item.name}
-									className="h-5 w-5 md:h-7 md:w-7"
-								/>
-							</li>
-						))}
-					</ul>
+			<div className="min-w-0">
+				<p
+					className={
+						muted
+							? "text-base text-zinc-300"
+							: lead
+								? text.cardTitle
+								: text.smallHeading
+					}
+				>
+					{slot.title}
+				</p>
+				{slot.detail && (
+					<p className="mt-0.5 text-sm text-zinc-400">{slot.detail}</p>
 				)}
 			</div>
+		</div>
+	);
+}
+
+/** Lunch: no title, just the day's buffet as a row of food drawings spread
+ *  across the full width — the pasta plate first, then the rest of the
+ *  menu. The word stays for screen readers; each dish names itself on
+ *  hover. */
+function MenuStrip({ slot, menu }: { slot: Slot; menu: Dish[] }) {
+	const dishes = slot.emoji
+		? [{ src: slot.emoji, name: PASTA_NAME }, ...menu]
+		: menu;
+	return (
+		<div className="min-w-0">
+			<p className="sr-only">{slot.title}</p>
+			<ul
+				aria-label="On the menu"
+				className="flex items-center justify-between gap-2 md:pr-8"
+			>
+				{dishes.map((item) => (
+					<li key={item.name} title={item.name} className="flex justify-center">
+						<img
+							src={getAssetPath(item.src)}
+							alt={item.name}
+							className="h-6 w-auto md:h-10"
+						/>
+					</li>
+				))}
+			</ul>
 		</div>
 	);
 }
