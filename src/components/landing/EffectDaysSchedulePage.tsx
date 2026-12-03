@@ -265,6 +265,10 @@ type Day = {
 	iso: string;
 	title: string;
 	slots: Slot[];
+	/** Breaks as a title with a few small pictures, not a full-width food
+	 *  strip. For the short days, where breaks alternate with one session
+	 *  each and full strips would outweigh the content. */
+	compactBreaks?: boolean;
 };
 
 const DAYS: Day[] = [
@@ -275,6 +279,7 @@ const DAYS: Day[] = [
 		date: "Dec 9",
 		iso: "2026-12-09",
 		title: "Workshop Day",
+		compactBreaks: true,
 		slots: [
 			doorsOpen("08:30"),
 			{
@@ -454,6 +459,7 @@ const DAYS: Day[] = [
 		date: "Dec 11",
 		iso: "2026-12-11",
 		title: "Community Day",
+		compactBreaks: true,
 		slots: [
 			doorsOpen("09:00"),
 			{ time: "09:45", kind: "session", title: "Project showcase" },
@@ -616,8 +622,23 @@ function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
 
 /** A row's title and its note underneath. A talk title (`lead`) is set a
  *  size up from the rest, so it outranks the speaker beside it. */
-function Title({ slot, lead }: { slot: Slot; lead?: boolean }) {
-	if (slot.menu) return <MenuStrip slot={slot} menu={slot.menu} />;
+function Title({
+	slot,
+	lead,
+	compact,
+}: {
+	slot: Slot;
+	lead?: boolean;
+	/** Breaks: title plus small pictures instead of a full strip. */
+	compact?: boolean;
+}) {
+	if (slot.menu) {
+		return compact ? (
+			<CompactMenu slot={slot} menu={slot.menu} />
+		) : (
+			<MenuStrip slot={slot} menu={slot.menu} />
+		);
+	}
 	const muted = slot.kind !== "session";
 	return (
 		<div className="flex min-w-0 items-center gap-3">
@@ -668,15 +689,39 @@ function MenuStrip({ slot, menu }: { slot: Slot; menu: Dish[] }) {
 	);
 }
 
+/** A break on a short day: its name, quiet, with a handful of small
+ *  pictures after it — enough to say what's served without taking over a
+ *  row that sits between single sessions. */
+function CompactMenu({ slot, menu }: { slot: Slot; menu: Dish[] }) {
+	return (
+		<div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
+			<p className="text-base text-zinc-300">{slot.title}</p>
+			<ul aria-label="On the menu" className="flex items-center gap-2">
+				{menu.slice(0, 4).map((item) => (
+					<li key={item.name} title={item.name}>
+						<img
+							src={getAssetPath(item.src)}
+							alt={item.name}
+							className="h-5 w-auto md:h-6"
+						/>
+					</li>
+				))}
+			</ul>
+		</div>
+	);
+}
+
 function SlotRow({
 	slot,
 	isNow,
 	hasPeople,
+	compactBreaks,
 }: {
 	slot: Slot;
 	isNow: boolean;
 	/** The day has speakers: show the speaker and company columns. */
 	hasPeople: boolean;
+	compactBreaks?: boolean;
 }) {
 	const company = slot.person ? findPerson(slot.person)?.company : undefined;
 	const muted = slot.kind !== "session";
@@ -732,7 +777,7 @@ function SlotRow({
 						</div>
 					</div>
 				) : (
-					<Title slot={slot} />
+					<Title slot={slot} compact={compactBreaks} />
 				)}
 			</div>
 
@@ -759,7 +804,7 @@ function SlotRow({
 				<div
 					className={`hidden min-w-0 md:block ${hasPeople ? "md:col-span-3" : ""}`}
 				>
-					<Title slot={slot} />
+					<Title slot={slot} compact={compactBreaks} />
 				</div>
 			)}
 		</li>
@@ -922,6 +967,7 @@ export function EffectDaysSchedulePage() {
 										slot={slot}
 										isNow={isNow}
 										hasPeople={hasPeople}
+										compactBreaks={day.compactBreaks}
 									/>
 								);
 							})}
