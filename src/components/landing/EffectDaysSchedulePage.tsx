@@ -158,27 +158,25 @@ const findPerson = (name: string) =>
 	EXTRA_PEOPLE.find((p) => p.name === name);
 
 /* The venue's three buffet menus, one per day in order. Each dish worth
-   picturing gets an emoji; the name is its hover label and accessible text.
-   Water and coffee come with every buffet and aren't shown, and neither is
-   the trofie with pumpkin, served every day: the plate in the row's tile
-   already stands for the pasta (and the only pumpkin emoji is a carved
-   jack-o'-lantern). */
-type Dish = { emoji: string; name: string };
+   picturing has a small drawing, in the same style as the lunch plate; the
+   name is its hover label and accessible text. Water and coffee come with
+   every buffet and aren't shown, and neither is the trofie with pumpkin,
+   served every day: the plate in the row's tile already stands for it.
+   The pork bites are served with sage cannellini, so day three shows both. */
+type Dish = { src: string; name: string };
+const food = (file: string) => `/assets/effect-days/food/${file}.svg`;
 const dish = {
-	salad: { emoji: "🥗", name: "Radicchio, apple & balsamic salad" },
-	quiche: { emoji: "🥧", name: "Quiche Lorraine" },
+	salad: { src: food("salad"), name: "Radicchio, apple & balsamic salad" },
+	quiche: { src: food("quiche"), name: "Quiche Lorraine" },
 	girella: {
-		emoji: "🧀",
+		src: food("girella"),
 		name: "Fresh pasta roll with roast ham, cheese fondue & thyme béchamel",
 	},
-	pork: {
-		emoji: "🥩",
-		name: "Cinta senese pork bites with sage cannellini beans",
-	},
-	beans: { emoji: "🫘", name: "Cannellini beans with sage" },
-	bread: { emoji: "🥖", name: "Artisan bread" },
-	dessert: { emoji: "🍰", name: "Dessert of the day" },
-	wine: { emoji: "🍷", name: "Tuscan red & white wines" },
+	pork: { src: food("pork"), name: "Cinta senese pork bites" },
+	beans: { src: food("beans"), name: "Cannellini beans with sage" },
+	bread: { src: food("bread"), name: "Artisan bread" },
+	dessert: { src: food("dessert"), name: "Dessert of the day" },
+	wine: { src: food("wine"), name: "Tuscan red & white wines" },
 } satisfies Record<string, Dish>;
 const MENUS: Dish[][] = [
 	[dish.salad, dish.quiche, dish.bread, dish.dessert, dish.wine],
@@ -570,14 +568,14 @@ function Title({ slot, lead }: { slot: Slot; lead?: boolean }) {
 					)}
 				</div>
 				{slot.menu && (
-					<ul
-						aria-label="On the menu"
-						className="flex gap-1 text-sm leading-none md:gap-1.5 md:text-lg"
-					>
+					<ul aria-label="On the menu" className="flex gap-1 md:gap-1.5">
 						{slot.menu.map((item) => (
 							<li key={item.name} title={item.name}>
-								<span aria-hidden="true">{item.emoji}</span>
-								<span className="sr-only">{item.name}</span>
+								<img
+									src={getAssetPath(item.src)}
+									alt={item.name}
+									className="h-5 w-5 md:h-7 md:w-7"
+								/>
 							</li>
 						))}
 					</ul>
