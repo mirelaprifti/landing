@@ -961,9 +961,7 @@ export function EffectDaysSchedulePage() {
 											<span className="hidden sm:inline"> </span>
 											Day
 										</span>
-										<span
-											className={`text-sm ${active ? "text-zinc-300" : "text-zinc-400"}`}
-										>
+										<span className="text-sm text-zinc-400">
 											{d.weekday} {d.date.replace("Dec ", "")}
 										</span>
 										{active && (
