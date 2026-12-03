@@ -502,6 +502,11 @@ function SlotRow({
 		<li
 			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} border-b border-zinc-800 py-4 ${
 				slot.kind === "break" || isNow ? "bg-zinc-900" : ""
+			} ${
+				/* Talks and workshop blocks get room to breathe on desktop:
+				   128px at least, so a two-line title never crowds its rules.
+				   Breaks and housekeeping rows stay short — they're pauses. */
+				slot.person ? "md:min-h-32" : ""
 			}`}
 		>
 			{/* "Now" — a white rule on the row's leading edge */}
