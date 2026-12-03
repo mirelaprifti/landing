@@ -75,6 +75,8 @@ const COMPANY_LOGOS: Record<
 	{
 		src: string;
 		className: string;
+		/** Main-tier sponsor of the event: tagged under the mark. */
+		mainSponsor?: boolean;
 	}
 > = {
 	"silklang.org": { src: "/assets/effect-days/silk.svg", className: "h-7" },
@@ -82,13 +84,21 @@ const COMPANY_LOGOS: Record<
 		src: "/assets/effect-days/novelcrafter.svg",
 		className: "h-6",
 	},
-	Warp: { src: "/assets/effect-days/warp.svg", className: "h-5" },
+	Warp: {
+		src: "/assets/effect-days/warp.svg",
+		className: "h-5",
+		mainSponsor: true,
+	},
 	Executor: { src: "/assets/effect-days/executor-mono.png", className: "h-5" },
 	Foldkit: { src: "/assets/ecosystem/foldkit-logo.svg", className: "h-5" },
 	Anomaly: { src: "/assets/effect-days/anomaly.svg", className: "h-8" },
 	"Rat Stack": { src: "/assets/effect-days/ratstack.svg", className: "h-4.5" },
 	Factory: { src: "/assets/effect-days/factory.svg", className: "h-3.5" },
-	Ziverge: { src: "/assets/effect-days/ziverge.svg", className: "h-3.5" },
+	Ziverge: {
+		src: "/assets/effect-days/ziverge.svg",
+		className: "h-3.5",
+		mainSponsor: true,
+	},
 	Cloudflare: { src: "/assets/effect-days/cloudflare.svg", className: "h-7" },
 	Alchemy: { src: "/assets/effect-days/alchemy.svg", className: "h-6" },
 	Academind: { src: "/assets/effect-days/academind.svg", className: "h-9" },
@@ -96,8 +106,15 @@ const COMPANY_LOGOS: Record<
 	"Effectful Technologies": {
 		src: "/assets/effect-days/Effectful-white.svg",
 		className: "h-5",
+		mainSponsor: true,
 	},
 };
+
+/** The boxed mono chip, as on the pass cards, for the event's main sponsors. */
+function MainSponsorTag({ company }: { company: string }) {
+	if (!COMPANY_LOGOS[company]?.mainSponsor) return null;
+	return <span className={`${text.micro} ${chip}`}>Main sponsor</span>;
+}
 
 /** A company's mark, or its name where there is no mark. */
 function CompanyMark({ company, small }: { company: string; small?: boolean }) {
@@ -541,8 +558,9 @@ function SlotRow({
 								)}
 							</p>
 							{company && (
-								<div className="mt-2">
+								<div className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-2">
 									<CompanyMark company={company} small />
+									<MainSponsorTag company={company} />
 								</div>
 							)}
 						</div>
@@ -563,7 +581,12 @@ function SlotRow({
 						<span className="text-base text-zinc-200">{slot.person}</span>
 					</div>
 					<div className="hidden min-w-0 items-center md:flex">
-						{company && <CompanyMark company={company} />}
+						{company && (
+							<div className="flex flex-col items-start gap-2.5">
+								<CompanyMark company={company} />
+								<MainSponsorTag company={company} />
+							</div>
+						)}
 					</div>
 				</>
 			) : (
