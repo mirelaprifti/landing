@@ -113,7 +113,13 @@ const COMPANY_LOGOS: Record<
 /** The boxed mono chip, as on the pass cards, for the event's main sponsors. */
 function MainSponsorTag({ company }: { company: string }) {
 	if (!COMPANY_LOGOS[company]?.mainSponsor) return null;
-	return <span className={`${text.micro} ${chip}`}>Main sponsor</span>;
+	/* A step under the pass-card chip: it sits beside a logo, so it has to
+	   stay a footnote to the mark, not a second one. */
+	return (
+		<span className="border border-zinc-700 px-1.5 py-px font-mono text-[0.625rem] leading-4 font-medium tracking-wider whitespace-nowrap text-zinc-400 uppercase">
+			Main sponsor
+		</span>
+	);
 }
 
 /** A company's mark, or its name where there is no mark. */
@@ -132,8 +138,11 @@ function CompanyMark({ company, small }: { company: string; small?: boolean }) {
 		<img
 			src={getAssetPath(logo.src)}
 			alt={company}
-			/* On phones the mark sits under the name at three quarters size. */
-			className={`w-auto max-w-[9rem] object-contain object-left brightness-0 invert ${logo.className} ${small ? "origin-left scale-75" : ""}`}
+			/* On phones the mark sits under the name at three quarters size —
+			   zoom rather than scale, so its footprint shrinks with it and a
+			   sponsor tag fits beside it. */
+			className={`w-auto max-w-[9rem] object-contain object-left brightness-0 invert ${logo.className}`}
+			style={small ? { zoom: 0.75 } : undefined}
 		/>
 	);
 }
@@ -452,7 +461,7 @@ function BreakPicture({ emoji }: { emoji: string }) {
    Phones: start · one stacked cell · length. */
 const columns = {
 	people:
-		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1.7fr)_minmax(0,1.1fr)_minmax(0,0.7fr)_5rem]",
+		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.9fr)_5rem]",
 	plain: "grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1fr)_5rem]",
 };
 const rowBase = "relative grid items-center gap-4 px-4 sm:px-6";
@@ -558,7 +567,7 @@ function SlotRow({
 								)}
 							</p>
 							{company && (
-								<div className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-2">
+								<div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
 									<CompanyMark company={company} small />
 									<MainSponsorTag company={company} />
 								</div>
@@ -582,7 +591,7 @@ function SlotRow({
 					</div>
 					<div className="hidden min-w-0 items-center md:flex">
 						{company && (
-							<div className="flex flex-col items-start gap-2.5">
+							<div className="flex items-center gap-3">
 								<CompanyMark company={company} />
 								<MainSponsorTag company={company} />
 							</div>
