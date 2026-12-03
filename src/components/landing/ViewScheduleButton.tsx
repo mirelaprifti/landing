@@ -22,12 +22,13 @@ export function ViewScheduleButton({
 			size={size}
 			className={cn("whitespace-nowrap", className)}
 		>
-			View schedule
+			{/* Leads with the icon, as the ticket icon led "Sold out" in this slot. */}
 			<Icon
-				name="arrow-right"
-				className={size === "sm" ? "text-sm" : "text-base"}
+				name="calendar-clock"
+				className={size === "sm" ? "text-base" : "text-lg"}
 				aria-hidden="true"
 			/>
+			View schedule
 		</Button>
 	);
 }
