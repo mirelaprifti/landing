@@ -155,7 +155,7 @@ const findPerson = (name: string) =>
 	SPEAKERS.find((s) => s.name === name) ??
 	EXTRA_PEOPLE.find((p) => p.name === name);
 
-/* There's only one pasta emoji, and it's spaghetti — a bowl of penne is drawn
+/* There's only one pasta emoji, and it's spaghetti — a plate of penne is drawn
    instead, in the same emoji style. */
 const LUNCH_PICTURE = "/assets/effect-days/penne.svg";
 
@@ -458,7 +458,7 @@ function BreakPicture({ emoji }: { emoji: string }) {
 				<img
 					src={getAssetPath(emoji)}
 					alt=""
-					className="h-6 w-6 md:h-7 md:w-7"
+					className="h-auto w-8 md:w-9"
 				/>
 			) : (
 				emoji
