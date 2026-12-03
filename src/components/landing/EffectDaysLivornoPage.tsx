@@ -282,10 +282,10 @@ const SPONSOR_TIERS: {
 	{
 		tier: "Community",
 		label: "Community",
-		/* Five marks: fifths from sm, so each cell is narrower than a partner
-		   quarter as well as a step shorter. On phones they pair up and the
-		   odd one out runs the full width rather than leaving a hole. */
-		cols: "grid-cols-2 sm:grid-cols-5 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1",
+		/* Six marks: sixths from sm, so each cell is narrower than a partner
+		   quarter as well as a step shorter; on phones they pair up into three
+		   even rows. The odd-one-out span stays for when the count changes. */
+		cols: "grid-cols-2 sm:grid-cols-6 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1",
 		cellClass: "h-16 sm:h-20 lg:h-24",
 		/* Tall enough for a stacked lockup; one-line marks set well under it. */
 		logoBox: "h-12",
@@ -381,6 +381,15 @@ const SPONSORS: {
 		logo: "/assets/effect-days/executor-mono.png",
 		logoHeight: "h-6",
 		websiteUrl: "https://www.executor.sh/",
+	},
+	{
+		name: "Factory",
+		tier: "Community",
+		/* Wide caps lockup: a half step under the one-line marks, so its
+		   heavier letters don't make it the loudest in the row. */
+		logo: "/assets/effect-days/factory.svg",
+		logoHeight: "h-4",
+		websiteUrl: "https://factory.ai/",
 	},
 	{
 		name: "August",
