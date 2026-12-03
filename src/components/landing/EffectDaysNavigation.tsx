@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Link, SoldOutButton } from "@/components/ui";
+import { Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
+import { ViewScheduleButton } from "./ViewScheduleButton";
 
 /**
  * Dedicated navbar for the Effect Days pages. Same chrome and logo as the
@@ -90,7 +91,7 @@ export function EffectDaysNavigation({ activePath }: { activePath?: string }) {
 
 					{/* Social icons + ticket CTA + mobile menu toggle */}
 					<div className="ml-auto flex items-center gap-4">
-						<SoldOutButton size="sm" />
+						<ViewScheduleButton size="sm" />
 						<div className="hidden h-4.5 w-px bg-zinc-200 sm:block dark:bg-zinc-700" />
 						<div className="hidden items-center gap-4 sm:flex">
 							<Link

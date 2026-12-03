@@ -1,7 +1,5 @@
-import { Button } from "@/components/ui";
-import { Icon } from "@/components/ui/Icon";
-import { getAssetPath } from "../../utils/assetPath";
 import { SaveToCalendar } from "./SaveToCalendar";
+import { ViewScheduleButton } from "./ViewScheduleButton";
 
 /**
  * The "Enjoy Effect Days" closing CTA.
@@ -81,15 +79,7 @@ export function EnjoyEffectDaysCTA({
 							{/* Matches Save to calendar's text-sm / py-3.5 below it. */}
 							{/* Tickets are gone, so the lead CTA is the schedule. */}
 							{showScheduleLink && (
-								<Button
-									href={getAssetPath("/effect-days/schedule")}
-									variant="primary"
-									size="lg"
-									className="w-full py-3.5 text-sm"
-								>
-									View schedule
-									<Icon name="arrow-right" className="text-base" />
-								</Button>
+								<ViewScheduleButton className="w-full py-3.5 text-sm" />
 							)}
 							{/* With tickets gone the date is the one thing left to take away. */}
 							<SaveToCalendar fullWidth />

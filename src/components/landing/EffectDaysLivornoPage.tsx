@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Link, SoldOutButton } from "@/components/ui";
+import { Button, Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
 import { GridOverlay } from "../GridOverlay";
@@ -7,6 +7,7 @@ import { EffectDaysNavigation } from "./EffectDaysNavigation";
 import { EnjoyEffectDaysCTA } from "./EnjoyEffectDaysCTA";
 import { Footer } from "./Footer";
 import { SaveToCalendar } from "./SaveToCalendar";
+import { ViewScheduleButton } from "./ViewScheduleButton";
 
 /* Canonical text styles copied verbatim from TypographyStyleguidePage (/styleguide). */
 const text = {
@@ -582,10 +583,10 @@ const FAQ_SPLIT = Math.ceil(FAQS.length / 2);
 
 /* Stands in for the purchase rows once a pass is gone. It grows to fill the
    block, so it covers exactly the ground the purchase rows opposite it cover
-   and the two cards read as a matched pair. Same disabled button as the
-   page's other sold-out slots. */
+   and the two cards read as a matched pair. With tickets gone it points at
+   the schedule, like the page's other former ticket slots. */
 function SoldOutRow() {
-	return <SoldOutButton size="lg" className="w-full flex-1" />;
+	return <ViewScheduleButton className="w-full flex-1" />;
 }
 
 /* Purchase row — a full-width Button; renders as an anchor once the Stripe
@@ -1076,18 +1077,7 @@ export function EffectDaysLivornoPage() {
 								<div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start">
 									{/* Same text-sm / py-3.5 as Save to calendar beside it: one type size
 									    across the pair, still 48px tall. */}
-									{/* Tickets are gone, so the hero's lead CTA points at the
-									    schedule instead; Sold out still shows in the navbar and
-									    the tickets section. */}
-									<Button
-										href={getAssetPath("/effect-days/schedule")}
-										variant="primary"
-										size="lg"
-										className="w-full py-3.5 text-sm sm:w-auto"
-									>
-										View schedule
-										<Icon name="arrow-right" className="text-base" />
-									</Button>
+									<ViewScheduleButton className="w-full py-3.5 text-sm sm:w-auto" />
 									<SaveToCalendar />
 								</div>
 							</div>
