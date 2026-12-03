@@ -981,11 +981,9 @@ export function EffectDaysSchedulePage() {
 					className="pt-12 pb-16 md:pt-16 md:pb-24"
 				>
 					<div className={container}>
-						{/* The date sits right under the day title, at subtitle size, so it
-						    reads with the heading instead of floating off to the right. */}
-						<div className="mb-8">
+						<div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
 							<h2 className={text.sectionTitle}>{day.title}</h2>
-							<p className={`${text.subtitle} mt-2 dark:text-zinc-300`}>
+							<p className="font-mono text-sm font-medium tracking-wider text-zinc-200 uppercase">
 								{weekdayLong}, {day.date.replace("Dec", "December")}, 2026
 								{isToday && " · Today"}
 							</p>
