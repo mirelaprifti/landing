@@ -156,7 +156,7 @@ export const SPEAKERS: {
 	},
 	{
 		name: "Devin Jameson",
-		company: "Foldkit",
+		company: "Effectful Technologies",
 		photo: "/assets/effect-days/devin-jameson.jpg",
 		x: "devinjameson",
 	},
