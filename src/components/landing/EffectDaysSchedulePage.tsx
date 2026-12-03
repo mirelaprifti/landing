@@ -681,7 +681,7 @@ function MenuStrip({ slot, menu }: { slot: Slot; menu: Dish[] }) {
 						<img
 							src={getAssetPath(item.src)}
 							alt={item.name}
-							className="h-6 w-auto md:h-10"
+							className="h-6 w-auto md:h-8"
 						/>
 					</li>
 				))}
