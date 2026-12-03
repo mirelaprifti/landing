@@ -48,9 +48,8 @@ type Slot = {
 	/** Short secondary line under the title. */
 	detail?: string;
 	/** Breaks only: a small picture in the portrait slot. */
-	/** An emoji, or a path to a drawn picture where no emoji fits. */
 	emoji?: string;
-	/** Lunch only: what's on the buffet, as a strip of small pictures. */
+	/** Lunch and coffee breaks: what's served, as a strip of drawings. */
 	menu?: Dish[];
 };
 
@@ -166,6 +165,12 @@ const findPerson = (name: string) =>
 type Dish = { src: string; name: string };
 const food = (file: string) => `/assets/effect-days/food/${file}.svg`;
 const dish = {
+	/* There's only one pasta emoji, and it's spaghetti, so the trofie is a
+	   drawn plate of pasta like the rest. */
+	pasta: {
+		src: "/assets/effect-days/penne.svg",
+		name: "Fresh trofie with pumpkin, sage & Parmigiano",
+	},
 	salad: { src: food("salad"), name: "Radicchio, apple & balsamic salad" },
 	quiche: { src: food("quiche"), name: "Quiche Lorraine" },
 	girella: {
@@ -179,15 +184,67 @@ const dish = {
 	wine: { src: food("wine"), name: "Tuscan red & white wines" },
 } satisfies Record<string, Dish>;
 const MENUS: Dish[][] = [
-	[dish.salad, dish.quiche, dish.bread, dish.dessert, dish.wine],
-	[dish.salad, dish.quiche, dish.girella, dish.bread, dish.dessert, dish.wine],
-	[dish.pork, dish.beans, dish.bread, dish.dessert, dish.wine],
+	[dish.pasta, dish.salad, dish.quiche, dish.bread, dish.dessert, dish.wine],
+	[
+		dish.pasta,
+		dish.salad,
+		dish.quiche,
+		dish.girella,
+		dish.bread,
+		dish.dessert,
+		dish.wine,
+	],
+	[dish.pasta, dish.pork, dish.beans, dish.bread, dish.dessert, dish.wine],
 ];
 
-/* There's only one pasta emoji, and it's spaghetti — a plate of penne is drawn
-   instead, in the same emoji style. */
-const LUNCH_PICTURE = "/assets/effect-days/penne.svg";
-const PASTA_NAME = "Fresh trofie with pumpkin, sage & Parmigiano";
+/* The venue's two coffee-break menus, assumed morning and afternoon. Coffee
+   leads each strip; tea, water and the pineapple nectar aren't pictured.
+   The two pizzettas (puff pastry, then bread) share one drawing. */
+const coffeeDish = {
+	coffee: {
+		src: food("coffee"),
+		name: "Lavazza espresso, cappuccino & tea",
+	},
+	croissant: { src: food("croissant"), name: "Mini butter croissants" },
+	chocolateMuffin: {
+		src: food("muffin-chocolate"),
+		name: "Mini chocolate muffins",
+	},
+	vanillaMuffin: { src: food("muffin-vanilla"), name: "Mini vanilla muffins" },
+	cookies: {
+		src: food("cookies"),
+		name: "Artisan biscuits — butter, cocoa, coconut",
+	},
+	pizzetta: {
+		src: food("pizzetta"),
+		name: "Pizzetta with tomato & mozzarella",
+	},
+	sfogliatine: { src: food("sfogliatine"), name: "Savoury puff pastries" },
+	juice: { src: food("juice"), name: "Orange & pineapple nectar" },
+	plumcake: { src: food("plumcake"), name: "Yogurt & cocoa plum cake" },
+	brownie: { src: food("brownie"), name: "Dark chocolate brownie" },
+	frolla: { src: food("frolla"), name: "Shortbread tea biscuits" },
+} satisfies Record<string, Dish>;
+const COFFEE_MENUS = {
+	morning: [
+		coffeeDish.coffee,
+		coffeeDish.croissant,
+		coffeeDish.chocolateMuffin,
+		coffeeDish.cookies,
+		coffeeDish.pizzetta,
+		coffeeDish.sfogliatine,
+		coffeeDish.juice,
+	],
+	afternoon: [
+		coffeeDish.coffee,
+		coffeeDish.plumcake,
+		coffeeDish.brownie,
+		coffeeDish.frolla,
+		coffeeDish.vanillaMuffin,
+		coffeeDish.pizzetta,
+		coffeeDish.juice,
+	],
+} satisfies Record<string, Dish[]>;
 
 /** Every day opens on the same row; only the time changes. */
 const doorsOpen = (time: string): Slot => ({
@@ -227,7 +284,12 @@ const DAYS: Day[] = [
 				person: "John A. De Goes",
 				detail: "Morning session 1",
 			},
-			{ time: "11:00", kind: "break", title: "Coffee break", emoji: "☕" },
+			{
+				time: "11:00",
+				kind: "break",
+				title: "Coffee break",
+				menu: COFFEE_MENUS.morning,
+			},
 			{
 				time: "11:30",
 				kind: "session",
@@ -239,7 +301,6 @@ const DAYS: Day[] = [
 				time: "12:45",
 				kind: "break",
 				title: "Lunch",
-				emoji: LUNCH_PICTURE,
 				menu: MENUS[0],
 			},
 			{
@@ -249,7 +310,12 @@ const DAYS: Day[] = [
 				person: "Maxwell Brown",
 				detail: "Afternoon session 1",
 			},
-			{ time: "15:45", kind: "break", title: "Coffee break", emoji: "☕" },
+			{
+				time: "15:45",
+				kind: "break",
+				title: "Coffee break",
+				menu: COFFEE_MENUS.afternoon,
+			},
 			{
 				time: "16:15",
 				kind: "session",
@@ -293,7 +359,12 @@ const DAYS: Day[] = [
 				title: "Building an Apps Framework on Effect",
 				person: "Rhys Sullivan",
 			},
-			{ time: "11:00", kind: "break", title: "Coffee break", emoji: "☕" },
+			{
+				time: "11:00",
+				kind: "break",
+				title: "Coffee break",
+				menu: COFFEE_MENUS.morning,
+			},
 			{
 				time: "11:30",
 				kind: "session",
@@ -316,7 +387,6 @@ const DAYS: Day[] = [
 				time: "13:00",
 				kind: "break",
 				title: "Lunch",
-				emoji: LUNCH_PICTURE,
 				menu: MENUS[1],
 			},
 			{
@@ -343,7 +413,12 @@ const DAYS: Day[] = [
 				title: "Your Next Million Users Will Ask Their Agent First",
 				person: "Joel Hooks",
 			},
-			{ time: "16:30", kind: "break", title: "Coffee break", emoji: "☕" },
+			{
+				time: "16:30",
+				kind: "break",
+				title: "Coffee break",
+				menu: COFFEE_MENUS.afternoon,
+			},
 			{
 				time: "17:00",
 				kind: "session",
@@ -382,7 +457,12 @@ const DAYS: Day[] = [
 		slots: [
 			doorsOpen("09:00"),
 			{ time: "09:45", kind: "session", title: "Project showcase" },
-			{ time: "11:00", kind: "break", title: "Coffee break", emoji: "☕" },
+			{
+				time: "11:00",
+				kind: "break",
+				title: "Coffee break",
+				menu: COFFEE_MENUS.morning,
+			},
 			{
 				time: "11:30",
 				kind: "session",
@@ -392,11 +472,15 @@ const DAYS: Day[] = [
 				time: "13:00",
 				kind: "break",
 				title: "Lunch",
-				emoji: LUNCH_PICTURE,
 				menu: MENUS[2],
 			},
 			{ time: "14:30", kind: "session", title: "Table takeaways" },
-			{ time: "15:45", kind: "break", title: "Coffee break", emoji: "☕" },
+			{
+				time: "15:45",
+				kind: "break",
+				title: "Coffee break",
+				menu: COFFEE_MENUS.afternoon,
+			},
 			{
 				time: "16:15",
 				kind: "session",
@@ -420,13 +504,6 @@ const DAYS: Day[] = [
 const toMinutes = (time: string) => {
 	const [h, m] = time.split(":").map(Number);
 	return h * 60 + m;
-};
-
-const formatDuration = (minutes: number) => {
-	const h = Math.floor(minutes / 60);
-	const m = minutes % 60;
-	if (!h) return `${m}m`;
-	return m ? `${h}h ${m}m` : `${h}h`;
 };
 
 /** Where each slot ends: the next one's start, or its own `end`. */
@@ -502,27 +579,23 @@ function BreakPicture({ emoji }: { emoji: string }) {
 			aria-hidden="true"
 			className={`${media} flex items-center justify-center bg-zinc-800 text-xl leading-none md:text-2xl`}
 		>
-			{emoji.startsWith("/") ? (
-				<img src={getAssetPath(emoji)} alt="" className="h-auto w-8 md:w-9" />
-			) : (
-				emoji
-			)}
+			{emoji}
 		</span>
 	);
 }
 
 /* The table's columns. From md up, on days with speakers:
-   start · session · speaker · company · length. The talk title leads — it
+   start · session · speaker · company. The talk title leads — it
    is what people choose a slot by — in the widest column and the boldest
    type; the speaker follows in a quieter weight. Rows without a speaker
    (breaks, doors) run their title across the session, speaker and company
    columns. A day without any speakers
-   (Community) is start · session · length.
-   Phones: start · one stacked cell · length. */
+   (Community) is start · session.
+   Phones: start · one stacked cell. */
 const columns = {
 	people:
-		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.9fr)_5rem]",
-	plain: "grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1fr)_5rem]",
+		"grid-cols-[4.5rem_1fr] md:grid-cols-[6rem_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.9fr)]",
+	plain: "grid-cols-[4.5rem_1fr] md:grid-cols-[6rem_minmax(0,1fr)]",
 };
 const rowBase = "relative grid items-center gap-4 px-4 sm:px-6";
 
@@ -537,7 +610,6 @@ function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
 			<span className={text.micro}>Session</span>
 			{hasPeople && <span className={text.micro}>Speaker</span>}
 			{hasPeople && <span className={text.micro}>Company</span>}
-			<span />
 		</li>
 	);
 }
@@ -570,14 +642,11 @@ function Title({ slot, lead }: { slot: Slot; lead?: boolean }) {
 	);
 }
 
-/** Lunch: no title, just the day's buffet as a row of food drawings spread
+/** Lunch and coffee breaks: no title, just the food as a row of food drawings spread
  *  across the full width — the pasta plate first, then the rest of the
  *  menu. The word stays for screen readers; each dish names itself on
  *  hover. */
 function MenuStrip({ slot, menu }: { slot: Slot; menu: Dish[] }) {
-	const dishes = slot.emoji
-		? [{ src: slot.emoji, name: PASTA_NAME }, ...menu]
-		: menu;
 	return (
 		<div className="min-w-0">
 			<p className="sr-only">{slot.title}</p>
@@ -585,7 +654,7 @@ function MenuStrip({ slot, menu }: { slot: Slot; menu: Dish[] }) {
 				aria-label="On the menu"
 				className="flex items-center justify-between gap-2 md:pr-8"
 			>
-				{dishes.map((item) => (
+				{menu.map((item) => (
 					<li key={item.name} title={item.name} className="flex justify-center">
 						<img
 							src={getAssetPath(item.src)}
@@ -601,12 +670,10 @@ function MenuStrip({ slot, menu }: { slot: Slot; menu: Dish[] }) {
 
 function SlotRow({
 	slot,
-	duration,
 	isNow,
 	hasPeople,
 }: {
 	slot: Slot;
-	duration: number;
 	isNow: boolean;
 	/** The day has speakers: show the speaker and company columns. */
 	hasPeople: boolean;
@@ -695,11 +762,6 @@ function SlotRow({
 					<Title slot={slot} />
 				</div>
 			)}
-
-			{/* Breaks only: the length is what people plan around. */}
-			<span className="text-right font-mono text-xs font-medium tracking-wider text-zinc-300 uppercase">
-				{slot.kind === "break" && !slot.end && formatDuration(duration)}
-			</span>
 		</li>
 	);
 }
@@ -858,7 +920,6 @@ export function EffectDaysSchedulePage() {
 									<SlotRow
 										key={slot.time}
 										slot={slot}
-										duration={end - start}
 										isNow={isNow}
 										hasPeople={hasPeople}
 									/>
