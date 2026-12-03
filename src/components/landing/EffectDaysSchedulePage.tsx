@@ -105,7 +105,10 @@ const COMPANY_LOGOS: Record<
 	"T3 Code": { src: "/assets/test-logos/T3.svg", className: "h-4.5" },
 	"Effectful Technologies": {
 		src: "/assets/effect-days/Effectful-white.svg",
-		className: "h-5",
+		/* The hexagon fills the file's full height but the wordmark only
+		   the middle half, so it needs a taller box than the one-line marks
+		   for its lettering to read at their size. */
+		className: "h-7",
 		mainSponsor: true,
 	},
 };
