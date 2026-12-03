@@ -1076,10 +1076,18 @@ export function EffectDaysLivornoPage() {
 								<div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start">
 									{/* Same text-sm / py-3.5 as Save to calendar beside it: one type size
 									    across the pair, still 48px tall. */}
-									<SoldOutButton
+									{/* Tickets are gone, so the hero's lead CTA points at the
+									    schedule instead; Sold out still shows in the navbar and
+									    the tickets section. */}
+									<Button
+										href={getAssetPath("/effect-days/schedule")}
+										variant="primary"
 										size="lg"
 										className="w-full py-3.5 text-sm sm:w-auto"
-									/>
+									>
+										View schedule
+										<Icon name="arrow-right" className="text-base" />
+									</Button>
 									<SaveToCalendar />
 								</div>
 							</div>
