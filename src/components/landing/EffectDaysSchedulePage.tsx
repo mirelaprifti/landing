@@ -66,6 +66,15 @@ const findPerson = (name: string) =>
 	SPEAKERS.find((s) => s.name === name) ??
 	EXTRA_PEOPLE.find((p) => p.name === name);
 
+/** Every day opens on the same row; only the time changes. */
+const doorsOpen = (time: string): Slot => ({
+	time,
+	kind: "logistics",
+	title: "Doors open",
+	detail: "Check-in & breakfast",
+	emoji: "🥐",
+});
+
 type Day = {
 	id: string;
 	/** Tab label. */
@@ -87,13 +96,7 @@ const DAYS: Day[] = [
 		iso: "2026-12-09",
 		title: "Workshop Day",
 		slots: [
-			{
-				time: "08:30",
-				kind: "logistics",
-				title: "Doors open",
-				detail: "Breakfast",
-				emoji: "🥐",
-			},
+			doorsOpen("08:30"),
 			{
 				time: "09:30",
 				kind: "session",
@@ -136,7 +139,7 @@ const DAYS: Day[] = [
 		iso: "2026-12-10",
 		title: "Conference Day",
 		slots: [
-			{ time: "08:00", kind: "logistics", title: "Check-in" },
+			doorsOpen("08:00"),
 			{
 				time: "09:00",
 				kind: "session",
@@ -217,7 +220,7 @@ const DAYS: Day[] = [
 		iso: "2026-12-11",
 		title: "Community Day",
 		slots: [
-			{ time: "09:00", kind: "logistics", title: "Doors open" },
+			doorsOpen("09:00"),
 			{ time: "09:45", kind: "session", title: "Project showcase" },
 			{ time: "11:00", kind: "break", title: "Coffee break", emoji: "☕" },
 			{
@@ -231,7 +234,7 @@ const DAYS: Day[] = [
 			{
 				time: "16:15",
 				kind: "session",
-				title: "Open discussion & co-working",
+				title: "Open discussion & networking",
 			},
 			{ time: "16:45", kind: "session", title: "Wrap-up" },
 			{
@@ -337,13 +340,17 @@ function BreakPicture({ emoji }: { emoji: string }) {
 	);
 }
 
-/* The table's columns. Phones: start · session · length, with the speaker
-   folded into the session cell. From md up the speaker and company get
-   columns of their own, so a row reads across the full width — on days with
-   speakers. A day without any (Community) keeps the three columns. */
+/* The table's columns. From md up, on days with speakers:
+   start · speaker · company · session · length. The speaker leads, so talk
+   rows read as "who" first and the session column only carries something
+   worth reading (the keynote, a workshop block) — never "Talk" over and
+   over. Rows without a speaker (breaks, doors) run their title across the
+   speaker, company and session columns. A day without any speakers
+   (Community) is start · session · length.
+   Phones: start · one stacked cell · length. */
 const columns = {
 	people:
-		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)_5rem]",
+		"grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)_5rem]",
 	plain: "grid-cols-[4.5rem_1fr_auto] md:grid-cols-[6rem_minmax(0,1fr)_5rem]",
 };
 const rowBase = "relative grid items-center gap-4 px-4 sm:px-6";
@@ -356,11 +363,29 @@ function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
 			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} hidden border-b border-zinc-800 bg-zinc-900 py-3 md:grid`}
 		>
 			<span className={text.micro}>Start</span>
-			<span className={text.micro}>Session</span>
 			{hasPeople && <span className={text.micro}>Speaker</span>}
 			{hasPeople && <span className={text.micro}>Company</span>}
-			<span className={`${text.micro} text-right`}>Length</span>
+			<span className={text.micro}>Session</span>
+			<span />
 		</li>
+	);
+}
+
+/** A row's title and its note underneath. */
+function Title({ slot }: { slot: Slot }) {
+	const muted = slot.kind !== "session";
+	return (
+		<div className="flex min-w-0 items-center gap-3">
+			{slot.emoji && <BreakPicture emoji={slot.emoji} />}
+			<div className="min-w-0">
+				<p className={muted ? "text-base text-zinc-300" : text.smallHeading}>
+					{slot.title}
+				</p>
+				{slot.detail && (
+					<p className="mt-0.5 text-sm text-zinc-400">{slot.detail}</p>
+				)}
+			</div>
+		</div>
 	);
 }
 
@@ -378,6 +403,9 @@ function SlotRow({
 }) {
 	const company = slot.person ? findPerson(slot.person)?.company : undefined;
 	const muted = slot.kind !== "session";
+	/* A plain talk has nothing to say in the session column until titles
+	   are in, so it stays empty rather than repeating "Talk". */
+	const isTalk = slot.title === "Talk";
 
 	return (
 		<li
@@ -399,43 +427,48 @@ function SlotRow({
 				{isNow && <span className={`${text.micro} ${chip}`}>Now</span>}
 			</div>
 
-			{/* Session — break picture, title, and any note under it. On phones
-			    the speaker follows here too. */}
-			<div className="flex min-w-0 items-center gap-3">
-				{slot.emoji && <BreakPicture emoji={slot.emoji} />}
-				<div className="min-w-0">
-					<p className={muted ? "text-base text-zinc-300" : text.smallHeading}>
-						{slot.title}
-					</p>
-					{slot.detail && (
-						<p className="mt-0.5 text-sm text-zinc-400">{slot.detail}</p>
-					)}
-					{slot.person && (
-						<div className="mt-2 flex items-center gap-2.5 md:hidden">
-							<Avatar name={slot.person} />
-							<p className="min-w-0 text-sm text-zinc-300">
-								{slot.person}
-								{company && <span className="text-zinc-400"> · {company}</span>}
+			{/* Phones — one stacked cell. Talks lead with the speaker; anything
+			    else leads with its title, the speaker under it. */}
+			<div className="min-w-0 md:hidden">
+				{slot.person ? (
+					<div className="flex items-center gap-3">
+						<Avatar name={slot.person} />
+						<div className="min-w-0">
+							<p className={text.smallHeading}>
+								{isTalk ? slot.person : slot.title}
+							</p>
+							<p className="mt-0.5 text-sm text-zinc-400">
+								{isTalk
+									? company
+									: [slot.person, slot.detail].filter(Boolean).join(" · ")}
 							</p>
 						</div>
-					)}
-				</div>
+					</div>
+				) : (
+					<Title slot={slot} />
+				)}
 			</div>
 
-			{hasPeople && (
-				<div className="hidden min-w-0 items-center gap-3 md:flex">
-					{slot.person && (
-						<>
-							<Avatar name={slot.person} />
-							<span className={text.smallHeading}>{slot.person}</span>
-						</>
-					)}
+			{/* md up */}
+			{slot.person ? (
+				<>
+					<div className="hidden min-w-0 items-center gap-3 md:flex">
+						<Avatar name={slot.person} />
+						<span className={text.smallHeading}>{slot.person}</span>
+					</div>
+					<span className="hidden min-w-0 text-base text-zinc-300 md:block">
+						{company}
+					</span>
+					<div className="hidden min-w-0 md:block">
+						{!isTalk && <Title slot={slot} />}
+					</div>
+				</>
+			) : (
+				<div
+					className={`hidden min-w-0 md:block ${hasPeople ? "md:col-span-3" : ""}`}
+				>
+					<Title slot={slot} />
 				</div>
-			)}
-			{hasPeople && (
-				<span className="hidden min-w-0 text-base text-zinc-300 md:block">
-					{company}
-				</span>
 			)}
 
 			{/* Breaks only: the length is what people plan around. */}
