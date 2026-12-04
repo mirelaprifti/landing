@@ -589,7 +589,7 @@ const columns = {
 		"grid-cols-[4.5rem_1fr] md:grid-cols-[6rem_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.9fr)]",
 	plain: "grid-cols-[4.5rem_1fr] md:grid-cols-[6rem_minmax(0,1fr)]",
 };
-const rowBase = "relative grid items-center gap-4 px-4 sm:px-6";
+const rowBase = "relative grid items-center gap-4 px-4 sm:px-6 md:gap-x-8 lg:gap-x-12";
 
 /** Column labels, md up — the Notion source's header row. */
 function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
