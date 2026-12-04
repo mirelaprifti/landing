@@ -264,6 +264,9 @@ type Day = {
 	/** ISO date in Livorno, used to light up "today" and "now". */
 	iso: string;
 	title: string;
+	/** Program not decided yet: show a placeholder instead of the table.
+	    The draft slots stay in the data for when it's confirmed. */
+	comingSoon?: boolean;
 	slots: Slot[];
 };
 
@@ -454,6 +457,7 @@ const DAYS: Day[] = [
 		date: "Dec 11",
 		iso: "2026-12-11",
 		title: "Community Day",
+		comingSoon: true,
 		slots: [
 			doorsOpen("09:00"),
 			{ time: "09:45", kind: "session", title: "Project showcase" },
@@ -589,7 +593,8 @@ const columns = {
 		"grid-cols-[4.5rem_1fr] md:grid-cols-[6rem_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.9fr)]",
 	plain: "grid-cols-[4.5rem_1fr] md:grid-cols-[6rem_minmax(0,1fr)]",
 };
-const rowBase = "relative grid items-center gap-4 px-4 sm:px-6 md:gap-x-8 lg:gap-x-12";
+const rowBase =
+	"relative grid items-center gap-4 px-4 sm:px-6 md:gap-x-8 lg:gap-x-12";
 
 /** Column labels, md up — the Notion source's header row. */
 function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
@@ -989,27 +994,37 @@ export function EffectDaysSchedulePage() {
 							</p>
 						</div>
 
-						<ol className="border-t border-zinc-800 lg:border-x">
-							<HeaderRow hasPeople={hasPeople} />
-							{day.slots.map((slot, index) => {
-								const start = toMinutes(slot.time);
-								const end = toMinutes(slotEnd(day.slots, index));
-								const isNow =
-									isToday &&
-									now !== null &&
-									now.minutes >= start &&
-									now.minutes < end;
-								return (
-									<SlotRow
-										key={slot.time}
-										slot={slot}
-										isNow={isNow}
-										hasPeople={hasPeople}
-										dayId={day.id}
-									/>
-								);
-							})}
-						</ol>
+						{day.comingSoon ? (
+							<div className="border-y border-zinc-800 bg-zinc-900 px-4 py-10 sm:px-6 md:py-14 lg:border-x">
+								<p className={text.smallHeading}>Schedule coming soon</p>
+								<p className="mt-2 text-base text-zinc-400">
+									We're still shaping the Community Day program. Check back
+									soon.
+								</p>
+							</div>
+						) : (
+							<ol className="border-t border-zinc-800 lg:border-x">
+								<HeaderRow hasPeople={hasPeople} />
+								{day.slots.map((slot, index) => {
+									const start = toMinutes(slot.time);
+									const end = toMinutes(slotEnd(day.slots, index));
+									const isNow =
+										isToday &&
+										now !== null &&
+										now.minutes >= start &&
+										now.minutes < end;
+									return (
+										<SlotRow
+											key={slot.time}
+											slot={slot}
+											isNow={isNow}
+											hasPeople={hasPeople}
+											dayId={day.id}
+										/>
+									);
+								})}
+							</ol>
+						)}
 					</div>
 				</section>
 
