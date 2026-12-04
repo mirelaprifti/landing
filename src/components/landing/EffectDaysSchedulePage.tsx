@@ -611,6 +611,61 @@ function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
 	);
 }
 
+/** A day whose program isn't decided: the table's empty frame, rows sketched
+ *  in as placeholders and fading out, with a small note on top. */
+const GHOST_ROWS = [
+	{ time: "09:00", widths: ["w-28", "w-0"] },
+	{ time: "09:45", widths: ["w-56", "w-36"] },
+	{ time: "11:00", widths: ["w-24", "w-0"] },
+	{ time: "11:30", widths: ["w-64", "w-28"] },
+	{ time: "13:00", widths: ["w-20", "w-0"] },
+];
+
+function ComingSoon({ onShowDay }: { onShowDay: (id: string) => void }) {
+	return (
+		<div className="relative border-t border-zinc-800 lg:border-x">
+			<ol aria-hidden="true">
+				<HeaderRow hasPeople={false} />
+				{GHOST_ROWS.map((row) => (
+					<li
+						key={row.time}
+						className={`${rowBase} ${columns.plain} border-b border-zinc-800 py-6 md:py-8`}
+					>
+						<span className="font-mono text-sm text-zinc-700">{row.time}</span>
+						<span className="flex flex-col gap-2.5">
+							<span
+								className={`h-2.5 max-w-full bg-zinc-800 ${row.widths[0]}`}
+							/>
+							{row.widths[1] !== "w-0" && (
+								<span
+									className={`h-2 max-w-full bg-zinc-800/60 ${row.widths[1]}`}
+								/>
+							)}
+						</span>
+					</li>
+				))}
+			</ol>
+			{/* Fade the sketch out toward the bottom, then the note on top. */}
+			<div className="absolute inset-0 bg-gradient-to-b from-zinc-950/30 via-zinc-950/70 to-zinc-950" />
+			<div className="absolute inset-0 flex items-center justify-center px-4">
+				<div className="flex max-w-sm flex-col items-center border border-zinc-800 bg-zinc-950 px-6 py-7 text-center sm:px-8">
+					<span className="flex h-10 w-10 items-center justify-center border border-zinc-800 bg-zinc-900 text-zinc-300">
+						<Icon name="calendar-clock" className="text-lg" />
+					</span>
+					<p className={`${text.cardTitle} mt-4`}>Schedule coming soon</p>
+					<button
+						type="button"
+						onClick={() => onShowDay("conference")}
+						className="mt-5 cursor-pointer font-mono text-xs font-medium tracking-wider text-zinc-300 uppercase transition-colors hover:text-white"
+					>
+						See Conference Day →
+					</button>
+				</div>
+			</div>
+		</div>
+	);
+}
+
 /** A row's title and its note underneath. A talk title (`lead`) is set a
  *  size up from the rest, so it outranks the speaker beside it. */
 function Title({
@@ -995,13 +1050,7 @@ export function EffectDaysSchedulePage() {
 						</div>
 
 						{day.comingSoon ? (
-							<div className="border-y border-zinc-800 bg-zinc-900 px-4 py-10 sm:px-6 md:py-14 lg:border-x">
-								<p className={text.smallHeading}>Schedule coming soon</p>
-								<p className="mt-2 text-base text-zinc-400">
-									We're still shaping the Community Day program. Check back
-									soon.
-								</p>
-							</div>
+							<ComingSoon onShowDay={select} />
 						) : (
 							<ol className="border-t border-zinc-800 lg:border-x">
 								<HeaderRow hasPeople={hasPeople} />
