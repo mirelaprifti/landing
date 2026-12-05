@@ -401,7 +401,7 @@ const DAYS: Day[] = [
 			{
 				time: "15:00",
 				kind: "session",
-				title: "Title pending",
+				title: "The Effectful Constructor",
 				person: "Sam Goodwin",
 			},
 			{
