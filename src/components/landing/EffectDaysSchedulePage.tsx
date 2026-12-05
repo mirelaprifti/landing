@@ -341,8 +341,8 @@ const DAYS: Day[] = [
 			{
 				time: "09:00",
 				kind: "session",
-				title: "Opening keynote",
-				person: "Kit Langton",
+				title: "Your Next Million Users Will Ask Their Agent First",
+				person: "Joel Hooks",
 			},
 			{
 				time: "09:30",
@@ -401,7 +401,7 @@ const DAYS: Day[] = [
 			{
 				time: "15:00",
 				kind: "session",
-				title: "Building Alchemy with Effect",
+				title: "Title pending",
 				person: "Sam Goodwin",
 			},
 			{
@@ -412,40 +412,39 @@ const DAYS: Day[] = [
 			},
 			{
 				time: "16:00",
-				kind: "session",
-				title: "Your Next Million Users Will Ask Their Agent First",
-				person: "Joel Hooks",
-			},
-			{
-				time: "16:30",
 				kind: "break",
 				title: "Coffee break",
 				menu: COFFEE_MENUS.afternoon,
 			},
 			{
-				time: "17:00",
+				time: "16:30",
 				kind: "session",
 				title: "Code Is Cheap, Attention Isn’t",
 				person: "Julius Marminge",
 			},
 			{
-				time: "17:30",
+				time: "17:00",
 				kind: "session",
 				title: "What Remains When AI Changes Everything?",
 				person: "Julia Ortiz",
 			},
 			{
-				time: "18:00",
+				time: "17:30",
 				kind: "session",
 				title: "Closing remarks",
 				person: "Michael Arnaldi",
 			},
-			{ time: "18:30", kind: "logistics", title: "Venue closes" },
+			{
+				time: "18:30",
+				kind: "logistics",
+				title: "Empty the venue for the afterparty",
+			},
 			{
 				time: "19:30",
 				end: "23:00",
 				kind: "break",
 				title: "Afterparty",
+				detail: "Drinks & socialising",
 				emoji: "🎉",
 			},
 		],
