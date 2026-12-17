@@ -3,7 +3,6 @@ import { Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
 import { GridOverlay } from "../GridOverlay";
-import { SPEAKERS } from "./EffectDaysLivornoPage";
 import { EffectDaysNavigation } from "./EffectDaysNavigation";
 import { EnjoyEffectDaysCTA } from "./EnjoyEffectDaysCTA";
 import { Footer } from "./Footer";
@@ -53,9 +52,67 @@ type Slot = {
 	menu?: Dish[];
 };
 
-/* People on the schedule who aren't in the speaker grid: workshop hosts and
-   late additions. Looked up after SPEAKERS. */
-const EXTRA_PEOPLE: { name: string; company?: string; photo?: string }[] = [
+const SPEAKERS: { name: string; company?: string; photo?: string }[] = [
+	{
+		name: "Adam Rankin",
+		company: "Warp",
+		photo: "/assets/effect-days/adam-rankin.png",
+	},
+	{
+		name: "Rhys Sullivan",
+		company: "Executor",
+		photo: "/assets/effect-days/rhys-sullivan.png",
+	},
+	{
+		name: "Julia Ortiz",
+		company: "silklang.org",
+		photo: "/assets/effect-days/julia.png",
+	},
+	{
+		name: "Michael Arnaldi",
+		company: "Effectful Technologies",
+		photo: "/assets/effect-days/mike-race.png",
+	},
+	{
+		name: "John A. De Goes",
+		company: "Ziverge",
+		photo: "/assets/effect-days/john-degoes.png",
+	},
+	{
+		name: "Maximilian Schwarzmüller",
+		company: "Academind",
+		photo: "/assets/effect-days/maximilian.png",
+	},
+	{
+		name: "Leonie Gräßel",
+		company: "Novelcrafter",
+		photo: "/assets/effect-days/leonie.jpg",
+	},
+	{
+		name: "Joel Hooks",
+		company: "Rat Stack",
+		photo: "/assets/effect-days/joel-hooks.jpg",
+	},
+	{
+		name: "Sam Goodwin",
+		company: "Alchemy",
+		photo: "/assets/effect-days/sam-goodwin.png",
+	},
+	{
+		name: "Devin Jameson",
+		company: "Effectful Technologies",
+		photo: "/assets/effect-days/devin-jameson.jpg",
+	},
+	{
+		name: "Kyle Mistele",
+		company: "Factory",
+		photo: "/assets/effect-days/kyle-mistele.png",
+	},
+	{
+		name: "Julius Marminge",
+		company: "T3 Code",
+		photo: "/assets/effect-days/julius-marminge.jpeg",
+	},
 	{
 		name: "Maxwell Brown",
 		company: "Effectful Technologies",
@@ -152,9 +209,7 @@ function CompanyMark({ company, small }: { company: string; small?: boolean }) {
 	);
 }
 
-const findPerson = (name: string) =>
-	SPEAKERS.find((s) => s.name === name) ??
-	EXTRA_PEOPLE.find((p) => p.name === name);
+const findPerson = (name: string) => SPEAKERS.find((s) => s.name === name);
 
 /* The venue's three buffet menus, one per day in order. Each dish worth
    picturing has a small drawing, in the same style as the lunch plate; the
@@ -980,9 +1035,11 @@ export function EffectDaysSchedulePage() {
 							<Icon name="arrow-left" className="text-xs" />
 							Back to Effect Days
 						</Link>
-						<h1 className={`${text.pageTitleSub} mt-6`}>Schedule</h1>
+						<h1 className={`${text.pageTitleSub} mt-6`}>
+							Effect Days 2026 schedule
+						</h1>
 						<p className={text.subtitle}>
-							Three days at Palazzo Pancaldi, Livorno. All times are local
+							December 9–11 at Palazzo Pancaldi in Livorno. All times are local
 							(CET).
 						</p>
 					</div>
@@ -1077,7 +1134,7 @@ export function EffectDaysSchedulePage() {
 				</section>
 
 				<div className="border-t border-zinc-800" />
-				<EnjoyEffectDaysCTA showScheduleLink={false} />
+				<EnjoyEffectDaysCTA />
 			</main>
 
 			<Footer activePath="/events" hideCommunityBorder />

@@ -2,19 +2,12 @@ import { useState } from "react";
 import { Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
-import { ViewScheduleButton } from "./ViewScheduleButton";
-
-/**
- * Dedicated navbar for the Effect Days pages. Same chrome and logo as the
- * main site navigation, but with event-scoped links and a single ticket CTA.
- */
 
 const EVENT_LINKS = [
-	{ href: "/effect-days/schedule", label: "Schedule" },
-	{ href: "/effect-days#speakers", label: "Speakers" },
-	{ href: "/effect-days#venue", label: "Venue" },
-	{ href: "/effect-days/about-livorno", label: "About Livorno" },
-	{ href: "/effect-days#faq", label: "FAQ" },
+	{ href: "/effect-days#program", label: "Program" },
+	{ href: "/effect-days#past-editions", label: "Past editions" },
+	{ href: "/effect-days/schedule", label: "2026 schedule" },
+	{ href: "/effect-days/code-of-conduct", label: "Code of conduct" },
 ];
 
 /** The event home, offered on its own so `/effect-days/*` pages have a way back. */
@@ -89,9 +82,8 @@ export function EffectDaysNavigation({ activePath }: { activePath?: string }) {
 						))}
 					</div>
 
-					{/* Social icons + ticket CTA + mobile menu toggle */}
+					{/* Social icons + mobile menu toggle */}
 					<div className="ml-auto flex items-center gap-4">
-						<ViewScheduleButton size="sm" />
 						<div className="hidden h-4.5 w-px bg-zinc-200 sm:block dark:bg-zinc-700" />
 						<div className="hidden items-center gap-4 sm:flex">
 							<Link
