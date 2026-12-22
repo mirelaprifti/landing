@@ -1,3 +1,4 @@
+import { ThemeToggleButton } from "../ui/ThemeToggle";
 import { useState } from "react";
 import { Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
@@ -84,6 +85,7 @@ export function EffectDaysNavigation({ activePath }: { activePath?: string }) {
 
 					{/* Social icons + mobile menu toggle */}
 					<div className="ml-auto flex items-center gap-4">
+						<ThemeToggleButton className="h-10 w-10 text-zinc-600 dark:text-zinc-400" />
 						<div className="hidden h-4.5 w-px bg-zinc-200 sm:block dark:bg-zinc-700" />
 						<div className="hidden items-center gap-4 sm:flex">
 							<Link

@@ -7,7 +7,7 @@ export const MOTW_URL = "/module-of-the-week";
 
 // Posts are newest first, so the oldest is entry 01
 export const MODULES = BLOG_POSTS.filter((p) =>
-	p.tags.includes("Module of the Week"),
+	p.slug.startsWith("module-of-the-week/"),
 );
 
 /** A module's number in the series: the oldest is 01. */

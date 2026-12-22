@@ -1,10 +1,10 @@
+import { MarketingPage } from "./MarketingPage";
 import { useEffect, useState } from "react";
 import { Button, Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 import { BLOG_POSTS, getPostUrl } from "../../data/blog";
 import { getAssetPath } from "../../utils/assetPath";
-import { GridOverlay } from "../GridOverlay";
 import { Footer } from "./Footer";
 import { Navigation } from "./Navigation";
 
@@ -849,7 +849,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
 	if (!post) {
 		return (
 			<div className="relative min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-white">
-				<Navigation activePath="/blog" />
+				<Navigation themeable activePath="/blog" />
 				<main className="flex min-h-[60vh] items-center justify-center pt-16">
 					<div className="flex flex-col items-center text-center">
 						<div className="flex h-16 w-16 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-900">
@@ -878,309 +878,229 @@ export function BlogPostPage({ slug }: { slug: string }) {
 	}
 
 	return (
-		<div className="relative min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-white">
-			{/* Dithered background overlay */}
-			<div
-				className="pointer-events-none fixed inset-0 z-0 hidden opacity-[0.03] dark:block"
-				style={{
-					backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='white'/%3E%3Crect x='2' y='2' width='1' height='1' fill='white'/%3E%3C/svg%3E")`,
-					backgroundSize: "4px 4px",
-				}}
-			/>
+		<MarketingPage path="/blog">
+			<div className="relative z-10 mx-auto w-full max-w-[73.75rem] px-4">
+				<nav
+					aria-label="Breadcrumb"
+					className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-12 pb-1 font-mono text-xs tracking-wider uppercase md:pt-16"
+				>
+					<a
+						href={getAssetPath("/blog")}
+						className="text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+					>
+						Blog
+					</a>
+					<span className="text-zinc-600 dark:text-zinc-400" aria-hidden="true">
+						//
+					</span>
+					<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+						{[...post.tags]
+							.sort((a, b) => a.localeCompare(b))
+							.map((tag) => (
+								<a
+									key={tag}
+									href={`${getAssetPath("/blog")}?category=${encodeURIComponent(tag)}`}
+									className="text-zinc-800 transition-colors hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white"
+								>
+									{tag}
+								</a>
+							))}
+					</div>
+				</nav>
 
-			<a
-				href="#main-content"
-				className="absolute -left-[9999px] z-[999] rounded-br-lg bg-zinc-100 px-6 py-4 font-semibold text-zinc-900 no-underline focus:top-0 focus:left-0 dark:bg-zinc-800 dark:text-white"
-			>
-				Skip to main content
-			</a>
-
-			<Navigation activePath="/blog" />
-			<GridOverlay />
-
-			{/* Vertical border lines container */}
-			<div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-[60] hidden lg:block">
-				<div className="relative mx-auto h-full w-full max-w-[73.75rem]">
-					{/* Left vertical line */}
-					<div className="absolute top-0 bottom-0 left-0 w-px bg-zinc-200 dark:bg-zinc-800" />
-					{/* Right vertical line */}
-					<div className="absolute top-0 right-0 bottom-0 w-px bg-zinc-200 dark:bg-zinc-800" />
+				{/* Title grid — col 1-8 */}
+				<div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-6">
+					{/* Title block — col 1-8 */}
+					<div className="pt-4 pb-10 md:col-span-9 md:pb-14">
+						<h1 className="text-[clamp(34px,4.2vw,54px)]">{post.title}</h1>
+						<p className="mt-4 text-base leading-relaxed text-zinc-600 md:text-lg dark:text-zinc-400">
+							{post.excerpt}
+						</p>
+						{/* Mobile-only byline (sidebar version shows on md+) */}
+						<div className="mt-8 flex flex-wrap items-center gap-4 md:hidden">
+							{post.authors.map((author) => (
+								<Link
+									key={author.name}
+									href={author.url}
+									variant="inline"
+									className="group/byline flex items-center gap-3 no-underline"
+								>
+									<img
+										src={getAssetPath(author.avatar)}
+										alt={author.name}
+										className="h-10 w-10 rounded-md object-cover"
+									/>
+									<span className="flex min-w-0 flex-col">
+										<span className="truncate text-base font-medium text-zinc-800 group-hover/byline:underline dark:text-zinc-200">
+											{author.name}
+										</span>
+										<span className="mt-0.5 truncate text-xs text-zinc-500 dark:text-zinc-400">
+											{author.title}
+										</span>
+									</span>
+								</Link>
+							))}
+						</div>
+					</div>
 				</div>
 			</div>
 
-			<main id="main-content" className="relative w-full pt-16">
-				{/* Hero zone — background clipped to header height, ends at the divider */}
-				<div className="relative overflow-hidden">
-					<div className="pointer-events-none absolute inset-0 z-0">
-						{/* Vertical lines — run the full hero height down to the divider */}
-						<div
-							className="absolute inset-0"
-							style={{
-								backgroundImage:
-									"linear-gradient(to right, var(--grid-line) 1px, transparent 1px)",
-								// x: 1180/6 so column lines land exactly on the container border lines
-								backgroundSize: "196.667px 100%",
-								backgroundPosition: "calc(50% + 98.333px) 0px",
-							}}
-						/>
-						{/* Horizontal lines — capped below the baseline row so no line draws between title and divider.
-					    y-phase 0 puts a line on the post title's first-line baseline (rel y=178). */}
-						<div
-							className="absolute inset-x-0 top-0 h-[356px]"
-							style={{
-								backgroundImage:
-									"linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)",
-								backgroundSize: "100% 178px",
-								backgroundPosition: "0px 0px",
-							}}
-						/>
-						<div
-							className="absolute inset-0"
-							style={{
-								background:
-									"linear-gradient(to bottom, var(--page-fade) 0%, transparent 20%, transparent 60%, var(--page-fade) 100%)",
-							}}
-						/>
-						<div
-							className="absolute inset-x-0 top-0 h-[400px]"
-							style={{
-								background:
-									"radial-gradient(ellipse 50% 80% at 70% -20%, var(--hero-glow-a) 0%, transparent 50%)",
-							}}
-						/>
-					</div>
+			{/* Full-viewport divider between hero and body */}
+			<div className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
 
-					<div className="relative z-10 mx-auto w-full max-w-[73.75rem] px-4">
-						<nav
-							aria-label="Breadcrumb"
-							className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-16 pb-1 font-mono text-sm tracking-wider uppercase md:pt-24"
-						>
-							<a
-								href={getAssetPath("/blog")}
-								className="text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-							>
-								Blog
-							</a>
-							<span
-								className="text-zinc-600 dark:text-zinc-400"
-								aria-hidden="true"
-							>
-								//
-							</span>
-							<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-								{[...post.tags]
-									.sort((a, b) => a.localeCompare(b))
-									.map((tag) => (
-										<a
-											key={tag}
-											href={`${getAssetPath("/blog")}?category=${encodeURIComponent(tag)}`}
-											className="text-zinc-800 transition-colors hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white"
-										>
-											{tag}
-										</a>
-									))}
-							</div>
-						</nav>
-
-						{/* Title grid — col 1-8 */}
-						<div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-6">
-							{/* Title block — col 1-8 */}
-							<div className="pt-3 pb-20 md:col-span-8">
-								<h1 className="leading-tighter text-3xl font-bold tracking-tight text-zinc-900 md:text-4xl dark:text-white">
-									{post.title}
-								</h1>
-								<p className="mt-4 text-base leading-relaxed text-zinc-600 md:text-lg dark:text-zinc-400">
-									{post.excerpt}
-								</p>
-								{/* Mobile-only byline (sidebar version shows on md+) */}
-								<div className="mt-8 flex flex-wrap items-center gap-4 md:hidden">
-									{post.authors.map((author) => (
-										<Link
-											key={author.name}
-											href={author.url}
-											variant="inline"
-											className="group/byline flex items-center gap-3 no-underline"
-										>
-											<img
-												src={getAssetPath(author.avatar)}
-												alt={author.name}
-												className="h-10 w-10 rounded-md object-cover"
-											/>
-											<span className="flex min-w-0 flex-col">
-												<span className="truncate text-base font-medium text-zinc-800 group-hover/byline:underline dark:text-zinc-200">
-													{author.name}
-												</span>
-												<span className="mt-0.5 truncate text-xs text-zinc-500 dark:text-zinc-400">
-													{author.title}
-												</span>
-											</span>
-										</Link>
-									))}
-								</div>
-							</div>
+			<div className="relative z-10 mx-auto w-full max-w-[73.75rem] px-4">
+				{/* Body grid: article (col 1-8) + sidebar (col 10-12) */}
+				<div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-6">
+					{/* Sidebar — Author meta + TOC, aligned with article body */}
+					<aside className="hidden md:col-start-10 md:col-span-3 md:row-start-1 md:block md:pt-8">
+						{/* Byline */}
+						<div className="mb-8 space-y-4">
+							{post.authors.map((author) => (
+								<Link
+									key={author.name}
+									href={author.url}
+									variant="inline"
+									className="group/byline flex items-center gap-3 no-underline"
+								>
+									<img
+										src={getAssetPath(author.avatar)}
+										alt={author.name}
+										className="h-12 w-12 rounded-md object-cover"
+									/>
+									<span className="flex min-w-0 flex-col">
+										<span className="truncate text-base font-medium text-zinc-800 group-hover/byline:underline dark:text-zinc-200">
+											{author.name}
+										</span>
+										<span className="mt-0.5 truncate text-sm text-zinc-500 dark:text-zinc-400">
+											{author.title}
+										</span>
+									</span>
+								</Link>
+							))}
 						</div>
-					</div>
-				</div>
+						<TableOfContents postTitle={post.title} postDate={post.date} />
+					</aside>
 
-				{/* Full-viewport divider between hero and body */}
-				<div className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
+					{/* Article body — col 1-8, row 3 */}
+					<article className="min-w-0 pb-20 md:col-span-8 md:row-start-1">
+						{/* Mobile Table of Contents */}
+						<div className="mt-10 mb-10 block md:hidden">
+							<TableOfContents showBackLink={false} className="static" />
+						</div>
+
+						{/* Article content */}
+						<div className={`${BLOG_ARTICLE_CLASS} mt-8 max-w-none`}>
+							{slug === "this-week-in-effect-128" ? (
+								<Twie128Content />
+							) : (
+								<EffectV4BetaContent />
+							)}
+						</div>
+
+						{/* Mobile-only Share + Last updated */}
+						<div className="mt-12 flex flex-col gap-6 border-t border-zinc-200 pt-8 md:hidden dark:border-zinc-800">
+							<ShareButtons title={post.title} />
+							<p className="flex flex-col gap-0.5">
+								<span className="font-mono text-[10px] tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+									Last updated
+								</span>
+								<time className="font-mono text-xs text-zinc-700 tabular-nums dark:text-zinc-300">
+									{post.date}
+								</time>
+							</p>
+						</div>
+
+						{/* Post navigation */}
+						<PostNavigation currentSlug={slug} />
+					</article>
+				</div>
+			</div>
+
+			{/* Community CTA — full-bleed zone with grid background */}
+			<div className="mt-16 h-px w-full bg-zinc-200 dark:bg-zinc-800" />
+			<div className="relative overflow-hidden">
+				<div className="pointer-events-none absolute inset-0 z-0">
+					{/* Vertical lines — full zone height */}
+					<div
+						className="absolute inset-0"
+						style={{
+							backgroundImage:
+								"linear-gradient(to right, var(--grid-line) 1px, transparent 1px)",
+							// x: 1180/6 so column lines land exactly on the container border lines
+							backgroundSize: "196.667px 100%",
+							backgroundPosition: "calc(50% + 98.333px) 0px",
+						}}
+					/>
+					{/* Horizontal lines — y-phase set so a line sits on the CTA heading's first-line baseline */}
+					<div
+						className="absolute inset-0"
+						style={{
+							backgroundImage:
+								"linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)",
+							backgroundSize: "100% 178px",
+							backgroundPosition: "0px 145px",
+						}}
+					/>
+					<div
+						className="absolute inset-0"
+						style={{
+							background:
+								"linear-gradient(to bottom, var(--page-fade) 0%, transparent 20%, transparent 60%, var(--page-fade) 100%)",
+						}}
+					/>
+				</div>
 
 				<div className="relative z-10 mx-auto w-full max-w-[73.75rem] px-4">
-					{/* Body grid: article (col 1-8) + sidebar (col 10-12) */}
-					<div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-6">
-						{/* Sidebar — Author meta + TOC, aligned with article body */}
-						<aside className="hidden md:col-start-10 md:col-span-3 md:row-start-1 md:block md:pt-8">
-							{/* Byline */}
-							<div className="mb-8 space-y-4">
-								{post.authors.map((author) => (
-									<Link
-										key={author.name}
-										href={author.url}
-										variant="inline"
-										className="group/byline flex items-center gap-3 no-underline"
-									>
-										<img
-											src={getAssetPath(author.avatar)}
-											alt={author.name}
-											className="h-12 w-12 rounded-md object-cover"
-										/>
-										<span className="flex min-w-0 flex-col">
-											<span className="truncate text-base font-medium text-zinc-800 group-hover/byline:underline dark:text-zinc-200">
-												{author.name}
-											</span>
-											<span className="mt-0.5 truncate text-sm text-zinc-500 dark:text-zinc-400">
-												{author.title}
-											</span>
-										</span>
-									</Link>
-								))}
-							</div>
-							<TableOfContents postTitle={post.title} postDate={post.date} />
-						</aside>
+					<div className="grid grid-cols-1 items-center gap-6 py-12 md:grid-cols-12 md:gap-x-6 md:gap-y-8 md:py-20">
+						{/* Content — cols 1-8 to match body */}
+						<div className="md:col-span-8">
+							<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+								Effect Community
+							</p>
+							<h2 className="text-xl font-semibold tracking-tight text-zinc-900 md:text-2xl dark:text-white">
+								Join the conversation on Discord
+							</h2>
+							<p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+								Meet engineers running Effect in production.
+							</p>
+						</div>
 
-						{/* Article body — col 1-8, row 3 */}
-						<article className="min-w-0 pb-20 md:col-span-8 md:row-start-1">
-							{/* Mobile Table of Contents */}
-							<div className="mt-10 mb-10 block md:hidden">
-								<TableOfContents showBackLink={false} className="static" />
-							</div>
+						{/* CTA — col-start-9 col-span-4 */}
+						<div className="md:col-start-9 md:col-span-4">
+							<div className="relative mx-auto flex max-w-xs flex-col items-center gap-3 px-6 py-6 md:max-w-none">
+								{/* Corner brackets */}
+								<span className="absolute top-0 left-0 h-3 w-3 border-t border-l border-zinc-300 dark:border-zinc-700" />
+								<span className="absolute top-0 right-0 h-3 w-3 border-t border-r border-zinc-300 dark:border-zinc-700" />
+								<span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-zinc-300 dark:border-zinc-700" />
+								<span className="absolute right-0 bottom-0 h-3 w-3 border-r border-b border-zinc-300 dark:border-zinc-700" />
 
-							{/* Article content */}
-							<div className={`${BLOG_ARTICLE_CLASS} mt-8 max-w-none`}>
-								{slug === "this-week-in-effect-128" ? (
-									<Twie128Content />
-								) : (
-									<EffectV4BetaContent />
-								)}
-							</div>
-
-							{/* Mobile-only Share + Last updated */}
-							<div className="mt-12 flex flex-col gap-6 border-t border-zinc-200 pt-8 md:hidden dark:border-zinc-800">
-								<ShareButtons title={post.title} />
-								<p className="flex flex-col gap-0.5">
-									<span className="font-mono text-[10px] tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-										Last updated
-									</span>
-									<time className="font-mono text-xs text-zinc-700 tabular-nums dark:text-zinc-300">
-										{post.date}
-									</time>
-								</p>
-							</div>
-
-							{/* Post navigation */}
-							<PostNavigation currentSlug={slug} />
-						</article>
-					</div>
-				</div>
-
-				{/* Community CTA — full-bleed zone with grid background */}
-				<div className="mt-16 h-px w-full bg-zinc-200 dark:bg-zinc-800" />
-				<div className="relative overflow-hidden">
-					<div className="pointer-events-none absolute inset-0 z-0">
-						{/* Vertical lines — full zone height */}
-						<div
-							className="absolute inset-0"
-							style={{
-								backgroundImage:
-									"linear-gradient(to right, var(--grid-line) 1px, transparent 1px)",
-								// x: 1180/6 so column lines land exactly on the container border lines
-								backgroundSize: "196.667px 100%",
-								backgroundPosition: "calc(50% + 98.333px) 0px",
-							}}
-						/>
-						{/* Horizontal lines — y-phase set so a line sits on the CTA heading's first-line baseline */}
-						<div
-							className="absolute inset-0"
-							style={{
-								backgroundImage:
-									"linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)",
-								backgroundSize: "100% 178px",
-								backgroundPosition: "0px 145px",
-							}}
-						/>
-						<div
-							className="absolute inset-0"
-							style={{
-								background:
-									"linear-gradient(to bottom, var(--page-fade) 0%, transparent 20%, transparent 60%, var(--page-fade) 100%)",
-							}}
-						/>
-					</div>
-
-					<div className="relative z-10 mx-auto w-full max-w-[73.75rem] px-4">
-						<div className="grid grid-cols-1 items-center gap-6 py-12 md:grid-cols-12 md:gap-x-6 md:gap-y-8 md:py-20">
-							{/* Content — cols 1-8 to match body */}
-							<div className="md:col-span-8">
-								<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-									// Effect Community
-								</p>
-								<h2 className="text-xl font-semibold tracking-tight text-zinc-900 md:text-2xl dark:text-white">
-									Join the conversation on Discord
-								</h2>
-								<p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-									Meet engineers running Effect in production.
-								</p>
-							</div>
-
-							{/* CTA — col-start-9 col-span-4 */}
-							<div className="md:col-start-9 md:col-span-4">
-								<div className="relative mx-auto flex max-w-xs flex-col items-center gap-3 px-6 py-6 md:max-w-none">
-									{/* Corner brackets */}
-									<span className="absolute top-0 left-0 h-3 w-3 border-t border-l border-zinc-300 dark:border-zinc-700" />
-									<span className="absolute top-0 right-0 h-3 w-3 border-t border-r border-zinc-300 dark:border-zinc-700" />
-									<span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-zinc-300 dark:border-zinc-700" />
-									<span className="absolute right-0 bottom-0 h-3 w-3 border-r border-b border-zinc-300 dark:border-zinc-700" />
-
-									<Button
-										href="https://discord.gg/effect-ts"
-										variant="primary"
-										size="md"
-										className="w-full"
-									>
-										Join the Discord
-										<Icon
-											name="arrow-right"
-											className="text-base"
-											aria-hidden="true"
-										/>
-									</Button>
-									<a
-										href="https://discord.gg/effect-ts"
-										target="_blank"
-										rel="noopener noreferrer"
-										className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 transition-colors hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
-									>
-										discord.gg/effect-ts
-										<Icon name="arrow-up-right" aria-hidden="true" />
-									</a>
-								</div>
+								<Button
+									href="https://discord.gg/effect-ts"
+									variant="primary"
+									size="md"
+									className="w-full"
+								>
+									Join the Discord
+									<Icon
+										name="arrow-right"
+										className="text-base"
+										aria-hidden="true"
+									/>
+								</Button>
+								<a
+									href="https://discord.gg/effect-ts"
+									target="_blank"
+									rel="noopener noreferrer"
+									className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 transition-colors hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+								>
+									discord.gg/effect-ts
+									<Icon name="arrow-up-right" aria-hidden="true" />
+								</a>
 							</div>
 						</div>
 					</div>
 				</div>
-			</main>
-
-			<Footer activePath="/blog" />
-		</div>
+			</div>
+		</MarketingPage>
 	);
 }

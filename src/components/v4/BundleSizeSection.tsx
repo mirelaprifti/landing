@@ -3,14 +3,14 @@ import { motion, useInView } from "motion/react";
 import { BundleBar, type ModuleData } from "./BundleBar";
 
 const V3_MODULES: ModuleData[] = [
-	{ name: "Effect", size: 35, color: "#8b5cf6" },
+	{ name: "Effect", size: 35, color: "#0d9488" },
 	{ name: "Stream", size: 20, color: "#059669" },
 	{ name: "Schema", size: 15, color: "#b45309" },
 ];
 const V3_TOTAL = 70;
 
 const V4_MODULES: ModuleData[] = [
-	{ name: "Effect", size: 10, color: "#8b5cf6" },
+	{ name: "Effect", size: 10, color: "#0d9488" },
 	{ name: "Stream", size: 5.5, color: "#059669" },
 	{ name: "Schema", size: 4.5, color: "#b45309" },
 ];
@@ -37,8 +37,9 @@ export function BundleSizeSection() {
 	}, [isInView]);
 
 	return (
-		<section ref={sectionRef} className="relative w-full py-24 md:py-40">
+		<section ref={sectionRef} className="relative w-full py-14">
 			<div className="relative mx-auto w-full max-w-[73.75rem] px-4">
+				<h2 className="mb-9 text-3xl md:text-4xl">Bundle size</h2>
 				{/* Visualization */}
 				<div className="space-y-4">
 					<BundleBar
@@ -67,7 +68,7 @@ export function BundleSizeSection() {
 								className="h-2.5 w-2.5 rounded-sm"
 								style={{ backgroundColor: mod.color }}
 							/>
-							<span className="font-mono text-xs text-zinc-400">
+							<span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
 								{mod.name}
 							</span>
 						</div>
@@ -81,10 +82,12 @@ export function BundleSizeSection() {
 					animate={showCallout ? { opacity: 1 } : { opacity: 0 }}
 					transition={{ duration: 0.4 }}
 				>
-					<span className="font-mono text-4xl font-bold text-emerald-400 md:text-5xl">
+					<span className="font-mono text-4xl font-bold text-zinc-900 dark:text-white md:text-5xl">
 						~71%
 					</span>
-					<span className="text-base text-zinc-400">smaller bundle</span>
+					<span className="text-base text-zinc-600 dark:text-zinc-400">
+						smaller bundle
+					</span>
 				</motion.div>
 			</div>
 		</section>

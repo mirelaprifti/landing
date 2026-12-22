@@ -1,0 +1,81 @@
+import { Play } from "lucide-react";
+import { getAssetPath } from "@/utils/assetPath";
+import { VideoButton } from "./VideoButton";
+import "./production-talks.css";
+
+const talks = [
+  {
+    company: "Warp",
+    logo: "/assets/effect-days/warp.svg",
+    logoHeight: 32,
+    speaker: "Adam Rankin",
+    portrait: "adam-rankin.png",
+    title: "Scaling Warp on Effect",
+    takeaway: "Moving over $1B a year with durable workflows",
+    videoId: "Zk8ceP_1vUY",
+    duration: "21:44",
+  },
+  {
+    company: "Cloudflare",
+    logo: "/assets/test-logos/Cloudflare_logo_horizontal_wht 1.png",
+    logoHeight: 24,
+    speaker: "Eric Clemmons",
+    portrait: "eric-clemmons.jpg",
+    title: "Effect at Cloudflare",
+    takeaway: "Catching unhandled API errors at compile time",
+    videoId: "7v60ljdFB54",
+    duration: "29:22",
+  },
+  {
+    company: "T3 Code",
+    logo: "/assets/test-logos/T3.svg",
+    logoHeight: 21,
+    speaker: "Julius Marminge",
+    portrait: "julius-marminge.jpeg",
+    title: "Code Is Cheap, Attention Isn’t",
+    takeaway: "Turning review notes into checks for AI agents",
+    videoId: "fJNLcpE52qg",
+    duration: "24:10",
+  },
+];
+
+export function ProductionTalks() {
+  return (
+    <section className="ef-production" id="in-production" aria-labelledby="production-title">
+      <header>
+        <div className="ef-label">Effect Days 2026</div>
+        <h2 id="production-title">Effect in production</h2>
+      </header>
+      <ul>
+        {talks.map(({ company, logo, logoHeight, speaker, portrait, title, takeaway, videoId, duration }) => (
+          <li key={videoId}>
+            <VideoButton
+              className="ef-talk"
+              videoId={videoId}
+              title={`${title} by ${speaker}`}
+              label={`Watch talk by ${speaker} from ${company} — ${takeaway} · ${duration}`}
+            >
+              <span className="ef-talk-brand" aria-hidden="true">
+                <img src={getAssetPath(logo)} alt="" style={{ height: logoHeight }} />
+                {company === "T3 Code" && "Code"}
+              </span>
+              <span className="ef-talk-takeaway">{takeaway}</span>
+              <span className="ef-talk-byline">
+                <img
+                  src={getAssetPath(`/assets/effect-days/${portrait}`)}
+                  alt="" width="44" height="44" loading="lazy"
+                />
+                <span className="ef-talk-speaker">{speaker}</span>
+                <span className="ef-talk-watch">
+                  <Play size={14} aria-hidden="true" />
+                  <span>Watch talk</span>
+                  <span className="ef-talk-duration">· {duration}</span>
+                </span>
+              </span>
+            </VideoButton>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

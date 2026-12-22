@@ -1,6 +1,76 @@
 import { useEffect, useRef, useState } from "react";
+import { Carousel } from "./Carousel";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
+
+const quotes = [
+	{
+		// https://x.com/rankintweets/status/2130992145355931802
+		text: "We're now processing >$1B/year on Effect workflows and it's 100% of our new code.",
+		author: "Adam Rankin",
+		company: "Warp",
+		logo: getAssetPath("/assets/test-logos/warp-logo-white.svg"),
+	},
+	{
+		text: "The real-world impact is tangible: few production bugs, simple testing, and clear code organization.",
+		author: "Samuel Briole",
+		company: "Spiko",
+		logo: getAssetPath("/assets/quotes-logos/spiko-logo.svg"),
+	},
+	{
+		text: "Effect tracing is simply magical. Was able to fully integrate with our existing microservice observability stack fairly easily.",
+		author: "Zach Warunek",
+		company: "Twitter",
+		logo: undefined,
+	},
+	{
+		text: "I feel like I'm writing some of the best code in my career using Effect.",
+		author: "Matt Pocock",
+		company: "AI educator",
+	},
+	{
+		text: "Effect makes doing the hard, tedious, and error-prone tasks that require discipline, easy, natural, first-class.",
+		author: "Dillon Mulroy",
+		company: "Now at Anthropic",
+	},
+	{
+		text: "The spaghetti code really turns into something that's just very linear and clean.",
+		author: "David Golightly",
+		company: "MasterClass",
+		logo: getAssetPath("/assets/quotes-logos/masterclass-noM.svg"),
+		logoSize: "h-2.5",
+	},
+	{
+		text: "I think it's one of the most important libraries being developed today.",
+		author: "Matthew Phillips",
+		company: "Astro",
+		logo: getAssetPath("/assets/quotes-logos/Astro.svg"),
+	},
+];
+
+export function DeveloperQuotes() {
+  return (
+    <section className="ef-quotes" id="testimonials" aria-labelledby="quotes-head">
+      <header>
+        <div className="ef-label">Community</div>
+        <h2 id="quotes-head">What developers are saying</h2>
+      </header>
+      <Carousel id="ef-testimonials" label="Developer testimonials" itemName="quote" className="ef-voices" autoPlay>
+        {quotes.map(({ author, text, company }) => (
+          <li key={author}>
+            <figure>
+              <blockquote>“{text}”</blockquote>
+              <figcaption>
+                <span>{author}</span>
+                <span>{company === "Twitter" ? "X" : company}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </Carousel>
+    </section>
+  );
+}
 
 function QuoteCard({
 	text,
@@ -39,6 +109,8 @@ function QuoteCard({
 						alt={company}
 						className={`${logoSize} brightness-0 dark:brightness-100`}
 					/>
+				) : company !== "Twitter" ? (
+					<span className="text-sm">{company}</span>
 				) : (
 					<i className="ri-twitter-x-line flex items-center text-lg text-zinc-700 dark:text-zinc-300" />
 				)}
@@ -57,64 +129,12 @@ export function QuotesGridSection() {
 	const isUserScrollingRef = useRef(false);
 	const lastScrollLeftRef = useRef(0);
 
-	const quotes = [
-		{
-			text: "Effect makes doing the hard, tedious, and error-prone tasks that require discipline, easy, natural, first-class.",
-			author: "Dillon Mulroy",
-			company: "Cloudflare",
-			logo: getAssetPath("/assets/quotes-logos/Cloudflare_logo_wht 2.svg"),
-		},
-		{
-			text: "Effect tracing is simply magical. Was able to fully integrate with our existing microservice observability stack fairly easily.",
-			author: "Zach Warunek",
-			company: "Twitter",
-			logo: undefined,
-		},
-		{
-			text: "I feel like I'm writing some of the best code in my career using Effect.",
-			author: "Matt Pocock",
-			company: "Total TypeScript",
-			logo: getAssetPath("/assets/test-logos/total-typescript-logo.png"),
-		},
-		{
-			text: "Perhaps the most ergonomic and safe method of Dependency Injection I've ever seen.",
-			author: "Cor",
-			company: "Union Build",
-			logo: getAssetPath("/assets/quotes-logos/union-build.svg"),
-		},
-		{
-			text: "Effect puts you on the path to writing more performant async code by default.",
-			author: "Ethan Niser",
-			company: "Vercel",
-			logo: getAssetPath("/assets/quotes-logos/vercel-logotype-dark.svg"),
-		},
-		{
-			text: "The real-world impact is tangible: few production bugs, simple testing, and clear code organization.",
-			author: "Samuel Briole",
-			company: "Spiko",
-			logo: getAssetPath("/assets/quotes-logos/spiko-logo.svg"),
-		},
-		{
-			text: "The spaghetti code really turns into something that's just very linear and clean.",
-			author: "David Golightly",
-			company: "Masterclass",
-			logo: getAssetPath("/assets/quotes-logos/masterclass-noM.svg"),
-			logoSize: "h-2.5",
-		},
-		{
-			text: "I think it's one of the most important libraries being developed today.",
-			author: "Matthew Phillips",
-			company: "Astro",
-			logo: getAssetPath("/assets/quotes-logos/Astro.svg"),
-		},
-	];
-
 	const cardWidth = 320;
 	const gap = 16;
 
 	// Duplicate quotes for infinite scroll effect
 	const infiniteQuotes = [...quotes, ...quotes, ...quotes];
-	// Width of one set of cards (8 cards * (320px + 16px gap))
+	// Width of one set of cards including the gap after the last card
 	const singleSetWidth = quotes.length * (cardWidth + gap);
 
 	// Helper to start auto-scroll
@@ -393,6 +413,8 @@ export function QuotesGridSection() {
 										alt={quote.company}
 										className={`${quote.logoSize || "h-4"} brightness-0 dark:brightness-100`}
 									/>
+								) : quote.company !== "Twitter" ? (
+									<span className="text-sm">{quote.company}</span>
 								) : (
 									<i className="ri-twitter-x-line flex items-center text-lg text-zinc-600 dark:text-zinc-400" />
 								)}
@@ -427,26 +449,12 @@ export function QuotesSection() {
 		{
 			text: "It makes doing the hard, tedious, and error-prone tasks that require discipline, easy, natural, first-class.",
 			author: "Dillon Mulroy",
-			company: "Cloudflare",
-			logo: getAssetPath("/assets/quotes-logos/Cloudflare_logo_wht 2.svg"),
+			company: "Now at Anthropic",
 		},
 		{
 			text: "I feel like I'm writing some of the best code in my career using Effect.",
 			author: "Matt Pocock",
-			company: "Total TypeScript",
-			logo: getAssetPath("/assets/test-logos/total-typescript-logo.png"),
-		},
-		{
-			text: "Perhaps the most ergonomic and safe method of Dependency Injection I've ever seen.",
-			author: "Cor",
-			company: "Union Build",
-			logo: getAssetPath("/assets/quotes-logos/union-build.svg"),
-		},
-		{
-			text: "Effect puts you on the path to writing more performant async code by default.",
-			author: "Ethan Niser",
-			company: "Vercel",
-			logo: getAssetPath("/assets/quotes-logos/vercel-logotype-dark.svg"),
+			company: "AI educator",
 		},
 		{
 			text: "Effect tracing is simply magical. Was able to fully integrate with our existing microservice observably stack fairly easily.",

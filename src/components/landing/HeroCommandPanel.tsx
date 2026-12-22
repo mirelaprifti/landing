@@ -105,7 +105,7 @@ export function HeroCommandPanel({
 			    Must stay a plain element: the PM chip and its popover are buttons,
 			    and nesting a button inside a button is invalid HTML — the parser
 			    closes the outer one and spills the rest of the row out of the panel. */}
-			<div className="flex min-h-11 w-full items-center gap-3 px-4 py-1 font-mono text-sm">
+			<div className="ef-command-row flex min-h-11 w-full items-center gap-3 px-4 py-1 font-mono text-sm">
 				{mode === "install" && (
 					<div ref={pmRef} className="relative shrink-0">
 						{/* Active PM chip */}

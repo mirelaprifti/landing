@@ -35,7 +35,7 @@ export const featuredCases = [
 
 export function TestimonialsSection() {
 	return (
-		<section className="relative py-24 md:pt-40 md:pb-24">
+		<section className="relative py-16 md:py-24">
 			{/* Header — full width, restrained */}
 			<div className="mx-auto mb-12 w-full max-w-[73.75rem] px-4">
 				<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 dark:text-zinc-400 uppercase">
@@ -45,14 +45,7 @@ export function TestimonialsSection() {
 					Real-world production systems
 				</h2>
 				<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-					<Link
-						href="https://www.youtube.com/playlist?list=PLDf3uQLaK2lbPLQT6I6xkiV_W3NxnPXRE"
-						variant="subtle"
-						className="inline-flex items-center gap-1.5 font-medium"
-					>
-						Cause & Effect Podcast
-						<Icon name="arrow-up-right" className="text-xs" />
-					</Link>
+
 					<Link
 						href="https://www.youtube.com/playlist?list=PLDf3uQLaK2lY8cjMh4dmq3eFSGJVwPBPO"
 						variant="subtle"

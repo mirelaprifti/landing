@@ -1,5 +1,6 @@
 ---
 import "../styles/globals.css";
+import "../styles/editorial.css";
 import { AnnouncementBanner } from "@/components/landing/AnnouncementBanner";
 // import { EffectAgent } from "@/components/landing/EffectAgent"; // hidden, see <body>
 import { ANNOUNCEMENTS } from "@/data/announcements";
@@ -136,7 +137,7 @@ const canonicalUrl = `${siteUrl}${pagePathname}`;
       })();
     </script>
   </head>
-  <body class="min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-white">
+  <body data-section={pagePathname.replace(/^\/landing(?=\/|$)/, "").split("/")[1] || "home"} class="min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-white">
     <AnnouncementBanner client:load />
     <slot />
     {/* Site-wide Effect agent ("Ask the Janitor"): hidden for now. Restore

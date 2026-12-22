@@ -127,6 +127,7 @@ export const BLOG_TAGS = [
 	"Release",
 	"This Week In Effect",
 	"TypeScript",
+	"V4 Updates",
 ] as const;
 
 export type BlogTag = (typeof BLOG_TAGS)[number];
@@ -134,12 +135,12 @@ export type BlogTag = (typeof BLOG_TAGS)[number];
 // Tag color mapping -- distinct hues per category for visual scanning
 export const TAG_COLORS: Record<string, string> = {
 	Release: "#22c55e", // green
-	Effect: "#818cf8", // indigo
-	"This Week In Effect": "#a78bfa", // violet-400 (WCAG AA)
+	Effect: "#e4e4e7", // blue
+	"This Week In Effect": "#7dd3fc", // sky-400 (WCAG AA)
 	"Module of the Week": "#2dd4bf", // teal-400
 	"Cause & Effect": "#f472b6", // pink
 	"Effect Schema": "#06b6d4", // cyan
-	"Effect Playground": "#c4b5fd", // violet-300 (differentiate from TWIE)
+	"Effect Playground": "#67e8f9", // sky-300 (differentiate from TWIE)
 	"Effect Website": "#fb923c", // orange
 	TypeScript: "#3b82f6", // blue
 	Miscellaneous: "#94a3b8", // slate
@@ -159,21 +160,18 @@ export const BLOG_POSTS: BlogPost[] = [
 		readingTime: "8 min read",
 		tags: ["Release", "Effect"],
 		authors: [AUTHORS.maxwell],
-		featured: true,
 		coverImage: "/assets/images/featured-post.png",
 		hasLocalContent: true,
 	},
 	{
 		slug: "effect-ui",
-		title: "Effect UI",
+		title: "Effect UI: Bringing Effect to the Frontend",
 		excerpt:
-			// The line break is deliberate: the agent DevTools start their own row
-			"One Component model for web, terminal and native,\nwith DevTools agents can use.",
-		date: "Nov 26, 2026",
+			"Build web, terminal, and native interfaces with one component model.",
+		date: "Nov 27, 2026",
 		readingTime: "",
-		tags: ["Release", "Effect"],
+		tags: ["Effect"],
 		authors: [],
-		url: "https://ui.effect.website/",
 		headline: "Introducing Effect UI",
 		logo: "/assets/effect-ui/effect-ui-symbol-white.svg",
 		// From This Week in Effect #146, Community Highlights
@@ -201,6 +199,26 @@ export const BLOG_POSTS: BlogPost[] = [
 		],
 	},
 	{
+		slug: "releases/effect/42",
+		title: "Effect 4.2 (Release)",
+		excerpt:
+			"Batch SQL queries, reuse path filters, and let MCP tools ask for missing input.",
+		date: "Nov 26, 2026",
+		readingTime: "",
+		tags: ["Release", "Effect"],
+		authors: [AUTHORS.tim],
+	},
+	{
+		slug: "devin-jameson-joins-effect",
+		title: "Devin Jameson Joins Effect",
+		excerpt:
+			"The creator of Foldkit joins the core team and brings the project to Effect.",
+		date: "Nov 19, 2026",
+		readingTime: "",
+		tags: ["Effect"],
+		authors: [AUTHORS.maxwell],
+	},
+	{
 		slug: "releases/effect/41",
 		title: "Effect 4.1",
 		excerpt:
@@ -224,15 +242,116 @@ Glob.match(sources, "src/ui/Button.tsx") // => true
 Glob.match(sources, "src/.cache/index.ts") // => false`,
 	},
 	{
+		slug: "effect-4-first-week",
+		title: "Effect 4.0: The First Week",
+		excerpt:
+			"The team looks back at two patch releases and a mistake in the first week of v4.",
+		date: "Oct 8, 2026",
+		readingTime: "",
+		tags: ["Release", "Effect"],
+		authors: [],
+	},
+	{
+		slug: "effect-v4-rc-september-recap",
+		title: "Effect v4 RC: September 2026 Updates",
+		excerpt:
+			"Runtime performance and correctness work in the final weeks before the stable release.",
+		date: "Oct 1, 2026",
+		readingTime: "",
+		tags: ["V4 Updates"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
 		slug: "releases/effect/40",
+		featured: true,
 		title: "Effect 4.0",
 		excerpt:
-			"Rebuilt from the ground up, with a dependency-free core and long-term support.",
+			"Smaller bundles, zero dependencies in the core package, and long‑term support.",
 		date: "Sep 30, 2026",
 		readingTime: "",
 		tags: ["Release", "Effect"],
 		authors: [],
 		highlights: ["Dependency-free core", "Long-term support"],
+	},
+	{
+		slug: "astra-vs-the-boys",
+		title: "Astra vs. The Boys: A Tale of 200 PRs",
+		excerpt:
+			"One Queue bug led to an AI-assisted audit and 207 pull requests in three days.",
+		date: "Sep 7, 2026",
+		readingTime: "",
+		tags: ["Effect"],
+		authors: [AUTHORS.michael],
+	},
+	{
+		slug: "effect-v4-rc-august-recap",
+		title: "Effect v4 RC: August 2026 Updates",
+		excerpt:
+			"The release candidate adds a PostgreSQL client and removes external dependencies from the core.",
+		date: "Aug 31, 2026",
+		readingTime: "",
+		tags: ["V4 Updates"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "releases/effect/40-rc",
+		title: "We think this is it ...",
+		excerpt:
+			"The first release candidate is ready for testing in real projects.",
+		date: "Aug 12, 2026",
+		readingTime: "",
+		tags: ["Release", "Effect"],
+		authors: [],
+	},
+	{
+		slug: "effect-v4beta-july-recap",
+		title: "Effect v4 Beta: July 2026 Updates",
+		excerpt:
+			"A new Graph module, support for Deno, and changes to Schedule in the July beta.",
+		date: "Jul 31, 2026",
+		readingTime: "",
+		tags: ["V4 Updates"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "effect-v4beta-june-recap",
+		title: "Effect v4 Beta: June Updates",
+		excerpt:
+			"The June beta adds adaptive rate limiting and improves Schema and OpenTelemetry.",
+		date: "Jun 30, 2026",
+		readingTime: "",
+		tags: ["V4 Updates"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "effect-v4beta-launch-to-may-recap",
+		title: "Effect v4 Beta: February–May Recap",
+		excerpt:
+			"A tour of the new runtime, smaller bundles, IndexedDB support, and durable workflows.",
+		date: "May 28, 2026",
+		readingTime: "",
+		tags: ["V4 Updates"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "the-one-weird-git-trick-that-makes-coding-agents-more-effect-ive",
+		title: "The One Weird Git Trick That Makes Coding Agents More Effect-ive",
+		excerpt:
+			"Use git subtree to give coding agents local access to your dependencies’ source code.",
+		date: "May 11, 2026",
+		readingTime: "",
+		tags: ["Effect"],
+		authors: [AUTHORS.maxwell],
+	},
+	{
+		slug: "effect-3-20-security-update",
+		title: "Effect 3.20 Security Update",
+		excerpt:
+			"What the 3.20 update means for projects using Clerk and libraries built on AsyncLocalStorage.",
+		date: "Mar 20, 2026",
+		readingTime: "",
+		tags: ["Release", "Effect"],
+		authors: [AUTHORS.michael],
 	},
 	{
 		slug: "module-of-the-week/event-log",
@@ -244,7 +363,7 @@ Glob.match(sources, "src/.cache/index.ts") // => false`,
 		tags: ["Module of the Week"],
 		authors: [AUTHORS.maxwell],
 		packageName: "effect/eventlog",
-		video: { youtubeId: "mZENB_CjK5M", duration: "" },
+		video: { youtubeId: "mZENB_CjK5M", duration: "20:54" },
 		headline: "Offline-first sync with EventLog",
 		snippet: `import { Schema } from "effect"
 import { EventGroup } from "effect/eventlog"
@@ -265,15 +384,28 @@ export const VaultEvents = EventGroup.empty
     primaryKey: (payload) => payload.slug,`,
 	},
 	{
+		slug: "module-of-the-week/http-api",
+		title: "Module of the Week - HttpApi",
+		excerpt:
+			"Define an HTTP API once and use the same schemas to build a typed client, a server, and API documentation.",
+		date: "Nov 16, 2026",
+		readingTime: "",
+		tags: ["Module of the Week"],
+		authors: [AUTHORS.maxwell],
+		packageName: "effect/http-api",
+		video: { youtubeId: "xB3YKYwoqxM", duration: "57:37" },
+	},
+	{
 		slug: "module-of-the-week/cluster-workflow",
 		title: "Module of the Week - Cluster workflows, Part 5",
 		excerpt:
 			"The last part of the Cluster series: durable workflows that save results with activities, replay without redoing work, and wait without tying up a runner.",
-		date: "Nov 10, 2026",
+		date: "Nov 9, 2026",
 		readingTime: "",
 		tags: ["Module of the Week"],
 		authors: [AUTHORS.maxwell],
 		packageName: "effect/workflow",
+		video: { youtubeId: "fM5FDXIjlaY", duration: "28:58" },
 		headline: "Durable workflows on Effect Cluster",
 		snippet: `import { Activity } from "effect/workflow"
 
@@ -293,6 +425,7 @@ const joke = yield* Activity.make({
 		tags: ["Module of the Week"],
 		authors: [AUTHORS.maxwell],
 		packageName: "effect/cluster",
+		video: { youtubeId: "fNpJ63QjK-k", duration: "22:46" },
 	},
 	{
 		slug: "module-of-the-week/cluster-delivery",
@@ -353,6 +486,49 @@ const joke = yield* Activity.make({
 		authors: [],
 		packageName: "effect/unstable/persistence",
 		video: { youtubeId: "Fzmdn4wWGpU", duration: "38:54" },
+	},
+	{
+		slug: "module-of-the-week",
+		title: "Introducing Module of the Week",
+		excerpt:
+			"Maxwell Brown introduces a series on the lesser-known modules in Effect.",
+		date: "Sep 15, 2026",
+		readingTime: "",
+		tags: ["Module of the Week"],
+		authors: [AUTHORS.maxwell],
+	},
+	{
+		slug: "this-week-in-effect-149",
+		headline: "How Warp scales with Effect",
+		title: "This Week in Effect #149",
+		excerpt:
+			"How Warp scales with Effect, faster Schema construction, and a Linux system that boots in the browser.",
+		date: "Dec 21, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-148",
+		headline: "Effect Days in Livorno and Corte",
+		title: "This Week in Effect #148",
+		excerpt:
+			"Highlights from Effect Days in Livorno, a look at Corte’s film studio, and new RPC and MCP options.",
+		date: "Dec 14, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-147",
+		headline: "Effect 4.2 and a look at Effect UI",
+		title: "This Week in Effect #147",
+		excerpt:
+			"Effect 4.2 ships with Effect UI. Explore the new frontend library and see what’s coming for OAuth.",
+		date: "Dec 7, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
 	},
 	{
 		slug: "this-week-in-effect-146",
@@ -423,6 +599,16 @@ const joke = yield* Activity.make({
 				note: "Effect-native authorization for TypeScript",
 			},
 		],
+	},
+	{
+		slug: "this-week-in-effect-145",
+		title: "This Week in Effect #145",
+		excerpt:
+			"Devin Jameson brings Foldkit to Effect, HttpApi gets a closer look, and Effect 4.1.5 ships.",
+		date: "Nov 23, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
 	},
 	{
 		slug: "this-week-in-effect-144",
@@ -570,6 +756,126 @@ const joke = yield* Activity.make({
 		],
 	},
 	{
+		slug: "this-week-in-effect-140",
+		title: "This Week in Effect #140",
+		excerpt:
+			"Delivery guarantees in Cluster, a milestone for weekly downloads, and the next Miami meetup.",
+		date: "Oct 16, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-139",
+		title: "This Week in Effect #139",
+		excerpt:
+			"How Cluster routes messages, plus the first two patches for Effect 4.0.",
+		date: "Oct 9, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-138",
+		title: "This Week in Effect #138",
+		excerpt:
+			"The team ships Effect 4.0 live in San Francisco and explores the actor model in Cluster.",
+		date: "Oct 2, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-137",
+		title: "This Week in Effect #137",
+		excerpt:
+			"Sharing resources with RcMap and improving runtime performance ahead of the v4 release.",
+		date: "Sep 25, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-136",
+		title: "This Week in Effect #136",
+		excerpt:
+			"Maxwell Brown introduces PersistedQueue and the community shares how it builds agents with Effect and Alchemy.",
+		date: "Sep 18, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-135",
+		title: "This Week in Effect #135",
+		excerpt:
+			"An AI-assisted audit produces 207 pull requests in three days. Ziverge hosts its first Effect workshop.",
+		date: "Sep 11, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-134",
+		title: "This Week in Effect #134",
+		excerpt:
+			"Kit Langton tries Astra on the Effect codebase, plus news from the New York and San Francisco meetups.",
+		date: "Sep 4, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-133",
+		title: "This Week in Effect #133",
+		excerpt:
+			"The v4 core drops its last external dependencies and gains a native PostgreSQL client.",
+		date: "Aug 28, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-132",
+		title: "This Week in Effect #132",
+		excerpt:
+			"New selectors for Match, backpressure in RPC streams, and a look at server rendering in Foldkit.",
+		date: "Aug 21, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-131",
+		title: "This Week in Effect #131",
+		excerpt:
+			"The first v4 release candidate, a migration guide for agents, and the return of Effect Days.",
+		date: "Aug 14, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-130",
+		title: "This Week in Effect #130",
+		excerpt:
+			"John De Goes on AI and programming primitives, plus new lint rules for Effect projects.",
+		date: "Aug 7, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-129",
+		title: "This Week in Effect #129",
+		excerpt:
+			"Ziverge joins as an adoption partner. Talks from Miami cover state machines, NestJS, and agent runtimes.",
+		date: "Jul 31, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
 		slug: "this-week-in-effect-128",
 		title: "This Week in Effect #128",
 		excerpt:
@@ -579,6 +885,205 @@ const joke = yield* Activity.make({
 		tags: ["This Week In Effect"],
 		authors: [AUTHORS.davide, AUTHORS.mirela],
 		hasLocalContent: true,
+	},
+	{
+		slug: "this-week-in-effect-127",
+		title: "This Week in Effect #127",
+		excerpt:
+			"The v4 codebase moves into the main repository and Kit Langton shares his tools for coding agents.",
+		date: "Jul 17, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-126",
+		title: "This Week in Effect #126",
+		excerpt:
+			"A beginner’s introduction from Code and Stuff and a mention on the Next Token Show.",
+		date: "Jul 10, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-125",
+		title: "This Week in Effect #125",
+		excerpt:
+			"A look at two projects built with Effect, X Live Studio and Peter Steinberger’s Birdclaw.",
+		date: "Jul 3, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-124",
+		title: "This Week in Effect #124",
+		excerpt:
+			"Two Miami meetups and Mattia Manzati’s approach to improving agent-generated code.",
+		date: "Jun 26, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-123",
+		title: "This Week in Effect #123",
+		excerpt:
+			"Kit Langton on adopting Effect at OpenCode and a production guide to services and layers.",
+		date: "Jun 19, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-122",
+		title: "This Week in Effect #122",
+		excerpt:
+			"Highlights from Miami and Milan, plus work on tree shaking, Schema, and Entity reliability.",
+		date: "Jun 12, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-121",
+		title: "This Week in Effect #121",
+		excerpt:
+			"Dax discusses OpenCode in Miami. The v4 beta gains observability and SQL improvements.",
+		date: "Jun 5, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-120",
+		title: "This Week in Effect #120",
+		excerpt:
+			"News from the Vienna and Miami meetups and a new weekly download milestone.",
+		date: "May 29, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-119",
+		title: "This Week in Effect #119",
+		excerpt:
+			"Foldkit on Office Hours, a new crypto service, and updates to Stream.",
+		date: "May 22, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-118",
+		title: "This Week in Effect #118",
+		excerpt:
+			"OpenCode adopts Effect HttpApi and the Milan community announces its next meetup.",
+		date: "May 15, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-117",
+		title: "This Week in Effect #117",
+		excerpt:
+			"Highlights from AI Engineer Europe and plans for the next Miami meetup.",
+		date: "May 8, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-116",
+		title: "This Week in Effect #116",
+		excerpt:
+			"Drizzle adds support for Effect v4 and the Alchemy team demos v2 on Office Hours.",
+		date: "May 1, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-115",
+		title: "This Week in Effect #115",
+		excerpt:
+			"Building Clanka with Effect and an invitation to the Vienna meetup.",
+		date: "Apr 24, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-114",
+		title: "This Week in Effect #114",
+		excerpt:
+			"Tim Smart introduces effect-genserver as Effect passes ten million downloads a week.",
+		date: "Apr 17, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-113",
+		title: "This Week in Effect #113",
+		excerpt:
+			"ServiceMap becomes Context, plus a look at agent workflows at AI Engineer Europe.",
+		date: "Apr 10, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-112",
+		title: "This Week in Effect #112",
+		excerpt: "IndexedDB and a redesigned Schema API arrive in the v4 beta.",
+		date: "Apr 3, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-111",
+		title: "This Week in Effect #111",
+		excerpt:
+			"How Fiberplane and Supermemory use Effect, plus a code review on Office Hours.",
+		date: "Mar 27, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-110",
+		title: "This Week in Effect #110",
+		excerpt:
+			"The Effect 3.20 security release, version 3.21, and news from Berlin.",
+		date: "Mar 20, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-109",
+		title: "This Week in Effect #109",
+		excerpt:
+			"T3 Code adopts Effect and the community explores software transactional memory.",
+		date: "Mar 13, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
+		slug: "this-week-in-effect-108",
+		title: "This Week in Effect #108",
+		excerpt:
+			"OpenCode adopts Effect. Ben Davis shares new material and the team reports on v4 beta progress.",
+		date: "Mar 6, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
 	},
 	{
 		slug: "this-week-in-effect-107",
@@ -1645,7 +2150,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.davide, AUTHORS.mirela, AUTHORS.michael],
 	},
 	{
-		slug: "effect-3.19",
+		slug: "releases/effect/319",
 		title: "Effect 3.19 (Release)",
 		excerpt:
 			"New Effect release featuring @effect/cluster improvements, HashRing module, Effect.fn improvements, and more!",
@@ -1655,7 +2160,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.18",
+		slug: "releases/effect/318",
 		title: "Effect 3.18 (Release)",
 		excerpt:
 			"New Effect release featuring the Graph module, Context.ReadonlyTag, and more!",
@@ -1665,7 +2170,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.17",
+		slug: "releases/effect/317",
 		title: "Effect 3.17 (Release)",
 		excerpt:
 			"New Effect release featuring Layer.mock, Effect.ensureErrorType, and more!",
@@ -1675,7 +2180,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.16",
+		slug: "releases/effect/316",
 		title: "Effect 3.16 (Release)",
 		excerpt:
 			"New Effect release featuring the new ExecutionPlan module, Effect.Service & LayerMap improvements, and more!",
@@ -1685,7 +2190,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.15",
+		slug: "releases/effect/315",
 		title: "Effect 3.15 (Release)",
 		excerpt:
 			"New Effect release featuring Stream.toAsyncIterable, Effect.catchTag & Effect.filterOr* improvements and more!",
@@ -1695,7 +2200,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.14",
+		slug: "releases/effect/314",
 		title: "Effect 3.14 (Release)",
 		excerpt:
 			"New Effect release featuring LayerMap module, @effect/rpc refactor, and more.",
@@ -1705,7 +2210,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.13",
+		slug: "releases/effect/313",
 		title: "Effect 3.13 (Release)",
 		excerpt:
 			"New Effect release featuring Standard Schema support, Effect.fn improvements & more!",
@@ -1715,7 +2220,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.12",
+		slug: "releases/effect/312",
 		title: "Effect 3.12 (Release)",
 		excerpt:
 			"New Effect release featuring Effect.fn & Cron improvements, Schema additions, and more!",
@@ -1725,7 +2230,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.11",
+		slug: "releases/effect/311",
 		title: "Effect 3.11 (Release)",
 		excerpt:
 			"New Effect release featuring Effect.fn, Micro improvements, and more!",
@@ -1735,7 +2240,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim, AUTHORS.giulio],
 	},
 	{
-		slug: "effect-website-2.0",
+		slug: "releases/website-20",
 		title: "Effect Website 2.0 (Release)",
 		excerpt:
 			"Release post highlighting features and functionality of the newly rebuilt Effect Website.",
@@ -1745,7 +2250,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.maxwell],
 	},
 	{
-		slug: "effect-3.10",
+		slug: "releases/effect/310",
 		title: "Effect 3.10 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "Oct 22, 2024",
@@ -1754,7 +2259,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.9",
+		slug: "releases/effect/39",
 		title: "Effect 3.9 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "Oct 7, 2024",
@@ -1763,7 +2268,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.8",
+		slug: "releases/effect/38",
 		title: "Effect 3.8 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "Sep 16, 2024",
@@ -1772,17 +2277,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "create-effect-app",
-		title: "Create Effect App (Release)",
-		excerpt:
-			"Release post highlighting features and functionality of the new create-effect-app command-line tool.",
-		date: "Sep 13, 2024",
-		readingTime: "5 min read",
-		tags: ["Release"],
-		authors: [AUTHORS.maxwell],
-	},
-	{
-		slug: "effect-3.7",
+		slug: "releases/effect/37",
 		title: "Effect 3.7 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "Aug 30, 2024",
@@ -1791,7 +2286,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.6",
+		slug: "releases/effect/36",
 		title: "Effect 3.6 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "Jul 30, 2024",
@@ -1800,7 +2295,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-playground",
+		slug: "releases/playground",
 		title: "Effect Playground (Release)",
 		excerpt:
 			"Release post highlighting features and functionality of the Effect Website Playground.",
@@ -1810,7 +2305,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.maxwell],
 	},
 	{
-		slug: "schema-0.69",
+		slug: "releases/schema/069",
 		title: "Schema 0.69 (Release)",
 		excerpt: "Release post highlighting new additions and breaking changes.",
 		date: "Jul 23, 2024",
@@ -1819,7 +2314,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.giulio],
 	},
 	{
-		slug: "effect-3.5",
+		slug: "releases/effect/35",
 		title: "Effect 3.5 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "Jul 10, 2024",
@@ -1828,7 +2323,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.4",
+		slug: "releases/effect/34",
 		title: "Effect 3.4 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "Jun 20, 2024",
@@ -1837,7 +2332,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "schema-0.68",
+		slug: "releases/schema/068",
 		title: "Schema 0.68 (Release)",
 		excerpt: "Release post highlighting new additions and breaking changes.",
 		date: "Jun 17, 2024",
@@ -1846,7 +2341,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.giulio],
 	},
 	{
-		slug: "effect-3.3",
+		slug: "releases/effect/33",
 		title: "Effect 3.3 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "Jun 6, 2024",
@@ -1855,7 +2350,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.2",
+		slug: "releases/effect/32",
 		title: "Effect 3.2 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "May 20, 2024",
@@ -1864,7 +2359,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "schema-0.67",
+		slug: "releases/schema/067",
 		title: "Schema 0.67 (Release)",
 		excerpt: "Release post highlighting new additions and breaking changes.",
 		date: "May 10, 2024",
@@ -1873,7 +2368,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.giulio],
 	},
 	{
-		slug: "effect-3.1",
+		slug: "releases/effect/31",
 		title: "Effect 3.1 (Release)",
 		excerpt: "Release post highlighting new additions and changes.",
 		date: "Apr 30, 2024",
@@ -1882,7 +2377,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.tim],
 	},
 	{
-		slug: "effect-3.0",
+		slug: "releases/effect/30",
 		title: "Effect 3.0 (Release)",
 		excerpt: "Release post highlighting new additions and breaking changes.",
 		date: "Apr 16, 2024",
@@ -1891,7 +2386,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.michael],
 	},
 	{
-		slug: "schema-0.64",
+		slug: "releases/schema/064",
 		title: "Schema 0.64 (Release)",
 		excerpt: "Release post highlighting new additions and breaking changes.",
 		date: "Mar 16, 2024",
@@ -1900,7 +2395,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.giulio, AUTHORS.michael],
 	},
 	{
-		slug: "effect-2.4",
+		slug: "releases/effect/24",
 		title: "Effect 2.4 (Release)",
 		excerpt: "Release post highlighting new additions and breaking changes.",
 		date: "Feb 21, 2024",
@@ -1909,7 +2404,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.michael],
 	},
 	{
-		slug: "effect-2.3",
+		slug: "releases/effect/23",
 		title: "Effect 2.3 (Release)",
 		excerpt: "Release post highlighting new additions and breaking changes.",
 		date: "Feb 10, 2024",
@@ -2007,7 +2502,7 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.michael],
 	},
 	{
-		slug: "cause-and-effect-announcement",
+		slug: "cause-and-effect/announcement",
 		title: "Cause & Effect Podcast",
 		excerpt:
 			"Exploring how engineers use Effect to build production-ready software in TypeScript.",

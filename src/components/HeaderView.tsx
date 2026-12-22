@@ -221,9 +221,9 @@ function HeaderViewComponent({
 				animate={{
 					scale: isPressed ? 0.95 : isHovered ? 1.05 : 1,
 					background: showCheckmark
-						? "#4f46e5" // indigo-600 for success state
+						? "#0369a1" // sky-600 for success state
 						: isOptionPressed && isHovered && exampleId
-							? "#6366f1" // indigo-500 for link copy mode
+							? "#0284c7" // sky-500 for link copy mode
 							: isRunning
 								? TASK_COLORS.running
 								: isInterrupted
@@ -267,7 +267,7 @@ function HeaderViewComponent({
 					<motion.div
 						className="absolute -inset-0.5 -z-10"
 						style={{
-							background: `radial-gradient(circle, #6366f1 0%, transparent 70%)`,
+							background: `radial-gradient(circle, #0284c7 0%, transparent 70%)`,
 						}}
 						animate={{
 							scale: [1, 1.2, 1],
@@ -286,7 +286,7 @@ function HeaderViewComponent({
 					<motion.div
 						className="absolute -inset-0.5 -z-10"
 						style={{
-							background: `radial-gradient(circle, #4f46e5 0%, transparent 70%)`,
+							background: `radial-gradient(circle, #0369a1 0%, transparent 70%)`,
 						}}
 						animate={{
 							scale: [1, 1.4, 1],
