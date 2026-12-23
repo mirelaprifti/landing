@@ -9,7 +9,6 @@ import {
 	Search,
 	X,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import {
 	BLOG_POSTS,
@@ -135,87 +134,17 @@ function Lead({ post }: { post: BlogPost }) {
 }
 
 // Two device journals merge into a single ordered history.
-function EventLogMark() {
-	const reduced = useReducedMotion();
-	return (
-		<svg
-			className="eb-journals"
-			viewBox="0 0 116 52"
-			aria-hidden="true"
-			fill="none"
-			stroke="currentColor"
-		>
-			<g strokeWidth="1.25" opacity=".52">
-				<path d="M4 12H36C50 12 48 26 63 26H112" />
-				<path d="M4 40H36C50 40 48 26 63 26" />
-			</g>
-			{[12, 40, 12].map((y, i) => {
-				const x = [30, 20, 10][i];
-				const end = 100 - i * 14;
-				return (
-					<g key={x}>
-						<circle
-							cx={x}
-							cy={y}
-							r="3.6"
-							fill="var(--ef-panel)"
-							strokeWidth="1.5"
-						/>
-						<circle
-							cx={end}
-							cy="26"
-							r="3.6"
-							fill="currentColor"
-							stroke="none"
-						/>
-						{!reduced && (
-							<motion.circle
-								r="3.4"
-								fill="currentColor"
-								stroke="none"
-								initial={{ cx: x, cy: y, opacity: 0 }}
-								variants={{
-									rest: { opacity: 0, transition: { duration: 0.15 } },
-									merge: {
-										cx: [x, 36, 49, 63, end],
-										cy: [y, y, (y + 26) / 2, 26, 26],
-										opacity: [0, 1, 1, 1, 0],
-										transition: {
-											duration: 1.35,
-											delay: i * 0.26,
-											ease: "linear",
-											times: [0, 0.24, 0.44, 0.64, 1],
-										},
-									},
-								}}
-							/>
-						)}
-					</g>
-				);
-			})}
-		</svg>
-	);
-}
-
 function ModuleSpotlight({ post }: { post: BlogPost }) {
 	const title = moduleTitle(post);
 	const isEventLog = post.slug === "module-of-the-week/event-log";
 	return (
-		<motion.section
-			initial="rest"
-			whileHover="merge"
-			className="eb-module ef-panel eb-intro"
-			aria-labelledby="eb-module-title"
-		>
+		<aside className="eb-module" aria-labelledby="eb-module-title">
 			<a className="ef-label" href={getAssetPath(MOTW_URL)}>
 				Module of the Week <ArrowUpRight size={15} aria-hidden="true" />
 			</a>
-			<div className="eb-module-title">
-				<h2 id="eb-module-title">
-					<a href={href(post)}>{title}</a>
-				</h2>
-				{isEventLog && <EventLogMark />}
-			</div>
+			<h2 id="eb-module-title">
+				<a href={href(post)}>{title}</a>
+			</h2>
 			<p>
 				{isEventLog
 					? "Record changes offline and sync devices when they reconnect."
@@ -237,7 +166,7 @@ function ModuleSpotlight({ post }: { post: BlogPost }) {
 					</VideoButton>
 				)}
 			</div>
-		</motion.section>
+		</aside>
 	);
 }
 
