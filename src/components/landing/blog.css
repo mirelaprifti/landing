@@ -152,13 +152,15 @@ body[data-section] main .eb-search input:focus-visible {
 	letter-spacing: -0.05em;
 	margin-top: 14px;
 }
-.eb-intro p {
-	margin-top: 12px;
+.eb-features p {
 	color: var(--secondary);
-	font-size: clamp(16px, 1.3vw, 17px);
 	line-height: 1.52;
 	letter-spacing: -0.016em;
 	max-width: 39ch;
+}
+.eb-intro p {
+	margin-top: 12px;
+	font-size: clamp(16px, 1.3vw, 17px);
 }
 .eb-read {
 	font-size: 15px;
@@ -169,33 +171,39 @@ body[data-section] main .eb-search input:focus-visible {
 	margin-top: auto;
 	padding-top: 24px;
 }
-.eb-index .eb-module {
-	padding-block: var(--feature-inset);
-	padding-inline: clamp(8px, 1.5vw, 22px);
-	justify-content: center;
+.eb-module {
+	padding-block: calc(var(--feature-inset) + 1px);
+	padding-inline: var(--eb-gap);
 }
 .eb-module .ef-label {
-	display: inline-flex;
+	display: flex;
 	align-items: center;
-	gap: 6px;
+	justify-content: space-between;
+	width: 100%;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--rule);
 }
-.eb-module h2 {
-	margin-top: 16px;
-	font: 500 clamp(22px, 2vw, 26px) / 1.2 "JetBrains Mono", monospace;
-	letter-spacing: -0.035em;
+.eb-index .eb-module h2 {
+	font:
+		500 clamp(21px, 1.8vw, 24px) / 1.25 "JetBrains Mono",
+		monospace;
+	letter-spacing: -0.04em;
+	margin-top: 18px;
+	overflow-wrap: anywhere;
 }
 .eb-module p {
-	margin-top: 10px;
-	color: var(--secondary);
 	font-size: 15px;
-	line-height: 1.5;
-	max-width: 34ch;
+	margin-top: 8px;
 }
 .eb-module-actions {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 12px clamp(16px, 1.8vw, 24px);
+}
+.eb-module .eb-read {
+	font-size: 14px;
+	font-weight: 500;
 }
 .eb-watch {
 	display: inline-flex;
@@ -358,10 +366,6 @@ body[data-section] main .eb-search input:focus-visible {
 	.eb-module-actions {
 		gap: 12px;
 	}
-	.eb-module .eb-read,
-	.eb-watch {
-		font-size: 14px;
-	}
 }
 @media (max-width: 920px) {
 	.eb-series {
@@ -423,12 +427,14 @@ body[data-section] main .eb-search input:focus-visible {
 	.eb-features .ef-label {
 		font-size: 10px;
 	}
-	.eb-index .eb-module {
-		padding: 10px 0 0;
-	}
-	.eb-lead h2,
-	.eb-module h2 {
+	.eb-lead h2 {
 		margin-top: 12px;
+	}
+	.eb-module {
+		padding: 12px 0 0;
+	}
+	.eb-index .eb-module h2 {
+		margin-top: 14px;
 	}
 	.eb-lead .eb-read,
 	.eb-module-actions {

@@ -133,12 +133,11 @@ function Lead({ post }: { post: BlogPost }) {
 	);
 }
 
-// Two device journals merge into a single ordered history.
 function ModuleSpotlight({ post }: { post: BlogPost }) {
 	const title = moduleTitle(post);
 	const isEventLog = post.slug === "module-of-the-week/event-log";
 	return (
-		<aside className="eb-module" aria-labelledby="eb-module-title">
+		<section className="eb-module" aria-labelledby="eb-module-title">
 			<a className="ef-label" href={getAssetPath(MOTW_URL)}>
 				Module of the Week <ArrowUpRight size={15} aria-hidden="true" />
 			</a>
@@ -166,7 +165,7 @@ function ModuleSpotlight({ post }: { post: BlogPost }) {
 					</VideoButton>
 				)}
 			</div>
-		</aside>
+		</section>
 	);
 }
 
