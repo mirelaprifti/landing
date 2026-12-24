@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { CSSProperties, ReactElement } from "react";
 
 const logoSvgPath = path.join(
 	process.cwd(),
@@ -10,7 +11,7 @@ const logoDataUri = `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString("
 
 function truncateText(text: string, maxLength: number): string {
 	if (text.length <= maxLength) return text;
-	return text.slice(0, maxLength).trimEnd() + " ...";
+	return `${text.slice(0, maxLength).trimEnd()} ...`;
 }
 
 export interface OgTemplateProps {
@@ -90,13 +91,14 @@ function createBackground() {
 	];
 }
 
-export function createHomepageOgTemplate() {
+export function createHomepageOgTemplate(): ReactElement {
 	// Logo is centered: 315 - 44 = 271 top, 315 + 44 = 359 bottom
 	// Leave a clean gap in the dashed center line where the logo sits
 	const gapTop = 255; // ~16px above logo top
 	const gapBottom = 375; // ~16px below logo bottom
 
 	return {
+		key: null,
 		type: "div",
 		props: {
 			style: {
@@ -237,12 +239,15 @@ export function createOgTemplate({
 	title,
 	description,
 	subtitle,
-}: OgTemplateProps) {
+}: OgTemplateProps): ReactElement {
 	const truncatedDescription = description
 		? truncateText(description, 160)
 		: undefined;
 
-	const textChildren: any[] = [];
+	const textChildren: {
+		type: "div";
+		props: { style: CSSProperties; children: string };
+	}[] = [];
 
 	// Subtitle (e.g. "Cause & Effect Podcast — with Guest (Company)")
 	if (subtitle) {
@@ -298,6 +303,7 @@ export function createOgTemplate({
 	}
 
 	return {
+		key: null,
 		type: "div",
 		props: {
 			style: {

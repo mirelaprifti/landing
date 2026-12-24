@@ -1,0 +1,24 @@
+name: Verify landing checks
+on:
+  push:
+    branches: [check/landing-types-20261224]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.1
+      - name: Resolve updated dev dependencies
+        run: |
+          bun install --lockfile-only
+          git diff -U0 -- bun.lock | sed 's/^/LOCK-DIFF /'
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bunx --no-install vitest run src/VisualEffect.test.ts

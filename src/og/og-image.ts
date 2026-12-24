@@ -1,13 +1,13 @@
-import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
+import satori from "satori";
 import { loadFonts } from "./og-fonts";
 import {
-	createOgTemplate,
 	createHomepageOgTemplate,
+	createOgTemplate,
 	type OgTemplateProps,
 } from "./og-template";
 
-export async function generateHomepageOgImage(): Promise<Buffer> {
+export async function generateHomepageOgImage(): Promise<Buffer<ArrayBuffer>> {
 	const fonts = await loadFonts();
 	const template = createHomepageOgTemplate();
 
@@ -24,7 +24,9 @@ export async function generateHomepageOgImage(): Promise<Buffer> {
 	return Buffer.from(pngData.asPng());
 }
 
-export async function generateOgImage(props: OgTemplateProps): Promise<Buffer> {
+export async function generateOgImage(
+	props: OgTemplateProps,
+): Promise<Buffer<ArrayBuffer>> {
 	const fonts = await loadFonts();
 	const template = createOgTemplate(props);
 
