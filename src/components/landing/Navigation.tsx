@@ -34,12 +34,7 @@ function SocialLinks({ mobile = false }: { mobile?: boolean }) {
 	return (
 		<div className="ef-nav-social">
 			{socials.slice(0, mobile ? 3 : 2).map(({ label, icon, href }) => (
-				<a
-					key={label}
-					href={href}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
+				<a key={label} href={href} target="_blank" rel="noopener noreferrer">
 					<i className={icon} aria-hidden="true" />
 					<span className="sr-only">Effect on {label}</span>
 				</a>
@@ -68,8 +63,7 @@ export function Navigation({
 		);
 
 	useEffect(() => {
-		if (!/Mac|iPhone|iPad/i.test(navigator.userAgent))
-			setShortcut("Ctrl K");
+		if (!/Mac|iPhone|iPad/i.test(navigator.userAgent)) setShortcut("Ctrl K");
 		const desktop = window.matchMedia(
 			wide ? "(min-width: 64rem)" : "(min-width: 45rem)",
 		);

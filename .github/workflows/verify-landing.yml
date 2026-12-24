@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -29,14 +29,14 @@ jobs:
           file dist/og/index.png dist/og/merch.png
       - name: Test production navigation
         run: |
-          bunx --no-install playwright install chromium --only-shell
+          google-chrome --version
           mkdir -p "$RUNNER_TEMP/static"
           ln -s "$PWD/dist" "$RUNNER_TEMP/static/landing"
           python3 -m http.server 4321 --bind 127.0.0.1 --directory "$RUNNER_TEMP/static" >"$RUNNER_TEMP/nav-server.log" 2>&1 &
           node --input-type=module <<'JS'
           import assert from "node:assert/strict";
           import { chromium } from "playwright";
-          const browser = await chromium.launch();
+          const browser = await chromium.launch({channel:"chrome"});
           const page = await browser.newPage({ reducedMotion:"reduce" });
           page.setDefaultTimeout(7500);
           const base = "http://127.0.0.1:4321/landing/";
