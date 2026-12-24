@@ -1,0 +1,253 @@
+/* Use the same rails and gutters as the marketing pages. */
+.ef-nav, .ef-nav-sheet, .ef-search-dialog {
+  --nav-paper: #fff;
+  --nav-ink: #171719;
+  --nav-muted: #55555d;
+  --nav-tint: #f4f4f5;
+  --nav-gutter: clamp(18px, 3vw, 40px);
+  color: var(--nav-ink);
+  font: 500 14px/1.45 var(--typeface);
+  letter-spacing: -.012em;
+}
+.dark :is(.ef-nav, .ef-nav-sheet, .ef-search-dialog) {
+  --nav-paper: #09090b;
+  --nav-ink: #fafafa;
+  --nav-muted: #bbbbc2;
+  --nav-tint: #1b1b1e;
+}
+.ef-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  background: color-mix(in srgb, var(--nav-paper) 90%, transparent);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--rule);
+}
+.ef-nav[data-banner] { top: 2.5rem; }
+.ef-nav[data-transparent] { background: transparent; border-bottom-color: transparent; }
+.ef-nav-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 4rem;
+  max-width: 73.75rem;
+  margin: auto;
+  padding-inline: var(--nav-gutter);
+}
+.ef-nav-brand { justify-self: start; }
+.ef-nav-brand img { height: 26px; width: auto; }
+.ef-nav-links, .ef-nav-tools, .ef-nav-social, .ef-nav-group, .ef-nav-sheet-head,
+.ef-nav a, .ef-nav-group button, .ef-nav-sheet a, .ef-nav-sheet button, .ef-nav-search,
+.ef-search-field, .ef-search-field button, .ef-search-results a, .ef-search-results small {
+  display: flex;
+  align-items: center;
+}
+.ef-nav-links {
+  height: 100%;
+  gap: clamp(16px, 2.25vw, 30px);
+  white-space: nowrap;
+}
+.ef-nav-group { position: relative; height: 100%; }
+.ef-nav-links > a, .ef-nav-group > button {
+  position: relative;
+  height: 100%;
+  gap: 5px;
+  color: var(--nav-muted);
+  transition: color .16s;
+}
+.ef-nav-chevron { opacity: .8; }
+[aria-expanded=true] > .ef-nav-chevron { transform: rotate(180deg); }
+.ef-nav-links > a:is(:hover, [aria-current]), .ef-nav-group > button:is(:hover, [aria-expanded=true], [data-current]) { color: var(--nav-ink); }
+.ef-nav-links > a[aria-current]::after, .ef-nav-group > button[data-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+}
+.ef-nav button, .ef-nav-sheet button, .ef-search-dialog button { cursor: pointer; }
+.ef-nav-panel {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  width: 14rem;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--nav-paper);
+  box-shadow: 0 10px 28px #00000012, 0 2px 6px #00000005;
+}
+.ef-nav-panel a, .ef-search-results a {
+  justify-content: space-between;
+  padding: 10px 12px;
+  gap: 12px;
+  border-radius: 6px;
+}
+.ef-nav-panel a:is(:hover, :focus-visible, [aria-current]),
+.ef-search-results a:is(:hover,:focus-visible) { background: var(--nav-tint); }
+.ef-nav-tools {
+  grid-column: 3;
+  justify-self: end;
+  gap: 2px;
+  margin-right: -8px;
+  color: var(--nav-muted);
+}
+.ef-nav-social { font-size: 19px; }
+.ef-nav-social a, .ef-nav-theme, .ef-nav-search, .ef-nav-toggle,
+.ef-nav-sheet-head button, .ef-search-field button {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  justify-content: center;
+  transition: background .16s, color .16s;
+}
+.ef-nav-social a:hover, .ef-nav-theme:hover, .ef-nav-search:hover, .ef-nav-toggle:hover,
+.ef-nav-sheet-head button:hover, .ef-search-field button:hover {
+  background: var(--nav-tint);
+  color: var(--nav-ink);
+}
+.ef-nav-search { gap: 10px; }
+.ef-nav-theme svg, .ef-nav-toggle svg { stroke-width: 1.7; }
+.ef-nav-theme svg { width: 18px; height: 18px; }
+.ef-nav-toggle, .ef-nav-search kbd, .ef-nav-search span { display: none; }
+@media (min-width: 58rem) {
+  .ef-nav-search {
+    width: auto;
+    height: 32px;
+    padding-inline: 9px;
+    border: 1px solid var(--rule);
+    margin-right: 10px;
+  }
+  .ef-nav-search kbd {
+    display: block;
+    font: 500 12px/1 var(--font-mono);
+    white-space: nowrap;
+  }
+  .ef-nav-search svg { width: 15px; }
+}
+/* Reserve extra space for the docs' version picker and search. */
+.ef-nav[data-wide] .ef-nav-inner {
+  max-width: 88rem;
+  padding-inline: 16px;
+  grid-template-columns: auto auto 1fr;
+  column-gap: 28px;
+}
+.ef-nav[data-wide] .ef-nav-links { gap: 20px; }
+.ef-nav[data-wide] .ef-nav-search { margin-left: 8px; }
+@media (min-width: 75rem) {
+  .ef-nav-search span {
+    display: block;
+    width: clamp(9rem, 14vw, 13rem);
+    text-align: left;
+    font-weight: 400;
+  }
+}
+.ef-nav-sheet, .ef-search-dialog {
+  position: fixed;
+  margin-inline: auto;
+  max-width: 100%;
+  border: none;
+  padding: 0;
+  background: var(--nav-paper);
+  overscroll-behavior: contain;
+  box-shadow: 0 16px 70px #0002;
+}
+.ef-nav-sheet::backdrop, .ef-search-dialog::backdrop {
+  background: #08080d55;
+  backdrop-filter: blur(4px);
+}
+html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) { overflow: hidden; }
+.ef-nav-sheet {
+  inset: 0 0 auto;
+  width: 100%;
+  max-height: 100dvh;
+  border-bottom: 1px solid var(--rule);
+}
+.ef-nav-sheet nav { padding: 0 var(--nav-gutter) max(16px, env(safe-area-inset-bottom)); }
+.ef-nav-sheet-head {
+  height: 4rem;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  color: var(--nav-muted);
+}
+.ef-nav-sheet-head button { margin-right: -11px; }
+.ef-nav-sheet-primary {
+  display: flex;
+  gap: clamp(18px,5vw,36px);
+  padding-block: 12px;
+  font-size: 17px;
+  letter-spacing: -.03em;
+}
+.ef-nav-sheet a, .ef-nav-sheet button { min-height: 44px; }
+.ef-nav-sheet-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding-block: 20px 14px;
+  border-block: 1px solid var(--rule);
+}
+.ef-nav-sheet h2, .ef-search-results output {
+  display: block;
+  font: 500 11px/1.5 var(--font-mono);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  color: var(--nav-muted);
+}
+.ef-nav-sheet h2 { margin-bottom: 6px; }
+.ef-nav-sheet-groups a { gap: 5px; }
+.ef-nav-sheet [aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.ef-nav-sheet .ef-nav-social { gap: 6px; margin: 12px 0 0 -12px; }
+.ef-nav-sheet .ef-nav-social a { width: 44px; }
+.ef-search-dialog {
+  inset: min(14dvh, 7rem) 0 auto;
+  width: min(34rem, 100% - 24px);
+  max-height: 80dvh;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+}
+.ef-search-field {
+  gap: 12px;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--nav-muted);
+}
+.ef-search-field input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 400;
+  outline: none;
+  color: var(--nav-ink);
+}
+.ef-search-results output { display:block; padding: 8px 12px; }
+.ef-search-results { padding: 8px; }
+.ef-search-results small { gap: 5px; color: var(--nav-muted); white-space: nowrap; }
+.ef-search-results a { min-height: 44px; }
+.ef-search-results a:focus-visible { outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ef-nav-panel, .ef-nav-sheet[open], .ef-search-dialog[open] { animation: ef-nav-reveal .15s ease-out; }
+  .ef-nav-chevron { transition: transform .18s ease; }
+  @keyframes ef-nav-reveal {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+}
+@media (max-width: 57.999rem) {
+  .ef-nav-links { gap: 16px; }
+  .ef-nav-brand img { height: 23px; }
+  .ef-nav-tools { gap: 0; }
+  .ef-nav-group:last-child .ef-nav-panel { right: -16px; left: auto; }
+}
+@media (width < 64rem) {
+  .ef-nav[data-wide] .ef-nav-links, .ef-nav[data-wide] .ef-nav-social, .ef-nav[data-wide] kbd { display: none; }
+  .ef-nav[data-wide] .ef-nav-toggle { display: grid; place-items: center; }
+  .ef-nav[data-wide] .ef-nav-inner { column-gap: 0; }
+  .ef-nav[data-wide] .ef-nav-search { margin: 0; padding: 0; width: 40px; border: 0; }
+}
+@media (width < 45rem) {
+  .ef-nav-links, .ef-nav-tools .ef-nav-social { display: none; }
+  .ef-nav-tools { margin-right: -11px; }
+  .ef-nav-brand img { height: 24px; }
+  .ef-nav-toggle { display: grid; place-items: center; }
+  .ef-nav-theme, .ef-nav-toggle, .ef-nav-search, .ef-nav-sheet-head button { width: 44px; height: 44px; }
+  .ef-nav-search svg { width: 19px; height: 19px; }
+}

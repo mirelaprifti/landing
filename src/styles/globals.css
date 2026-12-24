@@ -248,59 +248,6 @@ pre,
 	background: #52525b;
 }
 
-/* Mobile menu animations */
-@keyframes slideInRight {
-	from {
-		transform: translateX(100%);
-	}
-	to {
-		transform: translateX(0);
-	}
-}
-
-@keyframes slideOutRight {
-	from {
-		transform: translateX(0);
-	}
-	to {
-		transform: translateX(100%);
-	}
-}
-
-@keyframes fadeIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
-@keyframes fadeOut {
-	from {
-		opacity: 1;
-	}
-	to {
-		opacity: 0;
-	}
-}
-
-.mobile-menu-panel-enter {
-	animation: slideInRight 0.3s ease-out forwards;
-}
-
-.mobile-menu-panel-exit {
-	animation: slideOutRight 0.3s ease-in forwards;
-}
-
-.mobile-menu-backdrop-enter {
-	animation: fadeIn 0.3s ease-out forwards;
-}
-
-.mobile-menu-backdrop-exit {
-	animation: fadeOut 0.3s ease-in forwards;
-}
-
 /* Quotes scroll animation */
 .quotes-scroll-animation {
 	animation: scroll-left 30s linear infinite;

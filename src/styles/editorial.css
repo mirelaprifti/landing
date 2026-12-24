@@ -109,28 +109,6 @@ body[data-section] main h1.ef-page-title + p {
   line-height: 1.6;
   color: var(--secondary);
 }
-body[data-section] a.news-link {
-  font-size: 14px;
-  font-weight: 550;
-  white-space: nowrap;
-  color: var(--accent-ink);
-  text-decoration: none;
-}
-.news-link:hover {
-  text-decoration: underline !important;
-  text-underline-offset: 0.32em;
-}
-.news-link:before {
-  display: inline-block;
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 100%;
-  margin-right: 9px;
-  background: currentColor;
-  box-shadow: 0 0 12px currentColor;
-  vertical-align: middle;
-}
 .ef-home, .ef-footer {
   --page-gutter: clamp(18px, 3vw, 40px);
 }
