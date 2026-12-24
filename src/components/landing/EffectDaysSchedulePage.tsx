@@ -1,18 +1,15 @@
+import { MarketingPage, PageIntro } from "./MarketingPage";
 import { useEffect, useState } from "react";
-import { Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
-import { GridOverlay } from "../GridOverlay";
-import { EffectDaysNavigation } from "./EffectDaysNavigation";
 import { EnjoyEffectDaysCTA } from "./EnjoyEffectDaysCTA";
-import { Footer } from "./Footer";
 
 /* Canonical text styles copied verbatim from TypographyStyleguidePage (/styleguide). */
 const text = {
 	pageTitleSub:
 		"leading-[1.1] text-3xl font-bold tracking-tight text-zinc-900 md:text-4xl dark:text-white",
 	sectionTitle:
-		"leading-tighter text-2xl font-bold text-zinc-900 md:text-3xl dark:text-white",
+		"leading-tighter text-[clamp(28px,3vw,38px)] leading-tight text-zinc-900 dark:text-white",
 	subtitle: "mt-4 text-lg text-zinc-600 dark:text-zinc-400",
 	cardTitle: "text-lg font-semibold text-zinc-900 dark:text-white",
 	smallHeading: "text-base font-semibold text-zinc-900 dark:text-white",
@@ -178,7 +175,7 @@ function MainSponsorTag({ company }: { company: string }) {
 	/* A step under the pass-card chip: it sits beside a logo, so it has to
 	   stay a footnote to the mark, not a second one. */
 	return (
-		<span className="border border-zinc-700 px-1.5 py-px font-mono text-[0.625rem] leading-4 font-medium tracking-wider whitespace-nowrap text-zinc-400 uppercase">
+		<span className="border border-zinc-300 dark:border-zinc-700 px-1.5 py-px font-mono text-[0.625rem] leading-4 font-medium tracking-wider whitespace-nowrap text-zinc-600 dark:text-zinc-400 uppercase">
 			Main sponsor
 		</span>
 	);
@@ -190,7 +187,11 @@ function CompanyMark({ company, small }: { company: string; small?: boolean }) {
 	if (!logo) {
 		return (
 			<span
-				className={small ? "text-sm text-zinc-300" : "text-base text-zinc-300"}
+				className={
+					small
+						? "text-sm text-zinc-700 dark:text-zinc-300"
+						: "text-base text-zinc-700 dark:text-zinc-300"
+				}
 			>
 				{company}
 			</span>
@@ -203,7 +204,7 @@ function CompanyMark({ company, small }: { company: string; small?: boolean }) {
 			/* On phones the mark sits under the name at three quarters size —
 			   zoom rather than scale, so its footprint shrinks with it and a
 			   sponsor tag fits beside it. */
-			className={`w-auto max-w-[9rem] object-contain object-left brightness-0 invert ${logo.className}`}
+			className={`w-auto max-w-full md:max-w-[min(100%,9rem)] object-contain object-left brightness-0 dark:invert ${logo.className}`}
 			style={small ? { zoom: 0.75 } : undefined}
 		/>
 	);
@@ -607,7 +608,7 @@ function Avatar({ name }: { name: string }) {
 			.slice(0, 2);
 		return (
 			<span
-				className={`${media} flex items-center justify-center border border-dashed border-zinc-600 font-mono text-[0.625rem] font-medium tracking-wider text-zinc-300`}
+				className={`${media} flex items-center justify-center border border-dashed border-zinc-400 dark:border-zinc-600 font-mono text-[0.625rem] font-medium tracking-wider text-zinc-700 dark:text-zinc-300`}
 			>
 				{initials}
 			</span>
@@ -627,7 +628,7 @@ function BreakPicture({ emoji }: { emoji: string }) {
 	return (
 		<span
 			aria-hidden="true"
-			className={`${media} flex items-center justify-center bg-zinc-800 text-xl leading-none md:text-2xl`}
+			className={`${media} flex items-center justify-center bg-zinc-200 dark:bg-zinc-800 text-xl leading-none md:text-2xl`}
 		>
 			{emoji}
 		</span>
@@ -655,7 +656,7 @@ function HeaderRow({ hasPeople }: { hasPeople: boolean }) {
 	return (
 		<li
 			aria-hidden="true"
-			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} hidden border-b border-zinc-800 bg-zinc-900 py-3 md:grid`}
+			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} hidden border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 py-3 md:grid`}
 		>
 			<span className={text.micro}>Start</span>
 			<span className={text.micro}>Session</span>
@@ -677,22 +678,24 @@ const GHOST_ROWS = [
 
 function ComingSoon({ onShowDay }: { onShowDay: (id: string) => void }) {
 	return (
-		<div className="relative border-t border-zinc-800 lg:border-x">
+		<div className="relative border-t border-zinc-200 dark:border-zinc-800 lg:border-x">
 			<ol aria-hidden="true">
 				<HeaderRow hasPeople={false} />
 				{GHOST_ROWS.map((row) => (
 					<li
 						key={row.time}
-						className={`${rowBase} ${columns.plain} border-b border-zinc-800 py-6 md:py-8`}
+						className={`${rowBase} ${columns.plain} border-b border-zinc-200 dark:border-zinc-800 py-6 md:py-8`}
 					>
-						<span className="font-mono text-sm text-zinc-700">{row.time}</span>
+						<span className="font-mono text-sm text-zinc-300 dark:text-zinc-700">
+							{row.time}
+						</span>
 						<span className="flex flex-col gap-2.5">
 							<span
-								className={`h-2.5 max-w-full bg-zinc-800 ${row.widths[0]}`}
+								className={`h-2.5 max-w-full bg-zinc-200 dark:bg-zinc-800 ${row.widths[0]}`}
 							/>
 							{row.widths[1] !== "w-0" && (
 								<span
-									className={`h-2 max-w-full bg-zinc-800/60 ${row.widths[1]}`}
+									className={`h-2 max-w-full bg-zinc-200/60 dark:bg-zinc-800/60 ${row.widths[1]}`}
 								/>
 							)}
 						</span>
@@ -702,15 +705,15 @@ function ComingSoon({ onShowDay }: { onShowDay: (id: string) => void }) {
 			{/* Fade the sketch out toward the bottom, then the note on top. */}
 			<div className="absolute inset-0 bg-gradient-to-b from-zinc-950/30 via-zinc-950/70 to-zinc-950" />
 			<div className="absolute inset-0 flex items-center justify-center px-4">
-				<div className="flex max-w-sm flex-col items-center border border-zinc-800 bg-zinc-950 px-6 py-7 text-center sm:px-8">
-					<span className="flex h-10 w-10 items-center justify-center border border-zinc-800 bg-zinc-900 text-zinc-300">
+				<div className="flex max-w-sm flex-col items-center border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-6 py-7 text-center sm:px-8">
+					<span className="flex h-10 w-10 items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">
 						<Icon name="calendar-clock" className="text-lg" />
 					</span>
 					<p className={`${text.cardTitle} mt-4`}>Schedule coming soon</p>
 					<button
 						type="button"
 						onClick={() => onShowDay("conference")}
-						className="mt-5 cursor-pointer font-mono text-xs font-medium tracking-wider text-zinc-300 uppercase transition-colors hover:text-white"
+						className="mt-5 cursor-pointer font-mono text-xs font-medium tracking-wider text-zinc-700 dark:text-zinc-300 uppercase transition-colors hover:text-zinc-900 dark:hover:text-white"
 					>
 						See Conference Day →
 					</button>
@@ -743,7 +746,7 @@ function Title({
 				<p
 					className={
 						muted
-							? "text-base text-zinc-300"
+							? "text-base text-zinc-700 dark:text-zinc-300"
 							: lead
 								? text.cardTitle
 								: text.smallHeading
@@ -752,7 +755,9 @@ function Title({
 					{slot.title}
 				</p>
 				{slot.detail && (
-					<p className="mt-0.5 text-sm text-zinc-400">{slot.detail}</p>
+					<p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+						{slot.detail}
+					</p>
 				)}
 			</div>
 		</div>
@@ -834,7 +839,7 @@ function CompactMenu({
 	const picks = COMPACT_PICKS.get(pickKey) ?? menu.slice(0, 3);
 	return (
 		<div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-			<p className="text-base text-zinc-300">{slot.title}</p>
+			<p className="text-base text-zinc-700 dark:text-zinc-300">{slot.title}</p>
 			<ul aria-label="On the menu" className="flex items-center gap-1.5">
 				{picks.map((item) => (
 					<li key={item.name} title={item.name}>
@@ -868,8 +873,8 @@ function SlotRow({
 
 	return (
 		<li
-			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} border-b border-zinc-800 py-4 ${
-				slot.kind === "break" || isNow ? "bg-zinc-900" : ""
+			className={`${rowBase} ${hasPeople ? columns.people : columns.plain} border-b border-zinc-200 dark:border-zinc-800 py-4 ${
+				slot.kind === "break" || isNow ? "bg-zinc-50 dark:bg-zinc-900" : ""
 			} ${
 				/* Every session — talks, workshop blocks, community activities —
 				   gets room to breathe on desktop: 128px at least, so a two-line
@@ -883,12 +888,16 @@ function SlotRow({
 			}`}
 		>
 			{/* "Now" — a white rule on the row's leading edge */}
-			{isNow && <span className="absolute inset-y-0 left-0 w-0.5 bg-white" />}
+			{isNow && (
+				<span className="absolute inset-y-0 left-0 w-0.5 bg-zinc-900 dark:bg-white" />
+			)}
 
 			<div className="flex flex-wrap items-center gap-2 self-start pt-0.5 md:self-center md:pt-0">
 				<time
 					className={`font-mono text-sm tabular-nums ${
-						muted ? "text-zinc-400" : "text-white"
+						muted
+							? "text-zinc-600 dark:text-zinc-400"
+							: "text-zinc-900 dark:text-white"
 					}`}
 				>
 					{slot.time}
@@ -904,10 +913,10 @@ function SlotRow({
 						<Avatar name={slot.person} />
 						<div className="min-w-0">
 							<p className={text.smallHeading}>{slot.title}</p>
-							<p className="mt-1 text-sm text-zinc-300">
+							<p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">
 								{slot.person}
 								{slot.detail && (
-									<span className="font-normal text-zinc-400">
+									<span className="font-normal text-zinc-600 dark:text-zinc-400">
 										{" "}
 										· {slot.detail}
 									</span>
@@ -934,11 +943,13 @@ function SlotRow({
 					</div>
 					<div className="hidden min-w-0 items-center gap-3 md:flex">
 						<Avatar name={slot.person} />
-						<span className="text-base text-zinc-200">{slot.person}</span>
+						<span className="text-base text-zinc-800 dark:text-zinc-200">
+							{slot.person}
+						</span>
 					</div>
 					<div className="hidden min-w-0 items-center md:flex">
 						{company && (
-							<div className="flex items-center gap-3">
+							<div className="flex flex-wrap items-center gap-2">
 								<CompanyMark company={company} />
 								<MainSponsorTag company={company} />
 							</div>
@@ -996,148 +1007,104 @@ export function EffectDaysSchedulePage() {
 	}[day.weekday];
 
 	return (
-		<div className="relative min-h-screen bg-zinc-950 text-white">
-			{/* Dithered background overlay */}
-			<div
-				className="pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
-				style={{
-					backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='white'/%3E%3Crect x='2' y='2' width='1' height='1' fill='white'/%3E%3C/svg%3E")`,
-					backgroundSize: "4px 4px",
-				}}
-			/>
-			<a
-				href="#main-content"
-				className="absolute -left-[9999px] z-999 rounded-br-lg bg-zinc-800 px-6 py-4 font-semibold text-white no-underline focus:top-0 focus:left-0"
-			>
-				Skip to main content
-			</a>
-
-			<EffectDaysNavigation activePath="/effect-days/schedule" />
-			<GridOverlay />
-
-			{/* Container edge lines, as on the other Effect Days pages */}
-			<div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-0 hidden lg:block">
-				<div className="relative mx-auto h-full w-full max-w-[73.75rem]">
-					<div className="absolute top-0 bottom-0 left-0 w-px bg-zinc-800" />
-					<div className="absolute top-0 right-0 bottom-0 w-px bg-zinc-800" />
+		<MarketingPage path="/effect-days/schedule">
+			<PageIntro
+				label={<a href={getAssetPath("/effect-days")}>← Effect Days</a>}
+				title="Effect Days 2026 schedule"
+				description="December 9–11 at Palazzo Pancaldi in Livorno. All times are local (CET)."
+			></PageIntro>
+			{/* Day switcher — sticky under the navbar so the other days stay
+				    one tap away while scrolling a long day */}
+			<div className="sticky top-16 z-40 border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-sm">
+				<div className={container}>
+					<div
+						role="tablist"
+						aria-label="Event day"
+						className="flex gap-4 sm:gap-10"
+					>
+						{DAYS.map((d) => {
+							const active = d.id === day.id;
+							return (
+								<button
+									key={d.id}
+									type="button"
+									role="tab"
+									id={`tab-${d.id}`}
+									aria-selected={active}
+									aria-controls="schedule-panel"
+									onClick={() => select(d.id)}
+									className={`relative flex flex-1 cursor-pointer flex-col items-start gap-0.5 py-3.5 text-left font-mono text-sm tracking-wider uppercase transition-colors sm:flex-none sm:flex-row sm:items-baseline sm:gap-2 ${
+										active
+											? "text-zinc-900 dark:text-white"
+											: "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+									}`}
+								>
+									{/* Phones break before "Day", so all three tabs stack the same way
+										    instead of one fitting on a line and the others wrapping. */}
+									<span className="font-medium">
+										{d.label.replace(/ Day$/, "")}
+										<br className="sm:hidden" />
+										<span className="hidden sm:inline"> </span>
+										Day
+									</span>
+									<span className="text-sm text-zinc-600 dark:text-zinc-400">
+										{d.weekday} {d.date.replace("Dec ", "")}
+									</span>
+									{active && (
+										<span className="absolute right-0 -bottom-px left-0 h-0.5 bg-zinc-900 dark:bg-white" />
+									)}
+								</button>
+							);
+						})}
+					</div>
 				</div>
 			</div>
 
-			<main id="main-content" className="relative z-10 w-full pt-16">
-				{/* Hero — compact: this page is a tool, not a pitch */}
-				<section className="pt-16 pb-12 md:pt-24 md:pb-16">
-					<div className={container}>
-						<Link
-							href={getAssetPath("/effect-days")}
-							variant="subtle"
-							className="inline-flex items-center gap-1.5 font-medium"
-						>
-							<Icon name="arrow-left" className="text-xs" />
-							Back to Effect Days
-						</Link>
-						<h1 className={`${text.pageTitleSub} mt-6`}>
-							Effect Days 2026 schedule
-						</h1>
-						<p className={text.subtitle}>
-							December 9–11 at Palazzo Pancaldi in Livorno. All times are local
-							(CET).
+			<section
+				id="schedule-panel"
+				role="tabpanel"
+				aria-labelledby={`tab-${day.id}`}
+				className="pt-12 pb-16 md:pt-16 md:pb-24"
+			>
+				<div className={container}>
+					<div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+						<h2 className={text.sectionTitle}>{day.title}</h2>
+						<p className="font-mono text-sm font-medium tracking-wider text-zinc-600 dark:text-zinc-400 uppercase">
+							{weekdayLong}, {day.date.replace("Dec", "December")}, 2026
+							{isToday && " · Today"}
 						</p>
 					</div>
-				</section>
 
-				{/* Day switcher — sticky under the navbar so the other days stay
-				    one tap away while scrolling a long day */}
-				<div className="sticky top-16 z-40 border-y border-zinc-800 bg-zinc-950/90 backdrop-blur-sm">
-					<div className={container}>
-						<div
-							role="tablist"
-							aria-label="Event day"
-							className="flex gap-4 sm:gap-10"
-						>
-							{DAYS.map((d) => {
-								const active = d.id === day.id;
+					{day.comingSoon ? (
+						<ComingSoon onShowDay={select} />
+					) : (
+						<ol className="border-t border-zinc-200 dark:border-zinc-800 lg:border-x">
+							<HeaderRow hasPeople={hasPeople} />
+							{day.slots.map((slot, index) => {
+								const start = toMinutes(slot.time);
+								const end = toMinutes(slotEnd(day.slots, index));
+								const isNow =
+									isToday &&
+									now !== null &&
+									now.minutes >= start &&
+									now.minutes < end;
 								return (
-									<button
-										key={d.id}
-										type="button"
-										role="tab"
-										id={`tab-${d.id}`}
-										aria-selected={active}
-										aria-controls="schedule-panel"
-										onClick={() => select(d.id)}
-										className={`relative flex flex-1 cursor-pointer flex-col items-start gap-0.5 py-3.5 text-left font-mono text-sm tracking-wider uppercase transition-colors sm:flex-none sm:flex-row sm:items-baseline sm:gap-2 ${
-											active ? "text-white" : "text-zinc-400 hover:text-white"
-										}`}
-									>
-										{/* Phones break before "Day", so all three tabs stack the same way
-										    instead of one fitting on a line and the others wrapping. */}
-										<span className="font-medium">
-											{d.label.replace(/ Day$/, "")}
-											<br className="sm:hidden" />
-											<span className="hidden sm:inline"> </span>
-											Day
-										</span>
-										<span className="text-sm text-zinc-400">
-											{d.weekday} {d.date.replace("Dec ", "")}
-										</span>
-										{active && (
-											<span className="absolute right-0 -bottom-px left-0 h-0.5 bg-white" />
-										)}
-									</button>
+									<SlotRow
+										key={slot.time}
+										slot={slot}
+										isNow={isNow}
+										hasPeople={hasPeople}
+										dayId={day.id}
+									/>
 								);
 							})}
-						</div>
-					</div>
+						</ol>
+					)}
 				</div>
+			</section>
 
-				<section
-					id="schedule-panel"
-					role="tabpanel"
-					aria-labelledby={`tab-${day.id}`}
-					className="pt-12 pb-16 md:pt-16 md:pb-24"
-				>
-					<div className={container}>
-						<div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-							<h2 className={text.sectionTitle}>{day.title}</h2>
-							<p className="font-mono text-sm font-medium tracking-wider text-zinc-400 uppercase">
-								{weekdayLong}, {day.date.replace("Dec", "December")}, 2026
-								{isToday && " · Today"}
-							</p>
-						</div>
-
-						{day.comingSoon ? (
-							<ComingSoon onShowDay={select} />
-						) : (
-							<ol className="border-t border-zinc-800 lg:border-x">
-								<HeaderRow hasPeople={hasPeople} />
-								{day.slots.map((slot, index) => {
-									const start = toMinutes(slot.time);
-									const end = toMinutes(slotEnd(day.slots, index));
-									const isNow =
-										isToday &&
-										now !== null &&
-										now.minutes >= start &&
-										now.minutes < end;
-									return (
-										<SlotRow
-											key={slot.time}
-											slot={slot}
-											isNow={isNow}
-											hasPeople={hasPeople}
-											dayId={day.id}
-										/>
-									);
-								})}
-							</ol>
-						)}
-					</div>
-				</section>
-
-				<div className="border-t border-zinc-800" />
-				<EnjoyEffectDaysCTA />
-			</main>
-
-			<Footer activePath="/events" hideCommunityBorder />
-		</div>
+			<div className="border-t border-zinc-200 dark:border-zinc-800" />
+			<EnjoyEffectDaysCTA />
+		</MarketingPage>
 	);
 }

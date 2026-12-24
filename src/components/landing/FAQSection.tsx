@@ -195,7 +195,7 @@ export function FAQSection({
 					<div className="w-full px-4 lg:w-1/2">
 						<div>
 							<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
-								// FAQ
+								FAQ
 							</p>
 							<h2 className="leading-tighter text-2xl font-semibold text-zinc-900 md:text-3xl dark:text-white">
 								{title}

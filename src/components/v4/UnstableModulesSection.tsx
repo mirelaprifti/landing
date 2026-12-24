@@ -22,14 +22,14 @@ const UNSTABLE_MODULES = [
 ];
 
 const CATEGORY_COLORS: Record<string, string> = {
-	ai: "#8b5cf6",
+	ai: "#0d9488",
 	http: "#3b82f6",
 	schema: "#06b6d4",
 	sql: "#f59e0b",
 	rpc: "#ec4899",
 	cli: "#10b981",
 	workflow: "#f97316",
-	cluster: "#6366f1",
+	cluster: "#0284c7",
 };
 
 const fadeUp = {
@@ -37,7 +37,7 @@ const fadeUp = {
 	visible: (delay: number) => ({
 		opacity: 1,
 		y: 0,
-		transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay },
+		transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const, delay },
 	}),
 };
 
@@ -67,12 +67,12 @@ export function UnstableModulesSection() {
 	}, [isInView]);
 
 	return (
-		<section ref={sectionRef} className="relative w-full py-24 md:py-40">
+		<section ref={sectionRef} className="relative w-full py-14">
 			<div className="relative mx-auto w-full max-w-[73.75rem] px-4">
 				{/* Header */}
-				<div className="mb-16 max-w-2xl">
+				<div className="mb-10 max-w-2xl">
 					<motion.p
-						className="mb-4 font-mono text-sm font-medium uppercase tracking-wider text-zinc-400"
+						className="mb-4 font-mono text-sm font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
 						variants={fadeUp}
 						initial="hidden"
 						animate={isInView ? "visible" : "hidden"}
@@ -81,7 +81,7 @@ export function UnstableModulesSection() {
 						Unstable Modules
 					</motion.p>
 					<motion.h2
-						className="mb-4 text-3xl font-bold text-white md:text-4xl"
+						className="mb-4 text-3xl font-bold text-zinc-900 dark:text-white md:text-4xl"
 						variants={fadeUp}
 						initial="hidden"
 						animate={isInView ? "visible" : "hidden"}
@@ -90,18 +90,18 @@ export function UnstableModulesSection() {
 						Ship fast. Stabilize gradually.
 					</motion.h2>
 					<motion.p
-						className="text-lg text-zinc-400"
+						className="text-lg text-zinc-600 dark:text-zinc-400"
 						variants={fadeUp}
 						initial="hidden"
 						animate={isInView ? "visible" : "hidden"}
 						custom={0.2}
 					>
 						New capabilities ship inside{" "}
-						<code className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-base text-white">
+						<code className="rounded bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 font-mono text-base text-zinc-900 dark:text-white">
 							effect
 						</code>{" "}
 						under{" "}
-						<code className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-base text-zinc-300">
+						<code className="rounded bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 font-mono text-base text-zinc-700 dark:text-zinc-300">
 							effect/unstable/*
 						</code>
 						. As they mature, they graduate to the stable namespace.
@@ -120,11 +120,11 @@ export function UnstableModulesSection() {
 						<div>
 							<div className="mb-4 flex items-center gap-2">
 								<div className="h-2 w-2 rounded-full bg-amber-400" />
-								<span className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-400">
+								<span className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
 									effect/unstable/*
 								</span>
 							</div>
-							<div className="rounded-lg border border-zinc-800 bg-zinc-900/30 p-4">
+							<div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/30 p-4">
 								<div className="flex flex-wrap gap-2">
 									{UNSTABLE_MODULES.map((mod, i) => {
 										const isGrad = graduated.has(mod.name);
@@ -166,7 +166,7 @@ export function UnstableModulesSection() {
 									})}
 								</div>
 								<motion.p
-									className="mt-3 font-mono text-xs text-zinc-400"
+									className="mt-3 font-mono text-xs text-zinc-600 dark:text-zinc-400"
 									initial={{ opacity: 0 }}
 									animate={showModules ? { opacity: 1 } : { opacity: 0 }}
 									transition={{ delay: 0.8 }}
@@ -184,7 +184,7 @@ export function UnstableModulesSection() {
 									height="24"
 									viewBox="0 0 48 24"
 									fill="none"
-									className="text-zinc-400"
+									className="text-zinc-600 dark:text-zinc-400"
 								>
 									<motion.path
 										d="M0 12H40M40 12L32 4M40 12L32 20"
@@ -203,7 +203,7 @@ export function UnstableModulesSection() {
 									/>
 								</svg>
 								<motion.span
-									className="font-mono text-xs text-zinc-400"
+									className="font-mono text-xs text-zinc-600 dark:text-zinc-400"
 									initial={{ opacity: 0 }}
 									animate={graduated.size > 0 ? { opacity: 1 } : { opacity: 0 }}
 									transition={{ delay: 0.3 }}
@@ -217,11 +217,11 @@ export function UnstableModulesSection() {
 						<div>
 							<div className="mb-4 flex items-center gap-2">
 								<div className="h-2 w-2 rounded-full bg-emerald-400" />
-								<span className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-400">
+								<span className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
 									effect/*
 								</span>
 							</div>
-							<div className="rounded-lg border border-zinc-800 bg-zinc-900/30 p-4">
+							<div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/30 p-4">
 								<div className="mb-3 flex flex-wrap gap-2">
 									{[
 										"Effect",
@@ -234,7 +234,7 @@ export function UnstableModulesSection() {
 									].map((mod) => (
 										<div
 											key={mod}
-											className="rounded-md border border-emerald-500/20 bg-emerald-500/5 px-2.5 py-1.5 font-mono text-xs text-emerald-400"
+											className="rounded-md border border-emerald-500/20 bg-emerald-500/5 px-2.5 py-1.5 font-mono text-xs text-zinc-900 dark:text-white"
 										>
 											{mod}
 										</div>
@@ -245,7 +245,7 @@ export function UnstableModulesSection() {
 								<AnimatePresence>
 									{graduated.size > 0 && (
 										<motion.div
-											className="flex flex-wrap gap-2 border-t border-zinc-800 pt-3"
+											className="flex flex-wrap gap-2 border-t border-zinc-200 dark:border-zinc-800 pt-3"
 											initial={{ opacity: 0, height: 0 }}
 											animate={{ opacity: 1, height: "auto" }}
 											transition={{ duration: 0.4 }}
@@ -253,7 +253,7 @@ export function UnstableModulesSection() {
 											{Array.from(graduated).map((name, i) => (
 												<motion.div
 													key={name}
-													className="rounded-md border border-emerald-500/20 bg-emerald-500/5 px-2.5 py-1.5 font-mono text-xs text-emerald-400"
+													className="rounded-md border border-emerald-500/20 bg-emerald-500/5 px-2.5 py-1.5 font-mono text-xs text-zinc-900 dark:text-white"
 													initial={{
 														opacity: 0,
 														x: -20,
@@ -279,7 +279,7 @@ export function UnstableModulesSection() {
 								</AnimatePresence>
 
 								<motion.p
-									className="mt-3 font-mono text-xs text-zinc-400"
+									className="mt-3 font-mono text-xs text-zinc-600 dark:text-zinc-400"
 									initial={{ opacity: 0 }}
 									animate={showModules ? { opacity: 1 } : { opacity: 0 }}
 									transition={{ delay: 0.8 }}

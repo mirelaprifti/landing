@@ -21,10 +21,12 @@ export function ContactForm({ defaultPartner }: { defaultPartner?: string }) {
 
 	if (submitted) {
 		return (
-			<div className="rounded-lg border border-zinc-700 bg-zinc-900/40 p-8 text-center md:p-12">
+			<div className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-[var(--ef-panel)] p-8 text-center md:p-12">
 				<Icon name="check" className="mb-4 text-4xl text-emerald-400" />
-				<h3 className="mb-2 text-xl font-bold text-white">Request received</h3>
-				<p className="text-sm text-zinc-400">
+				<h3 className="mb-2 text-xl font-bold text-zinc-900 dark:text-white">
+					Request received
+				</h3>
+				<p className="text-sm text-zinc-600 dark:text-zinc-400">
 					We'll review your details and put you in touch with the right
 					implementation partner.
 				</p>
@@ -35,13 +37,13 @@ export function ContactForm({ defaultPartner }: { defaultPartner?: string }) {
 	return (
 		<form
 			onSubmit={handleSubmit}
-			className="rounded-lg border border-zinc-700 bg-zinc-900/40 p-6 md:p-8"
+			className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-[var(--ef-panel)] p-6 md:p-8"
 		>
 			<div className="grid grid-cols-1 gap-5 md:grid-cols-2">
 				<div>
 					<label
 						htmlFor="name"
-						className="mb-2 block text-sm font-medium text-zinc-300"
+						className="mb-2 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
 					>
 						Your name
 					</label>
@@ -50,14 +52,14 @@ export function ContactForm({ defaultPartner }: { defaultPartner?: string }) {
 						id="name"
 						name="name"
 						required
-						className="w-full rounded-md border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-zinc-500"
+						className="w-full rounded-md border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-600 dark:placeholder-zinc-500 outline-none transition-colors focus:border-zinc-600 dark:focus:border-zinc-500"
 						placeholder="Jane Doe"
 					/>
 				</div>
 				<div>
 					<label
 						htmlFor="email"
-						className="mb-2 block text-sm font-medium text-zinc-300"
+						className="mb-2 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
 					>
 						Work email
 					</label>
@@ -66,14 +68,14 @@ export function ContactForm({ defaultPartner }: { defaultPartner?: string }) {
 						id="email"
 						name="email"
 						required
-						className="w-full rounded-md border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-zinc-500"
+						className="w-full rounded-md border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-600 dark:placeholder-zinc-500 outline-none transition-colors focus:border-zinc-600 dark:focus:border-zinc-500"
 						placeholder="jane@company.com"
 					/>
 				</div>
 				<div className="md:col-span-2">
 					<label
 						htmlFor="company"
-						className="mb-2 block text-sm font-medium text-zinc-300"
+						className="mb-2 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
 					>
 						Company
 					</label>
@@ -82,14 +84,14 @@ export function ContactForm({ defaultPartner }: { defaultPartner?: string }) {
 						id="company"
 						name="company"
 						required
-						className="w-full rounded-md border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-zinc-500"
+						className="w-full rounded-md border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-600 dark:placeholder-zinc-500 outline-none transition-colors focus:border-zinc-600 dark:focus:border-zinc-500"
 						placeholder="Acme Inc."
 					/>
 				</div>
 				<div className="md:col-span-2">
 					<label
 						htmlFor="message"
-						className="mb-2 block text-sm font-medium text-zinc-300"
+						className="mb-2 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
 					>
 						How can we help?
 					</label>
@@ -98,7 +100,7 @@ export function ContactForm({ defaultPartner }: { defaultPartner?: string }) {
 						name="message"
 						rows={4}
 						required
-						className="w-full resize-none rounded-md border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-zinc-500"
+						className="w-full resize-none rounded-md border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-4 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-600 dark:placeholder-zinc-500 outline-none transition-colors focus:border-zinc-600 dark:focus:border-zinc-500"
 						placeholder="Briefly describe your project or training needs — team size, timeline, and what you're looking for..."
 					/>
 				</div>

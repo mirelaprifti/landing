@@ -29,7 +29,7 @@
 :root {
 	--tok-keyword: #cf222e;
 	--tok-string: #0a3069;
-	--tok-entity: #8250df;
+	--tok-entity: #006b75;
 	--tok-constant: #0550ae;
 	--tok-comment: #6e7781;
 	--tok-fg: #1f2328;
@@ -37,7 +37,7 @@
 .dark {
 	--tok-keyword: #ff7b72;
 	--tok-string: #a5d6ff;
-	--tok-entity: #d2a8ff;
+	--tok-entity: #87dfe1;
 	--tok-constant: #79c0ff;
 	--tok-comment: #8b949e;
 	--tok-fg: #e6edf3;

@@ -10,7 +10,7 @@ import { Highlight } from "prism-react-renderer";
 import type React from "react";
 import { useEffect, useMemo, useRef } from "react";
 
-// Custom theme matching the site's color system (violet-400, emerald-400, zinc colors)
+// Custom theme matching the site's color system (sky-400, emerald-400, zinc colors)
 const effectTheme: PrismTheme = {
 	plain: {
 		color: "#d4d4d8", // zinc-300
@@ -19,7 +19,7 @@ const effectTheme: PrismTheme = {
 	styles: [
 		{
 			types: ["keyword", "builtin", "tag", "operator"],
-			style: { color: "#a78bfa" }, // violet-400
+			style: { color: "#7dd3fc" }, // sky-400
 		},
 		{
 			types: ["string", "attr-value", "template-string"],
@@ -47,7 +47,7 @@ const effectTheme: PrismTheme = {
 		},
 		{
 			types: ["attr-name"],
-			style: { color: "#a78bfa" }, // violet-400
+			style: { color: "#7dd3fc" }, // sky-400
 		},
 	],
 };

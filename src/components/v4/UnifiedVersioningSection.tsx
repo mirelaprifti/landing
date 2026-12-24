@@ -20,7 +20,7 @@ const fadeUp = {
 	visible: (delay: number) => ({
 		opacity: 1,
 		y: 0,
-		transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1], delay },
+		transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const, delay },
 	}),
 };
 
@@ -44,12 +44,12 @@ export function UnifiedVersioningSection() {
 	}, [isInView]);
 
 	return (
-		<section ref={sectionRef} className="relative w-full py-24 md:py-40">
+		<section ref={sectionRef} className="relative w-full py-14">
 			<div className="relative mx-auto w-full max-w-[73.75rem] px-4">
 				{/* Header */}
-				<div className="mb-16 max-w-2xl">
+				<div className="mb-10 max-w-2xl">
 					<motion.p
-						className="mb-4 font-mono text-sm font-medium uppercase tracking-wider text-zinc-400"
+						className="mb-4 font-mono text-sm font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
 						variants={fadeUp}
 						initial="hidden"
 						animate={isInView ? "visible" : "hidden"}
@@ -58,7 +58,7 @@ export function UnifiedVersioningSection() {
 						Versioning
 					</motion.p>
 					<motion.h2
-						className="mb-4 text-3xl font-bold text-white md:text-4xl"
+						className="mb-4 text-3xl font-bold text-zinc-900 dark:text-white md:text-4xl"
 						variants={fadeUp}
 						initial="hidden"
 						animate={isInView ? "visible" : "hidden"}
@@ -67,7 +67,7 @@ export function UnifiedVersioningSection() {
 						One version. Zero mismatches.
 					</motion.h2>
 					<motion.p
-						className="text-lg text-zinc-400"
+						className="text-lg text-zinc-600 dark:text-zinc-400"
 						variants={fadeUp}
 						initial="hidden"
 						animate={isInView ? "visible" : "hidden"}
@@ -80,20 +80,20 @@ export function UnifiedVersioningSection() {
 
 				{/* Version table */}
 				<motion.div
-					className="overflow-hidden rounded-lg border border-zinc-800"
+					className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800"
 					initial={{ opacity: 0 }}
 					animate={isInView ? { opacity: 1 } : { opacity: 0 }}
 					transition={{ duration: 0.5, delay: 0.3 }}
 				>
 					{/* Table header */}
-					<div className="grid grid-cols-[2fr_1fr_1fr] border-b border-zinc-800 bg-zinc-900/50">
-						<div className="px-4 py-3 font-mono text-xs font-medium uppercase tracking-wider text-zinc-400">
+					<div className="grid grid-cols-[2fr_1fr_1fr] border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/50">
+						<div className="px-4 py-3 font-mono text-xs font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
 							Package
 						</div>
-						<div className="border-l border-zinc-800 px-4 py-3 text-center font-mono text-xs font-medium uppercase tracking-wider text-zinc-400">
+						<div className="border-l border-zinc-200 dark:border-zinc-800 px-4 py-3 text-center font-mono text-xs font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
 							v3
 						</div>
-						<div className="border-l border-zinc-800 px-4 py-3 text-center font-mono text-xs font-medium uppercase tracking-wider text-zinc-400">
+						<div className="border-l border-zinc-200 dark:border-zinc-800 px-4 py-3 text-center font-mono text-xs font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
 							v4
 						</div>
 					</div>
@@ -108,12 +108,12 @@ export function UnifiedVersioningSection() {
 							transition={{ duration: 0.3, delay: 0.4 + 0.06 * i }}
 						>
 							{/* Package name */}
-							<div className="px-4 py-3 font-mono text-sm text-zinc-300">
+							<div className="px-4 py-3 font-mono text-sm text-zinc-700 dark:text-zinc-300">
 								{row.pkg}
 							</div>
 
 							{/* v3 version — messy */}
-							<div className="flex items-center justify-center border-l border-zinc-800 px-4 py-3">
+							<div className="flex items-center justify-center border-l border-zinc-200 dark:border-zinc-800 px-4 py-3">
 								<motion.span
 									className="font-mono text-sm"
 									initial={{ opacity: 0 }}
@@ -135,7 +135,7 @@ export function UnifiedVersioningSection() {
 							</div>
 
 							{/* v4 version — aligned */}
-							<div className="flex items-center justify-center border-l border-zinc-800 px-4 py-3">
+							<div className="flex items-center justify-center border-l border-zinc-200 dark:border-zinc-800 px-4 py-3">
 								<motion.span
 									className="font-mono text-sm"
 									initial={{ opacity: 0 }}
@@ -169,7 +169,7 @@ export function UnifiedVersioningSection() {
 					transition={{ duration: 0.4, delay: 0.5 }}
 				>
 					<div className="h-2 w-2 rounded-full bg-emerald-400" />
-					<span className="font-mono text-sm text-zinc-400">
+					<span className="font-mono text-sm text-zinc-600 dark:text-zinc-400">
 						All versions aligned — install with confidence
 					</span>
 				</motion.div>

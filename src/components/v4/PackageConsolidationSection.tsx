@@ -2,10 +2,10 @@ import { useRef, useState, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "motion/react";
 
 const V3_PACKAGE_COLORS = [
-	"#8b5cf6", // violet
+	"#0d9488", // teal
 	"#3b82f6", // blue
 	"#ec4899", // pink
-	"#6366f1", // indigo
+	"#0284c7", // blue
 	"#10b981", // emerald
 	"#f59e0b", // amber
 	"#06b6d4", // cyan
@@ -52,14 +52,17 @@ export function PackageConsolidationSection() {
 	}, [isInView]);
 
 	return (
-		<section ref={sectionRef} className="relative w-full py-24 md:py-40">
+		<section ref={sectionRef} className="relative w-full py-14">
 			<div className="relative mx-auto w-full max-w-[73.75rem] px-4">
+				<h2 className="mb-9 text-3xl md:text-4xl">
+					One install for the core packages
+				</h2>
 				{/* Visualization — single column, v3 then v4 */}
 				<div className="max-w-4xl space-y-8">
 					{/* v3 state */}
 					<div>
 						<motion.p
-							className="mb-3 font-mono text-sm font-medium uppercase tracking-wider text-zinc-300"
+							className="mb-3 font-mono text-sm font-medium uppercase tracking-wider text-zinc-700 dark:text-zinc-300"
 							initial={{ opacity: 0 }}
 							animate={isInView ? { opacity: 1 } : { opacity: 0 }}
 							transition={{ duration: 0.5, delay: 0.3 }}
@@ -105,10 +108,10 @@ export function PackageConsolidationSection() {
 											className="h-2 w-2 shrink-0 rounded-full"
 											style={{ backgroundColor: color }}
 										/>
-										<span className="font-mono text-sm text-zinc-200">
+										<span className="font-mono text-sm text-zinc-800 dark:text-zinc-200">
 											{pkg}
 										</span>
-										<span className="font-mono text-xs text-zinc-400">
+										<span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
 											npm install {pkg}
 										</span>
 									</motion.div>
@@ -130,13 +133,13 @@ export function PackageConsolidationSection() {
 									delay: 0.4,
 								}}
 							>
-								<p className="mb-3 font-mono text-sm font-medium uppercase tracking-wider text-zinc-300">
+								<p className="mb-3 font-mono text-sm font-medium uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
 									v4 — One install
 								</p>
 
 								{/* Core effect package */}
 								<motion.div
-									className="flex items-center gap-3 rounded-lg border border-violet-500/30 bg-violet-500/5 px-4 py-3"
+									className="flex items-center gap-3 rounded-lg border border-sky-500/30 bg-sky-500/5 px-4 py-3"
 									initial={{ scale: 0.97 }}
 									animate={{ scale: 1 }}
 									transition={{
@@ -145,11 +148,11 @@ export function PackageConsolidationSection() {
 										delay: 0.6,
 									}}
 								>
-									<div className="h-2 w-2 rounded-full bg-violet-500" />
-									<span className="font-mono text-sm font-semibold text-white">
+									<div className="h-2 w-2 rounded-full bg-sky-500" />
+									<span className="font-mono text-sm font-semibold text-zinc-900 dark:text-white">
 										effect
 									</span>
-									<span className="font-mono text-sm text-zinc-400">
+									<span className="font-mono text-sm text-zinc-600 dark:text-zinc-400">
 										npm install effect
 									</span>
 								</motion.div>
@@ -161,14 +164,14 @@ export function PackageConsolidationSection() {
 									animate={{ opacity: 1 }}
 									transition={{ duration: 0.5, delay: 1.2 }}
 								>
-									<p className="mb-2 font-mono text-sm text-zinc-300">
+									<p className="mb-2 font-mono text-sm text-zinc-700 dark:text-zinc-300">
 										Platform-specific (separate):
 									</p>
 									<div className="flex flex-wrap gap-2">
 										{REMAINING_PACKAGES.map((pkg) => (
 											<span
 												key={pkg}
-												className="rounded-md border border-zinc-700/50 bg-zinc-800/50 px-2.5 py-1.5 font-mono text-sm text-zinc-400"
+												className="rounded-md border border-zinc-700/50 bg-zinc-100 dark:bg-zinc-800/50 px-2.5 py-1.5 font-mono text-sm text-zinc-600 dark:text-zinc-400"
 											>
 												{pkg}
 											</span>

@@ -7,12 +7,12 @@ export function LP2CTA() {
 			<div className="mx-auto w-full max-w-[73.75rem] px-4">
 				<div className="mx-auto max-w-2xl text-center">
 					{/* Headline */}
-					<h2 className="leading-tighter text-3xl font-bold text-white md:text-4xl">
+					<h2 className="leading-tighter text-3xl font-bold text-zinc-900 dark:text-white md:text-4xl">
 						Ready to build production-grade TypeScript?
 					</h2>
 
 					{/* Subhead */}
-					<p className="mt-6 text-lg text-zinc-400">
+					<p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400">
 						Join thousands of developers who've made the switch. Start with the
 						docs, get help on Discord, or dive into the code.
 					</p>
@@ -50,8 +50,10 @@ export function LP2CTA() {
 
 					{/* Quick install */}
 					<div className="mt-12">
-						<p className="mb-3 text-sm text-zinc-400">Or just install it:</p>
-						<code className="inline-block rounded-md border border-zinc-800 bg-zinc-900/50 px-4 py-2 font-mono text-sm text-zinc-300">
+						<p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">
+							Or just install it:
+						</p>
+						<code className="inline-block rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/50 px-4 py-2 font-mono text-sm text-zinc-700 dark:text-zinc-300">
 							npm install effect
 						</code>
 					</div>

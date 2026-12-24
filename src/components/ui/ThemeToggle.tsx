@@ -48,12 +48,14 @@ export function ThemeToggleButton({ className = "" }: { className?: string }) {
 	useEffect(() => {
 		setMounted(true);
 		const root = document.documentElement;
-		setIsDark(root.classList.contains("dark"));
-		const stored = localStorage.getItem("theme") as Theme | null;
-		setTheme(stored === "light" || stored === "dark" ? stored : "system");
-		const observer = new MutationObserver(() => {
+		// Desktop and mobile both mount a control. Keep the two menus in sync.
+		const readPreference = () => {
 			setIsDark(root.classList.contains("dark"));
-		});
+			const stored = localStorage.getItem("theme");
+			setTheme(stored === "light" || stored === "dark" ? stored : "system");
+		};
+		readPreference();
+		const observer = new MutationObserver(readPreference);
 		observer.observe(root, { attributes: true, attributeFilter: ["class"] });
 		return () => observer.disconnect();
 	}, []);

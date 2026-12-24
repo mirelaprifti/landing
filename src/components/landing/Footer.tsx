@@ -1,418 +1,178 @@
 import { Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
-import { getAssetPath } from "../../utils/assetPath";
+import { getAssetPath } from "@/utils/assetPath";
 
 interface FooterProps {
+	/** Older page layouts still pass this flag. The footer no longer has column borders. */
 	hideCommunityBorder?: boolean;
 	activePath?: string;
 }
 
-export function Footer({
-	hideCommunityBorder = false,
-	activePath,
-}: FooterProps = {}) {
+interface FooterGroup {
+	title: string;
+	links: { label: string; href: string; match?: string[] }[];
+}
+
+const groups: FooterGroup[] = [
+	{
+		title: "Learn",
+		links: [
+			{ label: "Documentation", href: "/docs/introduction", match: ["/docs"] },
+			{ label: "API reference", href: "/docs/api/v4" },
+			{ label: "Module of the Week", href: "/module-of-the-week" },
+			{
+				label: "Workshops",
+				href: "https://www.youtube.com/playlist?list=PLDf3uQLaK2B9vHzUNyvOSvoMv61LW7792",
+			},
+		],
+	},
+	{
+		title: "Developer tools",
+		links: [
+			{ label: "Playground", href: "/play" },
+			{
+				label: "VS Code extension",
+				href: "https://marketplace.visualstudio.com/items?itemName=effectful-tech.effect-vscode",
+			},
+			{
+				label: "Effect LSP",
+				href: "https://github.com/Effect-TS/language-service",
+			},
+			{
+				label: "Linting rules",
+				href: "https://github.com/Effect-TS/language-service#diagnostics",
+			},
+		],
+	},
+	{
+		title: "Community",
+		links: [
+			{ label: "Community hub", href: "/community-hub" },
+			{ label: "Effect Days", href: "/effect-days" },
+			{ label: "Effect Jobs", href: "/effect-jobs" },
+			{ label: "Merch", href: "/merch" },
+		],
+	},
+	{
+		title: "About Effect",
+		links: [
+			{ label: "What’s new", href: "/#whats-new" },
+			{ label: "Blog", href: "/blog" },
+			{ label: "Myths about Effect", href: "/myths" },
+			{
+				label: "Partners",
+				href: "/partners",
+				match: ["/partners", "/adoption-partners"],
+			},
+			{ label: "Logo guidelines", href: "/brand-assets" },
+		],
+	},
+];
+
+const socials = [
+	{
+		label: "GitHub",
+		icon: "ri-github-fill",
+		href: "https://github.com/Effect-TS",
+	},
+	{
+		label: "Discord",
+		icon: "ri-discord-fill",
+		href: "https://discord.gg/effect-ts",
+	},
+	{ label: "X", icon: "ri-twitter-x-fill", href: "https://x.com/EffectTS_" },
+	{
+		label: "YouTube",
+		icon: "ri-youtube-fill",
+		href: "https://www.youtube.com/@EffectTS",
+	},
+	{
+		label: "LinkedIn",
+		icon: "ri-linkedin-fill",
+		href: "https://www.linkedin.com/company/effect-ts",
+	},
+	{
+		label: "Bluesky",
+		icon: "ri-bluesky-fill",
+		href: "https://bsky.app/profile/effect-ts.bsky.social",
+	},
+];
+
+export function Footer({ activePath }: FooterProps = {}) {
 	return (
-		<footer className="relative w-full px-4 pt-16 md:px-8 md:pt-20">
-			{/* Subtle gradient background */}
-			<div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-zinc-950/0 via-zinc-950/0 to-zinc-900/50 dark:block" />
-
-			{/* Top solid border */}
-			<div className="absolute top-0 right-0 left-0 h-px bg-zinc-200 dark:bg-zinc-800" />
-
-			<div className="relative mx-auto w-full max-w-[73.75rem]">
-				{/* Footer Links Block */}
-				<div className="flex flex-col">
-					{/* Four Column Links Section */}
-					<div className="mb-12 grid grid-cols-2 gap-x-6 gap-y-8 md:mb-20 md:gap-x-0 lg:grid-cols-4">
-						{/* Column 1: Resources */}
-						<div className="flex flex-1 flex-col gap-4 lg:pl-4">
-							{/* Column Header */}
-							<h3 className="font-mono font-semibold text-sm text-zinc-900 uppercase dark:text-zinc-100">
-								Resources
-							</h3>
-							{/* Links */}
-							<ul className="flex flex-col items-start gap-2">
-								<li>
-									<Link
-										href={getAssetPath("/docs/introduction")}
-										variant="footer"
-										active={activePath?.startsWith("/docs")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Documentation
-									</Link>
-								</li>
-								<li>
-									<Link
-										href={getAssetPath("/docs/api/v4")}
-										variant="footer"
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										API reference
-									</Link>
-								</li>
-								<li>
-									<Link
-										href={getAssetPath("/module-of-the-week")}
-										variant="footer"
-										active={activePath?.startsWith("/module-of-the-week")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Module of the Week
-									</Link>
-								</li>
-								<li>
-									<Link
-										href="https://www.youtube.com/playlist?list=PLDf3uQLaK2B9vHzUNyvOSvoMv61LW7792"
-										variant="footer"
-										className="inline-flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Workshops
-										<Icon name="arrow-up-right" className="text-sm" />
-									</Link>
-								</li>
-								<li>
-									<Link
-										href="https://effect.website/blog/the-one-weird-git-trick-that-makes-coding-agents-more-effect-ive/"
-										variant="footer"
-										className="inline-flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										LLM Guide
-										<Icon name="arrow-up-right" className="text-sm" />
-									</Link>
-								</li>
-							</ul>
-						</div>
-
-						{/* Column 2: DevTools */}
-						<div className="flex flex-1 flex-col gap-4 lg:border-l lg:border-dashed lg:border-zinc-200 lg:pl-4 dark:lg:border-zinc-800">
-							{/* Column Header */}
-							<h3 className="font-mono font-semibold text-sm text-zinc-900 uppercase dark:text-zinc-100">
-								DevTools
-							</h3>
-							{/* Links */}
-							<ul className="flex flex-col items-start gap-2">
-								<li>
-									<Link
-										href={getAssetPath("/play")}
-										variant="footer"
-										active={activePath?.startsWith("/play")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Effect Playground
-									</Link>
-								</li>
-								<li>
-									<Link
-										href="https://github.com/Effect-TS/language-service"
-										variant="footer"
-										className="inline-flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Effect LSP
-										<Icon name="arrow-up-right" className="text-sm" />
-									</Link>
-								</li>
-
-								<li>
-									<Link
-										href="https://marketplace.visualstudio.com/items?itemName=effectful-tech.effect-vscode"
-										variant="footer"
-										className="inline-flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										VS Code Extension
-										<Icon name="arrow-up-right" className="text-sm" />
-									</Link>
-								</li>
-
-								<li>
-									<Link
-										href="https://github.com/Effect-TS/language-service#diagnostics"
-										variant="footer"
-										className="inline-flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Linting Rules
-										<Icon name="arrow-up-right" className="text-sm" />
-									</Link>
-								</li>
-							</ul>
-						</div>
-
-						{/* Column 3: Community */}
-						<div
-							className={`flex flex-1 flex-col gap-4 lg:pl-4${hideCommunityBorder ? "" : " lg:border-l lg:border-dashed lg:border-zinc-200 dark:lg:border-zinc-800"}`}
-						>
-							{/* Column Header */}
-							<h3 className="font-mono font-semibold text-sm text-zinc-900 uppercase dark:text-zinc-100">
-								Community
-							</h3>
-							{/* Links */}
-							<ul className="flex flex-col items-start gap-2">
-								<li>
-									<Link
-										href={getAssetPath("/effect-days")}
-										variant="footer"
-										active={activePath?.startsWith("/effect-days")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Effect Days
-									</Link>
-								</li>
-								<li>
-									<Link
-										href={getAssetPath("/podcast")}
-										variant="footer"
-										active={activePath?.startsWith("/podcast")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Podcast 🎙️
-									</Link>
-								</li>
-								<li>
-									<Link
-										href="https://discord.gg/effect-ts"
-										variant="footer"
-										className="inline-flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Discord
-										<Icon name="arrow-up-right" className="text-sm" />
-									</Link>
-								</li>
-								<li>
-									<Link
-										href={getAssetPath("/community-hub")}
-										variant="footer"
-										active={activePath?.startsWith("/community-hub")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Community Hub
-									</Link>
-								</li>
-								<li>
-									<Link
-										href={getAssetPath("/partners")}
-										variant="footer"
-										active={
-											activePath?.startsWith("/partners") ||
-											activePath?.startsWith("/adoption-partners")
-										}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Partners
-									</Link>
-								</li>
-							</ul>
-						</div>
-
-						{/* Column 4: Other */}
-						<div className="flex flex-1 flex-col gap-4 lg:border-l lg:border-dashed lg:border-zinc-200 lg:pl-4 dark:lg:border-zinc-800">
-							{/* Column Header */}
-							<h3 className="font-mono font-semibold text-sm text-zinc-900 uppercase dark:text-zinc-100">
-								Other
-							</h3>
-							{/* Links */}
-							<ul className="flex flex-col items-start gap-2">
-								<li>
-									<Link
-										href={getAssetPath("/blog")}
-										variant="footer"
-										active={activePath?.startsWith("/blog")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Blog
-									</Link>
-								</li>
-								<li>
-									<Link
-										href={getAssetPath("/effect-jobs")}
-										variant="footer"
-										active={activePath?.startsWith("/effect-jobs")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Effect Jobs
-									</Link>
-								</li>
-								<li>
-									<Link
-										href={getAssetPath("/myths")}
-										variant="footer"
-										active={activePath?.startsWith("/myths")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Myths about Effect 💀
-									</Link>
-								</li>
-								<li>
-									<Link
-										href={getAssetPath("/merch")}
-										variant="footer"
-										active={activePath?.startsWith("/merch")}
-										className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Effect merch 🧢
-									</Link>
-								</li>
-								<li>
-									<Link
-										href={getAssetPath("/brand-assets")}
-										variant="footer"
-										active={activePath?.startsWith("/brand-assets")}
-										className="inline-flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-									>
-										Logo guidelines
-									</Link>
-								</li>
-							</ul>
-						</div>
-					</div>
-
-					{/* Middle Section: Social & Branding */}
-					<div className="flex flex-col gap-10 md:gap-8">
-						{/* Top Border */}
-						<div className="mx-4 h-px bg-zinc-200 dark:bg-zinc-800" />
-
-						{/* Social Icons and Branding Row */}
-						<div className="flex flex-col items-center gap-8 md:grid md:grid-cols-3 md:items-center">
-							<div className="md:pl-4">
-								<a href={getAssetPath("/")} aria-label="Go to Effect homepage">
-									<img
-										src={getAssetPath(
-											"/assets/effect-logo/Combination mark/SVG/effect-logo-black.svg",
-										)}
-										alt="Effect"
-										className="block h-7 dark:hidden"
-									/>
-									<img
-										src={getAssetPath(
-											"/assets/effect-logo/Combination mark/SVG/effect-logo-white.svg",
-										)}
-										alt="Effect"
-										className="hidden h-7 dark:block"
-									/>
-								</a>
-							</div>
-
-							{/* Social Icons (centered on mobile, middle on desktop) */}
-							<div className="flex items-center justify-center gap-6 md:gap-5">
-								<Link
-									href="https://github.com/Effect-TS"
-									variant="icon"
-									aria-label="Visit Effect on GitHub"
-									className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-								>
-									<div className="flex w-6 items-center justify-center">
-										<i
-											className="ri-github-fill text-2xl md:text-xl"
-											aria-hidden="true"
-										/>
-									</div>
-								</Link>
-								<Link
-									href="https://discord.gg/effect-ts"
-									variant="icon"
-									aria-label="Join Effect Discord server"
-									className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-								>
-									<div className="flex w-6 items-center justify-center">
-										<i
-											className="ri-discord-fill text-2xl md:text-xl"
-											aria-hidden="true"
-										/>
-									</div>
-								</Link>
-								<Link
-									href="https://x.com/EffectTS_"
-									variant="icon"
-									aria-label="Follow Effect on X (Twitter)"
-									className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-								>
-									<div className="flex w-6 items-center justify-center">
-										<i
-											className="ri-twitter-x-fill text-2xl md:text-xl"
-											aria-hidden="true"
-										/>
-									</div>
-								</Link>
-								<Link
-									href="https://www.youtube.com/@EffectTS"
-									variant="icon"
-									aria-label="Subscribe to Effect on YouTube"
-									className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-								>
-									<div className="flex w-6 items-center justify-center">
-										<i
-											className="ri-youtube-fill text-2xl md:text-xl"
-											aria-hidden="true"
-										/>
-									</div>
-								</Link>
-								<Link
-									href="https://www.linkedin.com/company/effect-ts"
-									variant="icon"
-									aria-label="Follow Effect on LinkedIn"
-									className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-								>
-									<div className="flex w-6 items-center justify-center">
-										<i
-											className="ri-linkedin-fill text-2xl md:text-xl"
-											aria-hidden="true"
-										/>
-									</div>
-								</Link>
-								<Link
-									href="https://bsky.app/profile/effect-ts.bsky.social"
-									variant="icon"
-									aria-label="Follow Effect on Bluesky"
-									className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-								>
-									<div className="flex w-6 items-center justify-center">
-										<i
-											className="ri-bluesky-fill text-2xl md:text-xl"
-											aria-hidden="true"
-										/>
-									</div>
-								</Link>
-							</div>
-
-							<div className="md:pr-4 md:text-right">
-								<p className="text-sm text-zinc-600 dark:text-zinc-400">
-									MIT Licensed
-								</p>
-							</div>
-						</div>
-
-						{/* Bottom Border */}
-						<div className="mx-4 h-px bg-zinc-200 dark:bg-zinc-800" />
-					</div>
-
-					{/* Bottom Copyright Section */}
-					<div className="flex flex-col items-center justify-between gap-4 px-4 pt-10 pb-16 md:flex-row md:gap-8 md:pt-8 md:pb-16">
-						<p className="text-center text-sm text-zinc-600 md:text-left dark:text-zinc-400">
-							© {new Date().getFullYear()}{" "}
-							<a
-								href="https://effectful.co/"
-								className="text-zinc-600 underline hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+		<footer className="ef-footer">
+			<div className="ef-footer-inner">
+				<div className="ef-footer-brand">
+					<a href={getAssetPath("/")} aria-label="Go to Effect homepage">
+						<img
+							src={getAssetPath(
+								"/assets/effect-logo/Combination mark/SVG/effect-logo-black.svg",
+							)}
+							alt="Effect"
+							className="dark:invert"
+							width="583"
+							height="160"
+						/>
+					</a>
+					<div className="ef-footer-socials">
+						{socials.map(({ label, icon, href }) => (
+							<Link
+								key={href}
+								href={href}
+								variant="icon"
+								aria-label={`Effect on ${label}`}
 							>
-								Effectful Technologies Inc.
-							</a>{" "}
-							All rights reserved.
-						</p>
-						<div className="flex items-center gap-5">
-							<div className="flex items-center gap-4">
-								<Link
-									href="mailto:contact@effectful.co"
-									variant="footer"
-									className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-								>
-									Email us
-								</Link>
-								<a
-									href={getAssetPath("/privacy")}
-									className="border-b border-transparent text-sm font-medium text-zinc-600 transition-colors hover:border-current hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-								>
-									Privacy
-								</a>
-							</div>
+								<i className={icon} aria-hidden="true" />
+							</Link>
+						))}
+					</div>
+				</div>
+
+				<nav aria-label="Footer">
+					{groups.map(({ title, links }) => (
+						<div key={title}>
+							<h3 className="ef-label">{title}</h3>
+							<ul>
+								{links.map(({ label, href, match = [href] }) => {
+									const external = href.startsWith("https://");
+									const active = match.some((path) =>
+										activePath?.startsWith(path),
+									);
+									return (
+										<li key={href}>
+											<Link
+												href={external ? href : getAssetPath(href)}
+												variant="footer"
+												aria-current={active ? "location" : undefined}
+											>
+												{label}
+												{external && (
+													<Icon name="arrow-up-right" aria-hidden="true" />
+												)}
+											</Link>
+										</li>
+									);
+								})}
+							</ul>
 						</div>
+					))}
+				</nav>
+
+				<div className="ef-footer-meta">
+					<p>
+						© {new Date().getFullYear()}{" "}
+						<a href="https://effectful.co/">Effectful Technologies Inc.</a> All
+						rights reserved.
+					</p>
+					<div>
+						<span>MIT licensed</span>
+						<a href="mailto:contact@effectful.co">Email us</a>
+						<a
+							href={getAssetPath("/privacy")}
+							aria-current={activePath === "/privacy" ? "page" : undefined}
+						>
+							Privacy
+						</a>
 					</div>
 				</div>
 			</div>
