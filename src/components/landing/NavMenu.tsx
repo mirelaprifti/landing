@@ -1,215 +1,172 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { Icon } from "@/components/ui/Icon";
-import { cn } from "@/lib/utils";
+import { getAssetPath } from "@/utils/assetPath";
 
-export interface NavMenuItem {
-	label: string;
-	description: string;
-	href: string;
-	/** Path prefix that marks this item (and its menu) as the current section. */
-	match?: string;
-	external?: boolean;
+export type Destination = { label: string; href: string; match?: string };
+
+export const primary: Destination[] = [
+	{ label: "Docs", href: "/docs/onboarding", match: "/docs" },
+	{ label: "Playground", href: "/play" },
+	{ label: "Blog", href: "/blog" },
+];
+
+export const groups: { label: string; links: Destination[] }[] = [
+	{
+		label: "Resources",
+		links: [
+			{ label: "What’s new", href: "/#whats-new" },
+			{ label: "Module of the Week", href: "/module-of-the-week" },
+			{
+				label: "Workshops",
+				href: "https://www.youtube.com/playlist?list=PLDf3uQLaK2B9vHzUNyvOSvoMv61LW7792",
+			},
+			{
+				label: "Adoption partner",
+				href: "/adoption-partners/ziverge",
+				match: "/adoption-partners",
+			},
+		],
+	},
+	{
+		label: "Community",
+		links: [
+			{ label: "Community hub", href: "/community-hub" },
+			{ label: "Effect Days", href: "/effect-days" },
+			{ label: "Jobs", href: "/effect-jobs" },
+			{ label: "Merch", href: "/merch" },
+		],
+	},
+];
+
+function isCurrent(link: Destination, path: string) {
+	const match = link.match ?? link.href;
+	return path === match || path.startsWith(`${match}/`);
 }
 
-interface NavMenuProps {
-	label: string;
-	items: NavMenuItem[];
-	activePath?: string;
-	transparent?: boolean;
+export function NavLinks({
+	links,
+	path,
+	onFollow,
+}: {
+	links: Destination[];
+	path: string;
+	onFollow?: () => void;
+}) {
+	return links.map((link) => {
+		const external = link.href.startsWith("https://");
+		return (
+			<a
+				key={link.href}
+				href={external ? link.href : getAssetPath(link.href)}
+				target={external ? "_blank" : undefined}
+				rel={external ? "noopener noreferrer" : undefined}
+				onClick={onFollow}
+				aria-current={isCurrent(link, path) ? "page" : undefined}
+			>
+				{link.label}
+				{external && (
+					<>
+						<ArrowUpRight size={14} aria-hidden="true" />
+						<span className="sr-only">(opens in a new tab)</span>
+					</>
+				)}
+			</a>
+		);
+	});
 }
 
-/** Delay before a hover-opened menu closes, so the pointer can cross into the panel. */
-const CLOSE_DELAY = 120;
-
-/** Ease-out curve: fast start, soft landing — reads as "responsive", not "floaty". */
-const EASE_OUT = [0.16, 1, 0.3, 1] as const;
-
-/**
- * Header dropdown: a nav-styled trigger that opens a 2-column panel of
- * title + description links. Opens on hover (pointer) and on click (touch,
- * keyboard); closes on Escape, outside click, or focus leaving the menu.
- */
-export function NavMenu({
-	label,
-	items,
-	activePath,
-	transparent = false,
-}: NavMenuProps) {
-	const [open, setOpen] = useState(false);
-	const rootRef = useRef<HTMLDivElement>(null);
-	const triggerRef = useRef<HTMLButtonElement>(null);
-	const closeTimer = useRef<number | undefined>(undefined);
-	const lastPointer = useRef("");
-	const panelId = useId();
-	// Reduced motion: no movement or scaling, just a quick cross-fade.
-	const reduceMotion = useReducedMotion();
-
-	const isActive = (item: NavMenuItem) =>
-		!!item.match && !!activePath?.startsWith(item.match);
-	const sectionActive = items.some(isActive);
-
+export function NavMenu({ path }: { path: string }) {
+	const [open, setOpen] = useState<string | null>(null);
+	const root = useRef<HTMLDivElement>(null);
+	const closeTimer = useRef<number>(undefined);
+	const prefix = useId();
+	const openedByHover = useRef(false);
 	const cancelClose = () => window.clearTimeout(closeTimer.current);
-	const scheduleClose = () => {
-		cancelClose();
-		closeTimer.current = window.setTimeout(() => setOpen(false), CLOSE_DELAY);
-	};
 
 	useEffect(() => {
 		if (!open) return;
-		const onPointerDown = (e: PointerEvent) => {
-			if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-		};
-		const onKeyDown = (e: KeyboardEvent) => {
-			if (e.key === "Escape") {
-				setOpen(false);
-				triggerRef.current?.focus();
-			}
-		};
-		document.addEventListener("pointerdown", onPointerDown);
-		document.addEventListener("keydown", onKeyDown);
+		function outside(e: PointerEvent) {
+			if (!root.current?.contains(e.target as Node)) setOpen(null);
+		}
+		function onEscape(e: KeyboardEvent) {
+			if (e.key !== "Escape") return;
+			const trigger = root.current?.querySelector<HTMLButtonElement>(
+				'[aria-expanded="true"]',
+			);
+			if (root.current?.contains(document.activeElement)) trigger?.focus();
+			setOpen(null);
+		}
+		document.addEventListener("pointerdown", outside);
+		document.addEventListener("keydown", onEscape);
 		return () => {
-			document.removeEventListener("pointerdown", onPointerDown);
-			document.removeEventListener("keydown", onKeyDown);
+			document.removeEventListener("pointerdown", outside);
+			document.removeEventListener("keydown", onEscape);
+			window.clearTimeout(closeTimer.current);
 		};
 	}, [open]);
 
-	useEffect(() => () => window.clearTimeout(closeTimer.current), []);
-
 	return (
-		// Hover-to-open is a pointer convenience; the button is the real control.
-		// biome-ignore lint/a11y/noStaticElementInteractions: hover/blur wrapper only
-		<div
-			ref={rootRef}
-			className="relative"
-			onPointerEnter={(e) => {
-				if (e.pointerType !== "mouse") return;
-				cancelClose();
-				setOpen(true);
-			}}
-			onPointerLeave={(e) => {
-				if (e.pointerType === "mouse") scheduleClose();
-			}}
-			onBlur={(e) => {
-				if (!rootRef.current?.contains(e.relatedTarget as Node)) setOpen(false);
-			}}
-		>
-			<button
-				ref={triggerRef}
-				type="button"
-				aria-expanded={open}
-				aria-controls={open ? panelId : undefined}
-				onPointerDown={(e) => {
-					lastPointer.current = e.pointerType;
-				}}
-				onClick={() => {
-					// A mouse already opened the menu on hover, so a click keeps it
-					// open instead of toggling it shut. Touch and keyboard toggle.
-					const viaMouse = lastPointer.current === "mouse";
-					lastPointer.current = "";
-					setOpen((o) => (viaMouse ? true : !o));
-				}}
-				className={cn(
-					"flex items-center gap-1 border-b border-transparent text-sm font-medium transition-colors",
-					transparent
-						? "text-white hover:text-white/80"
-						: open || sectionActive
-							? "text-zinc-900 dark:text-white"
-							: "text-zinc-700 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white",
-				)}
-			>
-				{label}
-				<Icon
-					name="chevron-down"
-					aria-hidden="true"
-					className={cn(
-						"text-base transition-transform duration-200 motion-reduce:transition-none",
-						open && "rotate-180",
-					)}
-				/>
-			</button>
-
-			{/* pt-5 bridges the trigger to the nav's bottom edge so hovering
-			    across the gap never closes the menu; the panel itself hangs
-			    just below the bar. */}
-			<AnimatePresence>
-				{open && (
-					<motion.div
-						id={panelId}
-						className="absolute top-full -left-4 origin-top-left pt-5"
-						initial={
-							reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }
-						}
-						animate={{
-							opacity: 1,
-							y: 0,
-							scale: 1,
-							transition: {
-								duration: reduceMotion ? 0.12 : 0.2,
-								ease: EASE_OUT,
-							},
+		<div className="ef-nav-links" ref={root}>
+			<NavLinks links={primary} path={path} onFollow={() => setOpen(null)} />
+			{groups.map(({ label, links }) => {
+				const expanded = open === label;
+				const id = `${prefix}-${label}`;
+				return (
+					// biome-ignore lint/a11y/noStaticElementInteractions: The button handles activation. Hover extends over the whole panel.
+					<div
+						className="ef-nav-group"
+						key={label}
+						onFocus={cancelClose}
+						onPointerEnter={(e) => {
+							if (e.pointerType !== "mouse") return;
+							cancelClose();
+							openedByHover.current = true;
+							setOpen(label);
 						}}
-						exit={{
-							opacity: 0,
-							y: reduceMotion ? 0 : -4,
-							transition: { duration: 0.12, ease: "easeIn" },
+						onPointerLeave={(e) => {
+							if (e.pointerType !== "mouse") return;
+							cancelClose();
+							closeTimer.current = window.setTimeout(() => setOpen(null), 140);
+						}}
+						onBlur={(e) => {
+							if (!e.currentTarget.contains(e.relatedTarget))
+								setOpen((current) => (current === label ? null : current));
 						}}
 					>
-						<ul className="grid w-[34rem] grid-cols-2 gap-1 rounded-lg border border-zinc-200 bg-white p-2 shadow-lg shadow-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40">
-							{items.map((item, i) => {
-								const active = isActive(item);
-								return (
-									<motion.li
-										key={item.href}
-										initial={reduceMotion ? false : { opacity: 0, y: -3 }}
-										animate={{
-											opacity: 1,
-											y: 0,
-											transition: {
-												duration: 0.2,
-												delay: 0.03 + i * 0.025,
-												ease: EASE_OUT,
-											},
-										}}
-									>
-										<a
-											href={item.href}
-											aria-current={active ? "page" : undefined}
-											{...(item.external
-												? { target: "_blank", rel: "noopener noreferrer" }
-												: {})}
-											className={cn(
-												"group block rounded-md px-3 py-2.5 transition-colors duration-150 hover:bg-zinc-100 focus-visible:bg-zinc-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-400 dark:hover:bg-zinc-800 dark:focus-visible:bg-zinc-800 dark:focus-visible:outline-zinc-500",
-												active && "bg-zinc-100 dark:bg-zinc-800",
-											)}
-										>
-											<span className="flex items-center gap-1 text-sm font-medium text-zinc-900 dark:text-white">
-												{item.label}
-												{item.external ? (
-													<Icon
-														name="arrow-up-right"
-														aria-label="(opens in a new tab)"
-														className="text-sm text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:transform-none dark:text-zinc-400"
-													/>
-												) : (
-													<Icon
-														name="chevron-right"
-														aria-hidden="true"
-														className="text-sm text-zinc-400 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:transform-none dark:text-zinc-500"
-													/>
-												)}
-											</span>
-											<span className="mt-0.5 block text-[13px] leading-snug text-zinc-500 dark:text-zinc-400">
-												{item.description}
-											</span>
-										</a>
-									</motion.li>
-								);
-							})}
-						</ul>
-					</motion.div>
-				)}
-			</AnimatePresence>
+						<button
+							type="button"
+							aria-controls={expanded ? id : undefined}
+							aria-expanded={expanded}
+							data-current={
+								links.some((item) => isCurrent(item, path)) || undefined
+							}
+							onClick={(e) => {
+								cancelClose();
+								// Keep the panel open for the first click after a mouse hover.
+								const hovered = e.detail > 0 && openedByHover.current;
+								openedByHover.current = false;
+								setOpen(expanded && !hovered ? null : label);
+							}}
+						>
+							{label}
+							<ChevronDown
+								className="ef-nav-chevron"
+								size={14}
+								aria-hidden="true"
+							/>
+						</button>
+						{expanded && (
+							<div className="ef-nav-panel" id={id}>
+								<NavLinks
+									links={links}
+									path={path}
+									onFollow={() => setOpen(null)}
+								/>
+							</div>
+						)}
+					</div>
+				);
+			})}
 		</div>
 	);
 }

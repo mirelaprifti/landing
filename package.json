@@ -38,6 +38,7 @@
 		"tone": "^15.1.22"
 	},
 	"devDependencies": {
+		"@astrojs/check": "^0.9.4",
 		"@biomejs/biome": "^2.3.3",
 		"@playwright/test": "^1.56.1",
 		"@tailwindcss/postcss": "^4.1.16",
@@ -55,6 +56,7 @@
 		"tailwindcss": "^4.1.16",
 		"tailwindcss-animate": "^1.0.7",
 		"typescript": "5.9.3",
-		"vercel": "^48.8.2"
+		"vercel": "^48.8.2",
+		"vitest": "^3.2.6"
 	}
 }
