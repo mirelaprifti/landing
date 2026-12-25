@@ -225,7 +225,7 @@ function Contact() {
 						Continue in email <ArrowUpRight size={16} aria-hidden="true" />
 					</Button>
 					{draft && (
-						<p role="status">Send the draft in your email app. If it didn’t open, email us directly at <a href={draft}>{email}</a>.</p>
+						<output>Send the draft in your email app. If it didn’t open, email us directly at <a href={draft}>{email}</a>.</output>
 					)}
 				</form>
 			</div>

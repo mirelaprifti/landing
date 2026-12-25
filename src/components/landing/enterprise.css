@@ -140,7 +140,7 @@
 	min-height: 44px;
 	cursor: pointer;
 }
-.ef-enterprise-row form p {
+.ef-enterprise-row form output {
 	color: var(--secondary);
 	font-weight: 400;
 }
