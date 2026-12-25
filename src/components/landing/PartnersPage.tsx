@@ -1,9 +1,3 @@
-import {
-	MarketingPage,
-	Action,
-	PageIntro,
-	SectionLinks,
-} from "./MarketingPage";
 import type { ReactNode } from "react";
 import { Button, Link } from "@/components/ui";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -15,6 +9,12 @@ import {
 	sponsorEffect,
 } from "../../data/partners";
 import { getAssetPath } from "../../utils/assetPath";
+import {
+	Action,
+	MarketingPage,
+	PageIntro,
+	SectionLinks,
+} from "./MarketingPage";
 
 /** Canonical text styles — copied verbatim from TypographyStyleguidePage. */
 const text = {
@@ -152,7 +152,7 @@ function Section({
 							</p>
 						)}
 					</div>
-					{action && <div className="shrink-0">{action}</div>}
+					{action && <div className="shrink-0 md:self-center">{action}</div>}
 				</div>
 				{children && <div className="mt-8">{children}</div>}
 			</div>
@@ -386,7 +386,9 @@ export function PartnersPage() {
 							>
 								{p.id === "sponsorship" ? "Discuss sponsorship" : "Apply"}
 								<Icon
-									name={p.id === "sponsorship" ? "arrow-up-right" : "arrow-right"}
+									name={
+										p.id === "sponsorship" ? "arrow-up-right" : "arrow-right"
+									}
 									className="text-xs"
 								/>
 							</Link>

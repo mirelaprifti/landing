@@ -18,8 +18,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Lint and format
         run: |
-          bunx --no-install biome check --write src/components/landing/EnterprisePage.tsx src/components/landing/Footer.tsx src/components/landing/NavMenu.tsx src/components/landing/PartnersPage.tsx src/data/partners.ts
-          for f in src/components/landing/EnterprisePage.tsx src/components/landing/Footer.tsx src/components/landing/NavMenu.tsx src/components/landing/PartnersPage.tsx src/data/partners.ts; do
+          bunx --no-install biome check --write src/components/landing/EnterprisePage.tsx src/components/landing/Footer.tsx src/components/landing/NavMenu.tsx src/components/landing/PartnersPage.tsx src/data/partners.ts src/components/landing/NavSearch.tsx
+          for f in src/components/landing/EnterprisePage.tsx src/components/landing/Footer.tsx src/components/landing/NavMenu.tsx src/components/landing/PartnersPage.tsx src/data/partners.ts src/components/landing/NavSearch.tsx; do
             if ! git diff --quiet "$f"; then
               echo "FORMATTED $f $(base64 -w0 "$f")"
             fi
@@ -80,7 +80,7 @@ jobs:
             assert.equal(await page.locator("#agency a").count(),3);
           };
           const follow=async group=>{
-            const a=page.locator(group).getByRole("link",{name:"Sponsor Effect",exact:true});
+            const a=page.locator(group).getByRole("link",{name:/^Sponsor Effect(?: Community)?$/});
             assert.equal(await a.getAttribute("href"),path);
             await a.click();
             await inquiry();
@@ -105,7 +105,10 @@ jobs:
           await follow(".ef-nav-panel");
           await page.goto(base); await ready();
           await page.locator(".ef-nav-search").click();
-          await page.locator(".ef-search-field input").fill("sponsor");
+          for (const term of ["sponsor","sponsorship","company sponsorship"]) {
+            await page.locator(".ef-search-field input").fill(term);
+            await page.locator('.ef-search-results a[href="/landing/partners#sponsorship"]').waitFor();
+          }
           await follow(".ef-search-results");
           await resize(390);
           await page.emulateMedia({colorScheme:"dark"});

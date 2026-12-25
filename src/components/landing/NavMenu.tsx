@@ -3,7 +3,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 
-export type Destination = { label: string; href: string; match?: string };
+export type Destination = {
+	label: string;
+	href: string;
+	match?: string;
+	keywords?: string;
+};
 
 export const primary: Destination[] = [
 	{ label: "Docs", href: "/docs/onboarding", match: "/docs" },
