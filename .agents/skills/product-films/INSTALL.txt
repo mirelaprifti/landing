@@ -1,0 +1,107 @@
+PRODUCT FILMS — an agent skill
+How we make product videos at Polar, packaged as a skill for AI coding agents.
+
+WHAT YOU GET
+  SKILL.md   The skill. Teaches an AI coding agent to build product videos
+             entirely in code: a TypeScript storyboard, GSAP timelines, a live
+             preview with a scrubber, and a frame-exact renderer
+             (headless Chromium -> ffmpeg -> MP4).
+
+  It is a plain Markdown file in the open SKILL.md format (a name and a
+  description at the top, instructions below), so it works with any agent
+  that can read files and run terminal commands.
+
+
+REQUIREMENTS
+  - An AI coding agent that can read files, write files and run shell commands
+    (works best if it can also look at images, so it can check its own stills)
+  - Node.js 20.11 or newer
+  - pnpm          npm install -g pnpm
+  - ffmpeg        macOS: brew install ffmpeg
+                  Ubuntu/Debian: sudo apt install ffmpeg
+                  Windows: winget install ffmpeg
+
+
+INSTALL
+Pick the option that fits your agent.
+
+  A) Your agent supports skills (SKILL.md files)
+       Create a folder named product-films in your agent's skills directory
+       and put SKILL.md inside it:
+
+           <skills directory>/product-films/SKILL.md
+
+       Your agent's documentation says where its skills directory is. Most
+       agents have one in your home folder (available in every project) and
+       one inside a project (shared with everyone who works in that repo).
+       The agent loads the skill on its own when you ask for a video.
+
+  B) Your agent reads a project instructions file instead
+     (AGENTS.md or similar)
+       1. Copy SKILL.md into your project, e.g. to
+              docs/skills/product-films/SKILL.md
+       2. Add this line to the instructions file:
+              For any work on videos or films, read and follow
+              docs/skills/product-films/SKILL.md first.
+
+  C) Any other agent or chat assistant
+       Attach SKILL.md, or paste its contents, at the start of the
+       conversation and say "Follow this skill."
+
+  To share it with a team, commit the file (and the instructions-file line,
+  if you used option B) to the repository.
+
+
+CHECK IT IS INSTALLED
+  Start a new agent session (most agents read skills and instruction files
+  when a session starts) and ask:
+      "Which skill or instructions would you use to make a product video?"
+  It should name product-films / SKILL.md.
+
+
+USE IT
+  Ask in plain words, from an empty folder or an existing film project, e.g.:
+      "Make a 20-second launch video for our new product feature."
+      "Add a scene that counts up to 12,480 invoices, then re-render."
+      "There's a stutter around 4 seconds in, fix it."
+
+  The agent will set up the project the first time. After that, the main
+  commands are:
+      pnpm install
+      pnpm exec playwright install chromium   (once per machine)
+      pnpm dev                       live preview with a scrubber
+      pnpm still 3.5                 one frame as a PNG
+      pnpm render                    out/video.mp4
+      pnpm render --height 2160      4K
+      pnpm render --sheet 4          out/sheet.jpg, the whole film on one image
+      pnpm check                     timeline, stutter causes, scrub exactness
+      pnpm trace ".title" y          one property on every frame, to pin down a jump
+
+  Preview keys: space play/pause, left/right one frame, shift+left/right one
+  second, [ and ] previous/next scene, L loop the current scene, M sound on/off.
+
+
+UPDATE
+  Replace SKILL.md with the new version in the same place and start a new
+  session.
+
+UNINSTALL
+  Delete the product-films folder (or the copied SKILL.md and the line in
+  your instructions file).
+
+
+TROUBLESHOOTING
+  "ffmpeg: command not found"
+      Install ffmpeg (see REQUIREMENTS) and open a new terminal.
+  "Executable doesn't exist" / browser not found when rendering
+      Run: pnpm exec playwright install chromium
+      (The renderer also falls back to an installed Google Chrome.)
+  The agent doesn't use the skill
+      Start a new session and check the file is where your agent looks for
+      skills or instructions. You can always say "Follow
+      <path>/SKILL.md" in your request.
+  Text renders in a default serif
+      The font isn't declared. Add an @font-face in src/style.css (files in
+      public/assets/fonts) and set it in theme.vars in src/storyboard.ts.
+  "Ignored build scripts: esbuild" during pnpm install
+      Harmless. Nothing needs approving.
