@@ -1,0 +1,122 @@
+name: Check enterprise page
+on:
+  push:
+    branches: [test/enterprise-layout]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.1
+      - run: bun install --frozen-lockfile
+      - name: Check formatting and lint
+        run: |
+          cd src/components/landing
+          bunx --no-install biome check --write EnterprisePage.tsx enterprise.css NavMenu.tsx navigation.css
+          bunx --no-install biome lint ProductionTalks.tsx production-talks.css
+          for f in EnterprisePage.tsx enterprise.css NavMenu.tsx navigation.css; do
+            if ! git diff --quiet "$f"; then
+              echo "FORMATTED $f $(base64 -w0 "$f")"
+            fi
+          done
+      - name: Check types
+        run: bun run check > "$RUNNER_TEMP/check.log" 2>&1 || { tail -100 "$RUNNER_TEMP/check.log"; exit 1; }; tail -8 "$RUNNER_TEMP/check.log"
+      - name: Test
+        run: bunx --no-install vitest run src/VisualEffect.test.ts
+      - name: Build
+        run: |
+          bun run build > "$RUNNER_TEMP/build.log" 2>&1 || { tail -30 "$RUNNER_TEMP/build.log"; exit 1; }
+          tail -6 "$RUNNER_TEMP/build.log"
+      - name: Check desktop and mobile layouts, navigation and contact
+        run: |
+          mkdir -p "$RUNNER_TEMP/static"
+          ln -s "$PWD/dist" "$RUNNER_TEMP/static/landing"
+          python3 -m http.server 4321 --bind 127.0.0.1 --directory "$RUNNER_TEMP/static" >"$RUNNER_TEMP/serve.log" 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { chromium } from "playwright";
+          const browser = await chromium.launch({channel:"chrome"});
+          const page = await browser.newPage({ reducedMotion:"reduce", colorScheme:"light" });
+          page.setDefaultTimeout(7500);
+          const base = "http://127.0.0.1:4321/landing/";
+          const errors = [];
+          page.on("pageerror", e => errors.push(e.message));
+          await page.route("**/*",route=>route.request().url().startsWith(base) ? route.continue() : route.abort());
+          const resize = width => page.setViewportSize({width,height:900});
+          const snap = async (label,options) => {
+            await page.evaluate(()=>document.fonts.ready);
+            const bytes = await page.screenshot({type:"jpeg",quality:76,...options});
+            for(const chunk of bytes.toString("base64").match(/.{1,4096}/g)) console.log("SHOT"+label+" "+chunk);
+          };
+          const issues = [];
+          const check = (v,msg) => {if(!v)issues.push(msg);};
+          await page.goto(base);
+          await page.waitForSelector("astro-island:not([ssr]) .ef-nav");
+          const cta = page.locator(".ef-production-enterprise a");
+          assert.equal(await cta.getAttribute("href"), "/landing/enterprise");
+          await cta.scrollIntoViewIfNeeded();
+          await snap("CTA", {clip: await page.locator("#in-production").boundingBox()});
+          await cta.click();
+          await page.waitForSelector("astro-island:not([ssr]) .ef-enterprise-row");
+          assert.equal(new URL(page.url()).pathname, "/landing/enterprise/");
+          assert.equal(await page.locator(".ef-nav-links [aria-current]").innerText(),"Enterprise");
+          await page.evaluate(()=>document.fonts.ready);
+          await snap("LIGHT", {fullPage:true});
+          for(const width of [320,375,390,719,720,741,753,768,820,832,900,928,960,1024,1200,1440,1920]){
+            await resize(width);
+            const [overflow,nav,brand,tools] = await page.evaluate(()=>{
+              const rect=s=>document.querySelector(s).getBoundingClientRect().toJSON();
+              return [document.documentElement.scrollWidth-window.innerWidth,rect(".ef-nav-links"),rect(".ef-nav-brand"),rect(".ef-nav-tools")];
+            });
+            console.log("Size",width,overflow,"center",nav.x+nav.width/2-width/2,"brand gap",nav.x-brand.right,"tools gap",tools.x-nav.right);
+            check(!overflow,"overflow "+width);
+            if(width>=720) {
+              check(Math.abs(nav.x+nav.width/2-width/2)<1,"header center "+width);
+              check(nav.x>=brand.right+7&&tools.x>=nav.right+7,"header spacing "+width);
+            }
+            if(width===390) await snap("MOBILE", {fullPage:true});
+          }
+          await page.emulateMedia({colorScheme:"dark"});
+          await resize(1440);
+          await page.reload();
+          await page.waitForSelector("html.dark astro-island:not([ssr]) .ef-enterprise-row");
+          await snap("DARK",{fullPage:true});
+          await page.locator(".ef-masthead-actions a").last().click();
+          await page.locator("summary").first().click();
+          assert.equal(await page.locator("details[open]").count(),1);
+          await page.locator("summary").nth(1).click();
+          assert.equal(await page.locator("details[open]").count(),1);
+          await page.locator(".ef-masthead-actions a").first().click();
+          assert.equal(new URL(page.url()).hash,"#contact");
+          assert.equal(await page.locator("#contact form").evaluate(f=>f.checkValidity()),false);
+          await page.fill("input[name=company]", "Example & Co");
+          await page.fill("textarea[name=message]", "Support & training? #1");
+          await page.locator("#contact button").click();
+          const mail=new URL(await page.locator("#contact [role=status] a").getAttribute("href"));
+          assert.equal(mail.protocol,"mailto:");
+          assert.equal(mail.searchParams.get("body"),"Support & training? #1");
+          assert.equal(mail.searchParams.get("subject"),"Effect for Example & Co");
+          await page.goto(base);
+          await page.waitForSelector("astro-island:not([ssr]) .ef-nav");
+          await page.locator(".ef-nav-search").click();
+          await page.locator(".ef-search-field input").fill("enterprise");
+          await page.locator('.ef-search-results a[href="/landing/enterprise"]').first().waitFor();
+          await page.keyboard.press("Escape");
+          await resize(320);
+          await page.locator(".ef-nav-toggle").click();
+          check(await page.locator("#mobile-menu").evaluate(d=>d.scrollWidth<=d.clientWidth),"mobile menu");
+          await page.locator('.ef-nav-sheet-primary a[href="/landing/enterprise"]').click();
+          await page.waitForSelector("astro-island:not([ssr]) .ef-enterprise-row");
+          assert.equal(await page.locator(".ef-enterprise-lines").evaluate(g=>getComputedStyle(g).animationName),"none");
+          console.log("Browser errors",errors,"Layout issues",issues);
+          assert.deepEqual(issues,[]);
+          assert.deepEqual(errors,[]);
+          await browser.close();
+          JS

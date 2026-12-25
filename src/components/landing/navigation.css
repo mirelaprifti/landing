@@ -254,8 +254,9 @@ html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) {
 	margin-right: -11px;
 }
 .ef-nav-sheet-primary {
-	display: flex;
-	gap: clamp(18px, 5vw, 36px);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 12px;
 	padding-block: 12px;
 	font-size: 17px;
 	letter-spacing: -0.03em;
@@ -384,6 +385,15 @@ html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) {
 		padding: 0;
 		width: 40px;
 		border: 0;
+	}
+}
+@media (45rem <= width < 52rem) {
+	.ef-nav-links {
+		font-size: 13px;
+		gap: 12px;
+	}
+	.ef-nav-tools .ef-nav-social a {
+		width: 30px;
 	}
 }
 @media (width < 45rem) {
