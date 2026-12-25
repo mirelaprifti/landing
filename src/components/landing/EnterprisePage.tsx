@@ -6,7 +6,8 @@ import { Action, MarketingPage, PageIntro } from "./MarketingPage";
 import "./enterprise.css";
 
 const email = "contact@effectful.co";
-const releases = "https://effect.website/blog/releases/effect/40#long-term-support";
+const releases =
+	"https://effect.website/blog/releases/effect/40#long-term-support";
 const security = "https://github.com/Effect-TS/effect/security";
 const mark = getAssetPath(
 	"/assets/effect-logo/Logo symbol/SVG/effect-logomark-black.svg",
@@ -16,18 +17,38 @@ const mark = getAssetPath(
 // prints both the symbol and the fine screen behind it.
 function EnterpriseMark() {
 	return (
-		<svg className="ef-print ef-enterprise-mark" viewBox="-270 -150 540 300" aria-hidden="true">
+		<svg
+			className="ef-print ef-enterprise-mark"
+			viewBox="-270 -150 540 300"
+			aria-hidden="true"
+		>
 			<defs>
-				<pattern id="enterprise-ink" width="4" height="4" patternUnits="userSpaceOnUse">
+				<pattern
+					id="enterprise-ink"
+					width="4"
+					height="4"
+					patternUnits="userSpaceOnUse"
+				>
 					<circle cx="2" cy="2" r="1.7" fill="currentColor" />
 				</pattern>
-				<pattern id="enterprise-paper" width="4" height="4" patternUnits="userSpaceOnUse">
+				<pattern
+					id="enterprise-paper"
+					width="4"
+					height="4"
+					patternUnits="userSpaceOnUse"
+				>
 					<circle cx="2" cy="2" r=".6" fill="currentColor" />
 				</pattern>
 				<mask id="enterprise-symbol" style={{ maskType: "alpha" }}>
 					<image href={mark} x="-72" y="-72" width="144" height="144" />
 				</mask>
-				<g id="enterprise-lines" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.1">
+				<g
+					id="enterprise-lines"
+					fill="none"
+					stroke="currentColor"
+					strokeLinecap="round"
+					strokeWidth="1.1"
+				>
 					{Array.from({ length: 31 }, (_, i) => {
 						const n = i - 15;
 						return (
@@ -40,19 +61,37 @@ function EnterpriseMark() {
 					})}
 				</g>
 			</defs>
-			<rect x="-270" y="-150" width="540" height="300" fill="url(#enterprise-paper)" opacity=".22" />
+			<rect
+				x="-270"
+				y="-150"
+				width="540"
+				height="300"
+				fill="url(#enterprise-paper)"
+				opacity=".22"
+			/>
 			<g className="ef-enterprise-lines">
 				<use href="#enterprise-lines" />
 				<use href="#enterprise-lines" transform="scale(-1 1)" />
 			</g>
-			<rect x="-72" y="-72" width="144" height="144" fill="url(#enterprise-ink)" mask="url(#enterprise-symbol)" />
+			<rect
+				x="-72"
+				y="-72"
+				width="144"
+				height="144"
+				fill="url(#enterprise-ink)"
+				mask="url(#enterprise-symbol)"
+			/>
 		</svg>
 	);
 }
 
 function Services() {
 	return (
-		<section className="ef-width ef-enterprise-services" id="support" aria-label="How we can help">
+		<section
+			className="ef-width ef-enterprise-services"
+			id="support"
+			aria-label="How we can help"
+		>
 			<article className="ef-panel">
 				<header>
 					<h2>
@@ -65,24 +104,42 @@ function Services() {
 					<span className="ef-label">Core team</span>
 				</header>
 				<h3>Technical advisory</h3>
-				<p>Review your architecture with us and choose where to introduce Effect in your existing TypeScript codebase.</p>
+				<p>
+					Review your architecture with us and choose where to introduce Effect
+					in your existing TypeScript codebase.
+				</p>
 				<h3>Enterprise support</h3>
-				<p>Agree on response times, escalation paths, and a private channel for your engineering team.</p>
+				<p>
+					Agree on response times, escalation paths, and a private channel for
+					your engineering team.
+				</p>
 			</article>
 			<article className="ef-panel">
 				<header>
 					<h2>
-						<a href={getAssetPath("/adoption-partners/ziverge")} aria-label="Explore Ziverge’s services">
-							<img src={getAssetPath("/assets/partner-logos/ziverge.svg")} alt="Ziverge" />
+						<a
+							href={getAssetPath("/adoption-partners/ziverge")}
+							aria-label="Explore Ziverge’s services"
+						>
+							<img
+								src={getAssetPath("/assets/partner-logos/ziverge.svg")}
+								alt="Ziverge"
+							/>
 							<ArrowRight size={16} aria-hidden="true" />
 						</a>
 					</h2>
 					<span className="ef-label">Adoption partner</span>
 				</header>
 				<h3>Implementation</h3>
-				<p>Bring experienced Effect engineers into your team to build a new service or migrate one in stages.</p>
+				<p>
+					Bring experienced Effect engineers into your team to build a new
+					service or migrate one in stages.
+				</p>
 				<h3>Training and onboarding</h3>
-				<p>Get engineers up to speed with hands-on workshops on typed errors, concurrency, and dependency injection.</p>
+				<p>
+					Get engineers up to speed with hands-on workshops on typed errors,
+					concurrency, and dependency injection.
+				</p>
 			</article>
 		</section>
 	);
@@ -122,34 +179,47 @@ const questions = [
 		question: "How do we plan a pilot?",
 		answer: (
 			<>
-				Pick one service and agree on a failure case to test, who owns it, and what would justify a wider rollout.{" "}
-				<a download="effect-adoption.md" href={`data:text/markdown;charset=utf-8,${encodeURIComponent(PROPOSAL_TEMPLATE)}`}>
+				Pick one service and agree on a failure case to test, who owns it, and
+				what would justify a wider rollout.{" "}
+				<a
+					download="effect-adoption.md"
+					href={`data:text/markdown;charset=utf-8,${encodeURIComponent(PROPOSAL_TEMPLATE)}`}
+				>
 					Download the proposal template
-				</a>.
+				</a>
+				.
 			</>
 		),
 	},
 	{
-		question: "Can we arrange an NDA or a support agreement?",
-		answer: "Yes. Share your procurement requirements with Effectful. We can discuss a mutual NDA, support hours, response times, and escalation before you sign.",
+		question: "Can we arrange an NDA or an SLA?",
+		answer:
+			"Yes. Share your procurement requirements with Effectful. We can discuss a mutual NDA, support hours, response times, and escalation before you sign.",
 	},
 	{
 		question: "Can our engineers get private support?",
-		answer: "Ask about a dedicated Slack or Discord channel. We’ll agree on who has access and how to escalate urgent issues as part of your support plan.",
+		answer:
+			"Ask about a dedicated Slack or Discord channel. We’ll agree on who has access and how to escalate urgent issues as part of your support plan.",
 	},
 	{
 		question: "How do we plan for upgrades?",
 		answer: (
 			<>
-				Check the <a href="https://github.com/Effect-TS/effect/releases">release notes</a> for changes to the modules you use. Unstable and experimental APIs can change in minor or patch releases.
+				Check the{" "}
+				<a href="https://github.com/Effect-TS/effect/releases">release notes</a>{" "}
+				for changes to the modules you use. Unstable and experimental APIs can
+				change in minor or patch releases.
 			</>
 		),
 	},
 	{
-		question: "Where can our security team review Effect?",
+		question: "How do we review security and licensing?",
 		answer: (
 			<>
-				The maintainers publish the <a href="https://github.com/Effect-TS/effect">source and MIT license</a> on GitHub. Review <a href={security}>security advisories</a> there or report a vulnerability privately.
+				The maintainers publish the{" "}
+				<a href="https://github.com/Effect-TS/effect">source and MIT license</a>{" "}
+				on GitHub. Review <a href={security}>security advisories</a> there or
+				report a vulnerability privately.
 			</>
 		),
 	},
@@ -157,14 +227,22 @@ const questions = [
 
 function SupportPolicy() {
 	return (
-		<section className="ef-enterprise-row" id="releases" aria-labelledby="support-title">
+		<section
+			className="ef-enterprise-row"
+			id="releases"
+			aria-labelledby="support-title"
+		>
 			<div className="ef-width">
 				<header>
 					<div className="ef-label">Long-term support</div>
 					<h2 id="support-title">Plan your rollout</h2>
-					<p>Effect 4.x receives bug fixes and security updates until at least September 2029.</p>
+					<p>
+						Effect 4.x receives bug fixes and security updates until at least
+						September 2029.
+					</p>
 					<a className="ef-enterprise-link" href={releases}>
-						Read the support policy <ArrowUpRight size={16} aria-hidden="true" />
+						Read the support policy{" "}
+						<ArrowUpRight size={16} aria-hidden="true" />
 					</a>
 				</header>
 				<div id="faq" className="ef-questions">
@@ -186,12 +264,19 @@ function SupportPolicy() {
 function Contact() {
 	const [draft, setDraft] = useState("");
 	return (
-		<section className="ef-enterprise-row" id="contact" aria-labelledby="contact-title">
+		<section
+			className="ef-enterprise-row"
+			id="contact"
+			aria-labelledby="contact-title"
+		>
 			<div className="ef-width">
 				<header>
 					<div className="ef-label">Contact Effectful</div>
 					<h2 id="contact-title">Talk to the team</h2>
-					<p>Tell us what you’re building and where you’d like help. We’ll connect you with the right people.</p>
+					<p>
+						Tell us what you’re building and where you’d like help. We’ll
+						connect you with the right people.
+					</p>
 					<a className="ef-enterprise-link" href={`mailto:${email}`}>
 						{email} <ArrowUpRight size={16} aria-hidden="true" />
 					</a>
@@ -207,7 +292,9 @@ function Contact() {
 						const fields = new FormData(event.currentTarget);
 						const company = String(fields.get("company")).trim();
 						const message = String(fields.get("message")).trim();
-						const subject = company ? `Effect for ${company}` : "Effect enterprise inquiry";
+						const subject = company
+							? `Effect for ${company}`
+							: "Effect enterprise inquiry";
 						const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 						setDraft(href);
 						window.location.href = href;
@@ -215,7 +302,13 @@ function Contact() {
 				>
 					<label>
 						Company
-						<input type="text" name="company" autoComplete="organization" maxLength={100} required />
+						<input
+							type="text"
+							name="company"
+							autoComplete="organization"
+							maxLength={100}
+							required
+						/>
 					</label>
 					<label>
 						How can we help?
@@ -225,7 +318,10 @@ function Contact() {
 						Continue in email <ArrowUpRight size={16} aria-hidden="true" />
 					</Button>
 					{draft && (
-						<output>Send the draft in your email app. If it didn’t open, email us directly at <a href={draft}>{email}</a>.</output>
+						<output>
+							Send the draft in your email app. If it didn’t open, email us
+							directly at <a href={draft}>{email}</a>.
+						</output>
 					)}
 				</form>
 			</div>
@@ -239,7 +335,7 @@ export function EnterprisePage() {
 			<PageIntro
 				label="Enterprise"
 				title="Build on Effect with the team behind it."
-				description="Get help planning a pilot, bringing your engineers on board, and supporting Effect in production."
+				description="Plan your first rollout, train your engineers, and get support for the services you run in production."
 				visual={<EnterpriseMark />}
 			>
 				<Action href="#contact">Talk to the team</Action>

@@ -178,7 +178,7 @@
 .ef-nav-search span {
 	display: none;
 }
-@media (min-width: 58rem) {
+@media (min-width: 64rem) {
 	.ef-nav-search {
 		width: auto;
 		height: 32px;
@@ -352,7 +352,7 @@ html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) {
 		}
 	}
 }
-@media (max-width: 57.999rem) {
+@media (width < 64rem) {
 	.ef-nav-links {
 		gap: 16px;
 	}
@@ -390,9 +390,9 @@ html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) {
 @media (45rem <= width < 52rem) {
 	.ef-nav-links {
 		font-size: 13px;
-		gap: 12px;
+		gap: clamp(10px, 5vw - 26px, 15px);
 	}
-	.ef-nav-tools .ef-nav-social a {
+	.ef-nav-tools :is(.ef-nav-search, .ef-nav-theme, .ef-nav-social a) {
 		width: 30px;
 	}
 }

@@ -20,7 +20,7 @@ jobs:
         run: |
           cd src/components/landing
           bunx --no-install biome check --write EnterprisePage.tsx enterprise.css NavMenu.tsx navigation.css
-          bunx --no-install biome lint ProductionTalks.tsx production-talks.css || echo 'Review existing formatting'
+          bunx --no-install biome lint ProductionTalks.tsx production-talks.css
           for f in EnterprisePage.tsx enterprise.css NavMenu.tsx navigation.css; do
             if ! git diff --quiet "$f"; then
               echo "FORMATTED $f $(base64 -w0 "$f")"
@@ -48,7 +48,7 @@ jobs:
           const base = "http://127.0.0.1:4321/landing/";
           const errors = [];
           page.on("pageerror", e => errors.push(e.message));
-          await page.route("**/*",route=>route.request().url().startsWith(base) ? route.continue() : route.abort());
+          await page.route("**/*",route=>[base,"https://fonts.googleapis.com/","https://fonts.gstatic.com/","https://cdn.jsdelivr.net/npm/remixicon@"].some(prefix=>route.request().url().startsWith(prefix)) ? route.continue() : route.abort());
           const resize = width => page.setViewportSize({width,height:900});
           const snap = async (label,options) => {
             await page.evaluate(()=>document.fonts.ready);
@@ -61,14 +61,15 @@ jobs:
           await page.waitForSelector("astro-island:not([ssr]) .ef-nav");
           const cta = page.locator(".ef-production-enterprise a");
           assert.equal(await cta.getAttribute("href"), "/landing/enterprise");
-          await cta.scrollIntoViewIfNeeded();
+          await page.locator("#in-production").evaluate(el=>el.scrollIntoView({block:"center"}));
           await snap("CTA", {clip: await page.locator("#in-production").boundingBox()});
           await cta.click();
           await page.waitForSelector("astro-island:not([ssr]) .ef-enterprise-row");
           assert.equal(new URL(page.url()).pathname, "/landing/enterprise/");
           assert.equal(await page.locator(".ef-nav-links [aria-current]").innerText(),"Enterprise");
           await page.evaluate(()=>document.fonts.ready);
-          await snap("LIGHT", {fullPage:true});
+          console.log("Inter ready",await page.evaluate(()=>[...document.fonts].some(f=>f.family==="Inter" && f.status==="loaded")));
+          await snap("LIGHT", {clip:{x:0,y:0,width:1280,height:890}});
           for(const width of [320,375,390,719,720,741,753,768,820,832,900,928,960,1024,1200,1440,1920]){
             await resize(width);
             const [overflow,nav,brand,tools] = await page.evaluate(()=>{
@@ -81,16 +82,21 @@ jobs:
               check(Math.abs(nav.x+nav.width/2-width/2)<1,"header center "+width);
               check(nav.x>=brand.right+7&&tools.x>=nav.right+7,"header spacing "+width);
             }
-            if(width===390) await snap("MOBILE", {fullPage:true});
+            if(width===390) await snap("MOBILE", {clip:{x:0,y:0,width,height:865}});
+            if(width===720) await snap("TABLET", {clip:{x:0,y:0,width,height:730}});
+            if(width>=741) console.log("headline",width,await page.locator("h1").first().evaluate(h=>h.offsetHeight/parseFloat(getComputedStyle(h).lineHeight)));
           }
           await page.emulateMedia({colorScheme:"dark"});
           await resize(1440);
           await page.reload();
           await page.waitForSelector("html.dark astro-island:not([ssr]) .ef-enterprise-row");
-          await snap("DARK",{fullPage:true});
+          await snap("DARK",{clip:{x:0,y:0,width:1440,height:890}});
           await page.locator(".ef-masthead-actions a").last().click();
           await page.locator("summary").first().click();
           assert.equal(await page.locator("details[open]").count(),1);
+          const download=page.waitForEvent("download");
+          await page.locator("a[download]").click();
+          assert.equal((await download).suggestedFilename(),"effect-adoption.md");
           await page.locator("summary").nth(1).click();
           assert.equal(await page.locator("details[open]").count(),1);
           await page.locator(".ef-masthead-actions a").first().click();
@@ -108,13 +114,17 @@ jobs:
           await page.locator(".ef-nav-search").click();
           await page.locator(".ef-search-field input").fill("enterprise");
           await page.locator('.ef-search-results a[href="/landing/enterprise"]').first().waitFor();
-          await page.keyboard.press("Escape");
+          await page.getByRole("button",{name:"Close search"}).click();
           await resize(320);
           await page.locator(".ef-nav-toggle").click();
           check(await page.locator("#mobile-menu").evaluate(d=>d.scrollWidth<=d.clientWidth),"mobile menu");
+          await snap("MENU",{clip:{x:0,y:0,width:320,height:500}});
           await page.locator('.ef-nav-sheet-primary a[href="/landing/enterprise"]').click();
           await page.waitForSelector("astro-island:not([ssr]) .ef-enterprise-row");
           assert.equal(await page.locator(".ef-enterprise-lines").evaluate(g=>getComputedStyle(g).animationName),"none");
+          await resize(1280);
+          await page.emulateMedia({reducedMotion:"no-preference"});
+          assert.equal(await page.locator(".ef-enterprise-lines").evaluate(g=>getComputedStyle(g).animationName),"ef-join");
           console.log("Browser errors",errors,"Layout issues",issues);
           assert.deepEqual(issues,[]);
           assert.deepEqual(errors,[]);
