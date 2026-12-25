@@ -8,6 +8,7 @@ export const primary: Destination[] = [
 	{ label: "Docs", href: "/docs/onboarding", match: "/docs" },
 	{ label: "Playground", href: "/play" },
 	{ label: "Blog", href: "/blog" },
+	{ label: "Enterprise", href: "/enterprise" },
 ];
 
 export const groups: { label: string; links: Destination[] }[] = [

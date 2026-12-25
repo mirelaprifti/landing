@@ -1,642 +1,149 @@
-import {
-	MarketingPage,
-	Action,
-	PageIntro,
-	SectionLinks,
-} from "./MarketingPage";
-import { Briefcase } from "lucide-react";
-import { type ReactNode, useState } from "react";
-import { Button, Link } from "@/components/ui";
-import { Icon } from "@/components/ui/Icon";
-import { getAssetPath } from "../../utils/assetPath";
-import { FAQSection } from "./FAQSection";
-import { featuredCases } from "./TestimonialsSection";
+import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { getAssetPath } from "@/utils/assetPath";
+import { Action, MarketingPage, PageIntro } from "./MarketingPage";
+import "./enterprise.css";
 
-/** Canonical text styles — copied verbatim from TypographyStyleguidePage. */
-const text = {
-	pageTitle:
-		"leading-[1.1] text-4xl font-bold tracking-tight text-zinc-900 md:text-5xl dark:text-white",
-	eyebrow:
-		"mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400",
-	sectionTitle:
-		"leading-tighter text-[clamp(28px,3vw,38px)] leading-tight text-zinc-900 dark:text-white",
-	subtitle: "mt-4 text-lg text-zinc-600 dark:text-zinc-400",
-	cardTitle: "text-lg font-semibold text-zinc-900 dark:text-white",
-	smallHeading: "text-base font-semibold text-zinc-900 dark:text-white",
-	cardBody: "mt-1 text-sm leading-normal text-zinc-600 dark:text-zinc-400",
-	micro:
-		"font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400",
-};
+const email = "contact@effectful.co";
+const releases =
+	"https://effect.website/blog/releases/effect/40#long-term-support";
+const security = "https://github.com/Effect-TS/effect/security";
+const mark = getAssetPath(
+	"/assets/effect-logo/Logo symbol/SVG/effect-logomark-black.svg",
+);
 
-const subtleLink = "inline-flex items-center gap-1.5 font-medium";
-
-/** Group header bar — sits on top of the grid it labels, like a table head. */
-const groupBar =
-	"flex items-center justify-between gap-4 border border-zinc-200 bg-zinc-100/60 px-6 py-2.5 md:px-8 dark:border-zinc-800 dark:bg-zinc-900/40";
-const groupLabel =
-	"font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400";
-
-/** Contact-route links: a leading icon names the destination, the arrow shows direction. */
-const routeLink = "inline-flex items-center gap-2 font-medium";
-const routeIcon =
-	"shrink-0 text-base leading-none text-zinc-500 dark:text-zinc-400";
-
-const CONTACT_EMAIL = "contact@effectful.co";
-const DISCORD_URL = "https://discord.gg/effect-ts";
-const COMMUNITY_HUB = getAssetPath("/community-hub");
-const POLICY_UPDATED = "Oct 01, 2026";
-
-const LOGO = {
-	effectMark: getAssetPath(
-		"/assets/effect-logo/Logo symbol/SVG/effect-logomark-white.svg",
-	),
-	effectMarkDark: getAssetPath(
-		"/assets/effect-logo/Logo symbol/SVG/effect-logomark-black.svg",
-	),
-	effectful: getAssetPath("/assets/effect-days/Effectful-white.svg"),
-	effectfulDark: getAssetPath("/assets/effect-days/Effectful-black.svg"),
-	ziverge: getAssetPath("/assets/partner-logos/ziverge.svg"),
-};
-
-/**
- * Marks content the brief still has to define (LTS dates, SLAs, owners).
- * Dashed so it can never be mistaken for a real value.
- */
-function Tbd({ children = "TBD" }: { children?: ReactNode }) {
+// Mirror one family of lines around the original mark. The same dot grid
+// prints both the symbol and the fine screen behind it.
+function EnterpriseMark() {
 	return (
-		<span className="inline-flex items-center rounded-sm border border-dashed border-zinc-400 px-1.5 py-0.5 font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:border-zinc-600 dark:text-zinc-400">
-			{children}
-		</span>
+		<svg
+			className="ef-print ef-enterprise-mark"
+			viewBox="-270 -150 540 300"
+			aria-hidden="true"
+		>
+			<defs>
+				<pattern
+					id="enterprise-ink"
+					width="4"
+					height="4"
+					patternUnits="userSpaceOnUse"
+				>
+					<circle cx="2" cy="2" r="1.7" fill="currentColor" />
+				</pattern>
+				<pattern
+					id="enterprise-paper"
+					width="4"
+					height="4"
+					patternUnits="userSpaceOnUse"
+				>
+					<circle cx="2" cy="2" r=".6" fill="currentColor" />
+				</pattern>
+				<mask id="enterprise-symbol" style={{ maskType: "alpha" }}>
+					<image href={mark} x="-72" y="-72" width="144" height="144" />
+				</mask>
+				<g
+					id="enterprise-lines"
+					fill="none"
+					stroke="currentColor"
+					strokeLinecap="round"
+					strokeWidth="1.1"
+				>
+					{Array.from({ length: 31 }, (_, i) => {
+						const n = i - 15;
+						return (
+							<path
+								key={n}
+								d={`M88 ${n * 2.45} C155 ${n * 2.45} 161 ${n * 10} 284 ${n * 10}`}
+								opacity={1 - Math.abs(n) / 22}
+							/>
+						);
+					})}
+				</g>
+			</defs>
+			<rect
+				x="-270"
+				y="-150"
+				width="540"
+				height="300"
+				fill="url(#enterprise-paper)"
+				opacity=".22"
+			/>
+			<g className="ef-enterprise-lines">
+				<use href="#enterprise-lines" />
+				<use href="#enterprise-lines" transform="scale(-1 1)" />
+			</g>
+			<rect
+				x="-72"
+				y="-72"
+				width="144"
+				height="144"
+				fill="url(#enterprise-ink)"
+				mask="url(#enterprise-symbol)"
+			/>
+		</svg>
 	);
 }
 
-/** Theme-aware logo: light asset on dark, dark asset on light. */
-function ThemedLogo({
-	light,
-	dark,
-	alt,
-	className,
-}: {
-	light: string;
-	dark: string;
-	alt: string;
-	className: string;
-}) {
-	return (
-		<>
-			<img src={dark} alt={alt} className={`${className} dark:hidden`} />
-			<img src={light} alt={alt} className={`${className} hidden dark:block`} />
-		</>
-	);
-}
-
-function Section({
-	id,
-	eyebrow,
-	title,
-	subtitle,
-	action,
-	actionPlacement = "right",
-	children,
-}: {
-	id: string;
-	eyebrow: string;
-	title: string;
-	subtitle?: ReactNode;
-	/** Optional section-level action. */
-	action?: ReactNode;
-	/** "right" of the title on desktop, or directly "below" the subtitle. */
-	actionPlacement?: "right" | "below";
-	children: ReactNode;
-}) {
+function Services() {
 	return (
 		<section
-			id={id}
-			className="scroll-mt-16 border-t border-zinc-200 dark:border-zinc-800"
+			className="ef-width ef-enterprise-services"
+			id="support"
+			aria-label="How we can help"
 		>
-			<div className="mx-auto w-full max-w-[73.75rem] px-4 py-16">
-				<div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-					{/* Header text takes the left half, up to the page's center line */}
-					<div className="lg:max-w-2xl lg:pr-4">
-						<p className={text.eyebrow}>{eyebrow}</p>
-						<h2 className={text.sectionTitle}>{title}</h2>
-						{subtitle && (
-							<p className={`${text.subtitle} max-w-2xl text-pretty`}>
-								{subtitle}
-							</p>
-						)}
-						{action && actionPlacement === "below" && (
-							<div className="mt-8">{action}</div>
-						)}
-					</div>
-					{action && actionPlacement === "right" && (
-						<div className="shrink-0">{action}</div>
-					)}
-				</div>
-				<div className="mt-8">{children}</div>
-			</div>
+			<article className="ef-panel">
+				<header>
+					<h2>
+						<img
+							className="ef-enterprise-team"
+							src={getAssetPath("/assets/effect-days/Effectful-black.svg")}
+							alt="Effectful"
+						/>
+					</h2>
+					<span className="ef-label">Core team</span>
+				</header>
+				<h3>Technical advisory</h3>
+				<p>
+					Review your architecture with us and choose where to introduce Effect
+					in your existing TypeScript codebase.
+				</p>
+				<h3>Enterprise support</h3>
+				<p>
+					Agree on response times, escalation paths, and a private channel for
+					your engineering team.
+				</p>
+			</article>
+			<article className="ef-panel">
+				<header>
+					<h2>
+						<a
+							href={getAssetPath("/adoption-partners/ziverge")}
+							aria-label="Explore Ziverge’s services"
+						>
+							<img
+								src={getAssetPath("/assets/partner-logos/ziverge.svg")}
+								alt="Ziverge"
+							/>
+							<ArrowRight size={16} aria-hidden="true" />
+						</a>
+					</h2>
+					<span className="ef-label">Adoption partner</span>
+				</header>
+				<h3>Implementation</h3>
+				<p>
+					Bring experienced Effect engineers into your team to build a new
+					service or migrate one in stages.
+				</p>
+				<h3>Training and onboarding</h3>
+				<p>
+					Get engineers up to speed with hands-on workshops on typed errors,
+					concurrency, and dependency injection.
+				</p>
+			</article>
 		</section>
 	);
 }
-
-/* ------------------------------------------------------------------ */
-/* Visuals                                                             */
-/* ------------------------------------------------------------------ */
-
-/** Production logo tile — links to the talk; the arrow brightens on hover. */
-function StoryCard({ story }: { story: (typeof PRODUCTION)[number] }) {
-	return (
-		<a
-			href={story.href}
-			{...(story.href.startsWith("http")
-				? { target: "_blank", rel: "noopener noreferrer" }
-				: {})}
-			className="group flex h-full flex-col bg-zinc-50 px-6 py-5 transition-colors hover:bg-zinc-100 md:px-8 dark:bg-zinc-950 dark:hover:bg-zinc-900/80"
-		>
-			<span className="flex items-start justify-between gap-4">
-				<span className="flex h-8 items-center">
-					{"logoOnLight" in story && story.logoOnLight ? (
-						<ThemedLogo
-							light={story.logo}
-							dark={story.logoOnLight}
-							alt={story.company}
-							className={`${story.logoClass} w-auto`}
-						/>
-					) : (
-						<img
-							src={story.logo}
-							alt={story.company}
-							className={`${story.logoClass} w-auto invert dark:invert-0`}
-						/>
-					)}
-				</span>
-				<Icon
-					name="arrow-up-right"
-					className="shrink-0 text-lg text-zinc-400 transition-colors group-hover:text-zinc-900 dark:group-hover:text-white"
-				/>
-			</span>
-			<span className={`${text.cardBody} mt-3`}>{story.useCase}</span>
-		</a>
-	);
-}
-
-/** Integration-style project card — app-icon tile with a faint brand glow. Static: no hover. */
-function ProjectCard({ project }: { project: (typeof ECOSYSTEM)[number] }) {
-	return (
-		<article className="relative flex flex-col overflow-hidden bg-white dark:bg-zinc-950">
-			<div
-				aria-hidden="true"
-				className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full opacity-60 blur-3xl"
-				style={{
-					background: `radial-gradient(circle, rgba(${project.glow}, 0.14), transparent 70%)`,
-				}}
-			/>
-			{/* One row: identity on the left, links on the right */}
-			<div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-4 p-6 md:p-8">
-				<div className="flex items-center gap-4">
-					<span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
-						<ThemedLogo
-							light={project.mark.light}
-							dark={project.mark.dark}
-							alt=""
-							className="h-7 w-7"
-						/>
-					</span>
-					<div>
-						<h4 className="text-lg font-semibold text-zinc-900 dark:text-white">
-							{project.name}
-						</h4>
-						<p className="text-sm text-zinc-500 dark:text-zinc-400">
-							{project.kind}
-						</p>
-					</div>
-				</div>
-				<div className="flex flex-col items-start gap-2">
-					{project.links.map((l) => (
-						<Link
-							key={l.label}
-							href={l.href}
-							variant="subtle"
-							className={subtleLink}
-						>
-							{l.label}
-							<Icon name="arrow-up-right" className="text-xs" />
-						</Link>
-					))}
-				</div>
-			</div>
-		</article>
-	);
-}
-
-/** One party in the Who does what diagram. */
-function HubNode({
-	mark,
-	name,
-	role,
-	items,
-	hub,
-}: {
-	mark: ReactNode;
-	name: string;
-	role: string;
-	items: string[];
-	hub?: boolean;
-}) {
-	return (
-		<div
-			className={`relative h-full overflow-hidden border ${
-				hub
-					? "border-zinc-900 bg-white p-6 md:p-8 dark:border-zinc-500 dark:bg-zinc-900"
-					: "border-zinc-200 bg-white p-6 md:p-8 dark:border-zinc-800 dark:bg-zinc-950"
-			}`}
-		>
-			{hub && (
-				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-zinc-900 to-transparent dark:via-white"
-				/>
-			)}
-			<div className="flex h-10 items-center">{mark}</div>
-			<p className={`${text.micro} mt-5`}>{role}</p>
-			<h4 className="sr-only">{name}</h4>
-			<ul className="mt-3 space-y-2">
-				{items.map((item) => (
-					<li
-						key={item}
-						className="flex items-center gap-2.5 text-sm text-zinc-700 dark:text-zinc-300"
-					>
-						<span
-							aria-hidden="true"
-							className={`h-1 w-1 shrink-0 rounded-full ${
-								hub
-									? "bg-zinc-900 dark:bg-white"
-									: "bg-zinc-400 dark:bg-zinc-600"
-							}`}
-						/>
-						{item}
-					</li>
-				))}
-			</ul>
-		</div>
-	);
-}
-
-/**
- * Hairline connector with a short line segment travelling away from the hub.
- * `toward` is the side the pulse travels to; vertical on mobile.
- */
-function HubLink({ toward }: { toward: "left" | "right" }) {
-	return (
-		<div
-			aria-hidden="true"
-			className="relative flex h-full items-center justify-center"
-		>
-			{/* desktop: horizontal */}
-			<div className="relative hidden h-px w-full overflow-hidden bg-zinc-300 lg:block dark:bg-zinc-700">
-				{/* A short bright segment with a fading tail, travelling along the line */}
-				<span
-					className={`hub-pulse absolute inset-y-0 w-6 ${
-						toward === "right"
-							? "bg-linear-to-r from-transparent to-zinc-900 dark:to-white"
-							: "bg-linear-to-l from-transparent to-zinc-900 dark:to-white"
-					}`}
-					style={{
-						animation: `${toward === "right" ? "hub-right" : "hub-left"} 2.8s cubic-bezier(0.4,0,0.2,1) infinite`,
-					}}
-				/>
-			</div>
-			{/* mobile: vertical */}
-			<div className="h-8 w-px bg-zinc-300 lg:hidden dark:bg-zinc-700" />
-		</div>
-	);
-}
-
-/**
- * Who does what: Effectful is the hub every conversation starts at; the
- * maintainers and adoption partners sit either side of it.
- */
-function SupportFlow() {
-	return (
-		<>
-			<style>{`
-				@keyframes hub-right { 0% { left: -1.5rem } 100% { left: 100% } }
-				@keyframes hub-left { 0% { left: 100% } 100% { left: -1.5rem } }
-				@media (prefers-reduced-motion: reduce) { .hub-pulse { animation: none !important; opacity: 0 } }
-			`}</style>
-			<div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_72px_minmax(0,1.15fr)_72px_minmax(0,1fr)]">
-				<div className="lg:order-3">
-					<HubNode
-						hub
-						name="Effectful"
-						role="Your point of contact"
-						mark={
-							<ThemedLogo
-								light={LOGO.effectful}
-								dark={LOGO.effectfulDark}
-								alt="Effectful"
-								className="h-7 w-auto"
-							/>
-						}
-						items={[
-							"Evaluation and adoption planning",
-							"Enterprise support, NDA and SLAs",
-							"Private Slack or Discord channel",
-						]}
-					/>
-				</div>
-				<div className="lg:order-2">
-					<HubLink toward="left" />
-				</div>
-				<div className="lg:order-1">
-					<HubNode
-						name="Effect maintainers"
-						role="Open source"
-						mark={
-							<span className="flex items-center gap-2.5">
-								<ThemedLogo
-									light={LOGO.effectMark}
-									dark={LOGO.effectMarkDark}
-									alt=""
-									className="h-6 w-6"
-								/>
-								<span className="text-lg font-semibold text-zinc-900 dark:text-white">
-									Maintainers
-								</span>
-							</span>
-						}
-						items={["Releases", "Security fixes"]}
-					/>
-				</div>
-				<div className="lg:order-4">
-					<HubLink toward="right" />
-				</div>
-				<div className="lg:order-5">
-					<HubNode
-						name="Ziverge"
-						role="Adoption partner"
-						mark={
-							<img src={LOGO.ziverge} alt="Ziverge" className="h-6 w-auto" />
-						}
-						items={[
-							"Implementation",
-							"Consulting",
-							"Team extension",
-							"Training",
-						]}
-					/>
-				</div>
-			</div>
-		</>
-	);
-}
-
-/* ------------------------------------------------------------------ */
-/* Content                                                             */
-/* ------------------------------------------------------------------ */
-
-const SECTIONS = [
-	{ href: "#production", label: "In production" },
-	{ href: "#support", label: "Support" },
-	{ href: "#security", label: "Security" },
-	{
-		href: "#adoption-guide",
-		label: "Adoption guide",
-	},
-];
-
-const talk = (alt: string) => featuredCases.find((c) => c.alt === alt);
-
-/** Production stories — logo tiles linking to each talk. */
-const PRODUCTION = [
-	{
-		company: "OpenCode",
-		logo: getAssetPath("/assets/effect-jobs-logos/opencode-wordmark-dark.svg"),
-		logoClass: "max-h-6",
-		useCase: "Migrating a large TypeScript codebase to Effect",
-		talk: talk("opencode"),
-		href: talk("opencode")?.href ?? "#",
-	},
-	{
-		company: "OpenRouter",
-		logo: getAssetPath("/assets/images/openrouter-v2-on-dark.svg"),
-		/** Brand-colored mark: separate assets per theme instead of inverting. */
-		logoOnLight: getAssetPath("/assets/images/openrouter-v2-on-light.svg"),
-		logoClass: "h-6",
-		useCase: "Internal tooling and infrastructure",
-		talk: talk("OpenRouter"),
-		href: talk("OpenRouter")?.href ?? "#",
-	},
-	{
-		company: "Warp",
-		logo: getAssetPath("/assets/images/warp-logo-white.svg"),
-		logoClass: "max-h-6",
-		useCase: "Reliable payment and payroll systems",
-		href: getAssetPath("/podcast/episodes/reliable-payroll-systems-warp"),
-	},
-	{
-		company: "MasterClass",
-		logo: getAssetPath("/assets/images/masterclass-noM.svg"),
-		logoClass: "max-h-5",
-		useCase: "Real-time voice AI orchestration",
-		talk: talk("MasterClass"),
-		href: talk("MasterClass")?.href ?? "#",
-	},
-];
-
-/**
- * Flagship ecosystem projects. Categories come from each
- * project's own docs (checked Sep 2026). `glow` is the project's brand color.
- */
-const ECOSYSTEM: {
-	name: string;
-	kind: string;
-	mark: { light: string; dark: string };
-	glow: string;
-	links: { label: string; href: string }[];
-}[] = [
-	{
-		name: "Alchemy",
-		kind: "Infrastructure as Code",
-		mark: {
-			light: getAssetPath("/assets/ecosystem/alchemy-mark-dark.svg"),
-			dark: getAssetPath("/assets/ecosystem/alchemy-mark-light.svg"),
-		},
-		glow: "163, 196, 115",
-		links: [
-			{ label: "Get started", href: "https://alchemy.run/getting-started" },
-			{ label: "Source", href: "https://github.com/alchemy-run/alchemy" },
-		],
-	},
-	{
-		name: "Foldkit",
-		kind: "Frontend framework",
-		mark: {
-			light: getAssetPath("/assets/ecosystem/foldkit-mark-white.svg"),
-			dark: getAssetPath("/assets/ecosystem/foldkit-mark.svg"),
-		},
-		glow: "255, 255, 255",
-		links: [
-			{ label: "Get started", href: "https://foldkit.dev/get-started" },
-			{ label: "Source", href: "https://github.com/foldkit/foldkit" },
-		],
-	},
-];
-
-const FACTS = [
-	{ label: "License", value: "MIT" },
-	{ label: "Current release", value: "v4 stable" },
-	{ label: "Enterprise support", value: "NDA and SLAs" },
-	{ label: "Private channels", value: "Slack or Discord" },
-];
-
-type ReleaseRow = {
-	line: string;
-	status: { label: string; tone: "active" | "maintenance" };
-	stable: ReactNode;
-	upgrade: { label: string; href: string };
-};
-
-const RELEASES: ReleaseRow[] = [
-	{
-		line: "4.x",
-		status: { label: "Current, LTS", tone: "active" },
-		stable: "Oct 2026",
-		upgrade: {
-			label: "Migrating from 3.x",
-			href: "https://effect.website/blog/releases/effect/40-rc/",
-		},
-	},
-	{
-		line: "3.x",
-		status: { label: "Maintenance", tone: "maintenance" },
-		stable: "Apr 2024",
-		upgrade: {
-			label: "Changelog",
-			href: "https://github.com/Effect-TS/effect/releases",
-		},
-	},
-];
-
-/**
- * How Effect ships and supports releases. Cadence and maintenance scope
- * must come from the release policy owner before launch (marked TBD).
- */
-const RELEASE_PRACTICES: {
-	icon: Parameters<typeof Icon>[0]["name"];
-	title: string;
-	body: ReactNode;
-}[] = [
-	{
-		icon: "git-branch",
-		title: "Versioning",
-		body: (
-			<>
-				Semantic versioning. Stable modules break only in a new major;{" "}
-				<code className="font-mono text-zinc-900 dark:text-zinc-200">
-					effect/unstable/*
-				</code>{" "}
-				can change in a minor.
-			</>
-		),
-	},
-	{
-		icon: "shield-check",
-		title: "Long-term support",
-		body: "Each major line is supported on a published LTS schedule. 4.x is the current LTS.",
-	},
-	{
-		icon: "calendar-check",
-		title: "Release cadence",
-		body: (
-			<>
-				How often minor and patch releases ship, and how schedule changes are
-				announced. <Tbd />
-			</>
-		),
-	},
-	{
-		icon: "life-buoy",
-		title: "Maintenance",
-		body: "Supported lines receive fixes and security patches until end of life. 3.x stays in maintenance alongside 4.x.",
-	},
-];
-
-const RELEASE_COLUMNS = [
-	"Release",
-	"Status",
-	"Stable since",
-	"Upgrade guide",
-] as const;
-
-function StatusPill({ status }: { status: ReleaseRow["status"] }) {
-	return (
-		<span className="inline-flex items-center gap-2 text-sm font-medium whitespace-nowrap text-zinc-900 dark:text-white">
-			<span
-				aria-hidden="true"
-				className={`h-2 w-2 rounded-full ${
-					status.tone === "active"
-						? "bg-[#22c55e]"
-						: "border border-zinc-500 bg-transparent"
-				}`}
-			/>
-			{status.label}
-		</span>
-	);
-}
-
-const SUPPORT_OPTIONS: {
-	icon: Parameters<typeof Icon>[0]["name"];
-	title: string;
-	body: string[];
-}[] = [
-	{
-		icon: "file-search",
-		title: "Talk through adoption",
-		body: ["Bring us your technical questions and plans for using Effect."],
-	},
-	{
-		icon: "life-buoy",
-		title: "Establish a support relationship",
-		body: [
-			"A support agreement with a mutual NDA, service levels, and escalation. Private channels are arranged separately.",
-		],
-	},
-	{
-		icon: "graduation-cap",
-		title: "Get hands-on help",
-		body: [
-			"Implementation, consulting, or training through an adoption partner like Ziverge.",
-		],
-	},
-];
-
-const SECURITY_LINKS: {
-	icon: Parameters<typeof Icon>[0]["name"];
-	title: string;
-	body: string;
-	/** Omitted until the destination is confirmed. */
-	href?: string;
-}[] = [
-	{
-		icon: "folder-git",
-		title: "Source and license",
-		body: "Developed in public, MIT licensed.",
-		href: "https://github.com/Effect-TS/effect",
-	},
-	{
-		icon: "shield-check",
-		title: "Security reporting and advisories",
-		body: "Private reports, public advisories.",
-		href: "https://github.com/Effect-TS/effect/security",
-	},
-	{
-		icon: "chart-line",
-		title: "npm package",
-		body: "Versions, release history, and weekly downloads.",
-		href: "https://www.npmjs.com/package/effect",
-	},
-];
 
 const PROPOSAL_TEMPLATE = `# Proposal to adopt Effect
 
@@ -667,480 +174,178 @@ Adoption costs, open questions, how we'd change course.
 ## Recommendation
 Next step, owner, and review date.`;
 
-const FAQS = [
+const questions = [
 	{
-		question: "Can we try Effect in part of an existing application?",
+		question: "How do we plan a pilot?",
 		answer: (
-			<p>
-				Yes. Start with a bounded use case and assess how it fits your existing
-				code, team, and delivery process.
-			</p>
+			<>
+				Pick one service and agree on a failure case to test, who owns it, and
+				what would justify a wider rollout.{" "}
+				<a
+					download="effect-adoption.md"
+					href={`data:text/markdown;charset=utf-8,${encodeURIComponent(PROPOSAL_TEMPLATE)}`}
+				>
+					Download the proposal template
+				</a>
+				.
+			</>
 		),
 	},
 	{
-		question: "What support can our company arrange?",
+		question: "Can we arrange an NDA or an SLA?",
+		answer:
+			"Yes. Share your procurement requirements with Effectful. We can discuss a mutual NDA, support hours, response times, and escalation before you sign.",
+	},
+	{
+		question: "Can our engineers get private support?",
+		answer:
+			"Ask about a dedicated Slack or Discord channel. We’ll agree on who has access and how to escalate urgent issues as part of your support plan.",
+	},
+	{
+		question: "How do we plan for upgrades?",
 		answer: (
-			<p>
-				Contact us to discuss your needs. We can talk through company support,
-				private communication, and introductions to adoption partners. Any
-				service levels and coverage are defined in an agreement.
-			</p>
+			<>
+				Check the{" "}
+				<a href="https://github.com/Effect-TS/effect/releases">release notes</a>{" "}
+				for changes to the modules you use. Unstable and experimental APIs can
+				change in minor or patch releases.
+			</>
 		),
 	},
 	{
-		question: "Where can individual developers ask questions?",
+		question: "How do we review security and licensing?",
 		answer: (
-			<p>
-				Join our <Link href={DISCORD_URL}>public Discord</Link>. It is open to
-				everyone, including engineers using Effect at work.
-			</p>
+			<>
+				The maintainers publish the{" "}
+				<a href="https://github.com/Effect-TS/effect">source and MIT license</a>{" "}
+				on GitHub. Review <a href={security}>security advisories</a> there or
+				report a vulnerability privately.
+			</>
 		),
 	},
 ];
 
-/* ------------------------------------------------------------------ */
-/* Page                                                                */
-/* ------------------------------------------------------------------ */
+function SupportPolicy() {
+	return (
+		<section
+			className="ef-enterprise-row"
+			id="releases"
+			aria-labelledby="support-title"
+		>
+			<div className="ef-width">
+				<header>
+					<div className="ef-label">Long-term support</div>
+					<h2 id="support-title">Plan your rollout</h2>
+					<p>
+						Effect 4.x receives bug fixes and security updates until at least
+						September 2029.
+					</p>
+					<a className="ef-enterprise-link" href={releases}>
+						Read the support policy{" "}
+						<ArrowUpRight size={16} aria-hidden="true" />
+					</a>
+				</header>
+				<div id="faq" className="ef-questions">
+					{questions.map(({ question, answer }) => (
+						<details key={question} name="enterprise">
+							<summary>
+								{question}
+								<Plus size={18} strokeWidth={1.6} aria-hidden="true" />
+							</summary>
+							<p>{answer}</p>
+						</details>
+					))}
+				</div>
+			</div>
+		</section>
+	);
+}
+
+function Contact() {
+	const [draft, setDraft] = useState("");
+	return (
+		<section
+			className="ef-enterprise-row"
+			id="contact"
+			aria-labelledby="contact-title"
+		>
+			<div className="ef-width">
+				<header>
+					<div className="ef-label">Contact Effectful</div>
+					<h2 id="contact-title">Talk to the team</h2>
+					<p>
+						Tell us what you’re building and where you’d like help. We’ll
+						connect you with the right people.
+					</p>
+					<a className="ef-enterprise-link" href={`mailto:${email}`}>
+						{email} <ArrowUpRight size={16} aria-hidden="true" />
+					</a>
+				</header>
+				<form
+					action={`mailto:${email}`}
+					method="post"
+					encType="text/plain"
+					aria-labelledby="contact-title"
+					onChange={() => setDraft("")}
+					onSubmit={(event) => {
+						event.preventDefault();
+						const fields = new FormData(event.currentTarget);
+						const company = String(fields.get("company")).trim();
+						const message = String(fields.get("message")).trim();
+						const subject = company
+							? `Effect for ${company}`
+							: "Effect enterprise inquiry";
+						const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+						setDraft(href);
+						window.location.href = href;
+					}}
+				>
+					<label>
+						Company
+						<input
+							type="text"
+							name="company"
+							autoComplete="organization"
+							maxLength={100}
+							required
+						/>
+					</label>
+					<label>
+						How can we help?
+						<textarea name="message" rows={3} maxLength={1000} required />
+					</label>
+					<Button type="submit" variant="primary">
+						Continue in email <ArrowUpRight size={16} aria-hidden="true" />
+					</Button>
+					{draft && (
+						<output>
+							Send the draft in your email app. If it didn’t open, email us
+							directly at <a href={draft}>{email}</a>.
+						</output>
+					)}
+				</form>
+			</div>
+		</section>
+	);
+}
 
 export function EnterprisePage() {
-	const [templateCopied, setTemplateCopied] = useState(false);
-
 	return (
 		<MarketingPage path="/enterprise">
 			<PageIntro
 				label="Enterprise"
-				title="Effect for enterprise"
-				description="Evaluate Effect with your team, plan for production, and get support from the engineers behind it."
-				art="structure"
+				title="Build on Effect with the team behind it."
+				description="Plan your first rollout, train your engineers, and get support for the services you run in production."
+				visual={<EnterpriseMark />}
 			>
-				<Action href={"mailto:" + CONTACT_EMAIL}>Talk to the team</Action>
-				<Action secondary href="#releases">
-					Release policy
-				</Action>
+				<Action href="#contact">Talk to the team</Action>
+				<a className="ef-enterprise-link" href="#releases">
+					Long-term support <ArrowDown size={15} aria-hidden="true" />
+				</a>
 			</PageIntro>
-			<SectionLinks>
-				{SECTIONS.map((q) => (
-					<a key={q.href} href={q.href}>
-						{q.label}
-					</a>
-				))}
-			</SectionLinks>
-			{/* At a glance */}
-			<section className="border-t border-zinc-200 dark:border-zinc-800">
-				<div className="mx-auto w-full max-w-[73.75rem] px-4">
-					<dl className="grid grid-cols-2 gap-px bg-zinc-200 lg:grid-cols-4 dark:bg-zinc-800">
-						{FACTS.map((fact) => (
-							<div
-								key={fact.label}
-								className="flex flex-col gap-1 bg-zinc-50 px-6 py-6 dark:bg-zinc-950"
-							>
-								<dt className={text.micro}>{fact.label}</dt>
-								<dd className="text-lg font-semibold text-zinc-900 dark:text-white">
-									{fact.value}
-								</dd>
-							</div>
-						))}
-					</dl>
-				</div>
-			</section>
-
-			{/* 1. Release management — practices, then the release lines (paired with the changelog) */}
-			<Section
-				id="releases"
-				eyebrow="Release management"
-				title="Plan your adoption and upgrades"
-				subtitle="How Effect versions, supports, and ships releases."
-			>
-				<ul className="grid grid-cols-1 gap-px border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4 dark:border-zinc-800 dark:bg-zinc-800">
-					{RELEASE_PRACTICES.map((item) => (
-						<li
-							key={item.title}
-							className="flex flex-col bg-zinc-50 px-6 py-5 dark:bg-zinc-950"
-						>
-							<span className="flex items-center gap-3">
-								<Icon
-									name={item.icon}
-									className="shrink-0 text-xl text-zinc-500 dark:text-zinc-400"
-								/>
-								<span className={text.smallHeading}>{item.title}</span>
-							</span>
-							<p className={`${text.cardBody} mt-2 text-pretty`}>{item.body}</p>
-						</li>
-					))}
-				</ul>
-
-				{/* Release lines, captioned like the other tables, with the changelog alongside */}
-				<div className={`${groupBar} mt-16`}>
-					<h3 className={groupLabel}>Release lines</h3>
-					<Link
-						href="https://github.com/Effect-TS/effect/releases"
-						variant="subtle"
-						className={subtleLink}
-					>
-						Changelog
-						<Icon name="arrow-up-right" className="text-xs" />
-					</Link>
-				</div>
-
-				{/* Desktop table */}
-				<div className="hidden overflow-x-auto border border-t-0 border-zinc-200 md:block dark:border-zinc-800">
-					<table className="w-full text-left text-sm">
-						<thead className="bg-zinc-100 dark:bg-zinc-900">
-							<tr>
-								{RELEASE_COLUMNS.map((col) => (
-									<th
-										key={col}
-										scope="col"
-										className="px-4 py-3 align-bottom font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
-									>
-										{col}
-									</th>
-								))}
-							</tr>
-						</thead>
-						<tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
-							{RELEASES.map((row) => (
-								<tr key={row.line} className="align-middle">
-									<th
-										scope="row"
-										className="px-4 py-4 font-mono text-base font-semibold text-zinc-900 dark:text-white"
-									>
-										{row.line}
-									</th>
-									<td className="px-4 py-4">
-										<StatusPill status={row.status} />
-									</td>
-									<td className="px-4 py-4 text-zinc-900 dark:text-zinc-200">
-										{row.stable}
-									</td>
-									<td className="px-4 py-4">
-										<Link
-											href={row.upgrade.href}
-											variant="subtle"
-											className={`${subtleLink} whitespace-nowrap`}
-										>
-											{row.upgrade.label}
-											<Icon name="arrow-up-right" className="text-xs" />
-										</Link>
-									</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-
-				{/* Mobile: one card per release line */}
-				<div className="space-y-px border border-t-0 border-zinc-200 bg-zinc-200 md:hidden dark:border-zinc-800 dark:bg-zinc-800">
-					{RELEASES.map((row) => (
-						<dl
-							key={row.line}
-							className="divide-y divide-zinc-200 bg-zinc-50 dark:divide-zinc-800 dark:bg-zinc-950"
-						>
-							<div className="flex items-center justify-between px-4 py-3">
-								<dt className="font-mono text-base font-semibold text-zinc-900 dark:text-white">
-									{row.line}
-								</dt>
-								<dd>
-									<StatusPill status={row.status} />
-								</dd>
-							</div>
-							{([["Stable since", row.stable]] as const).map(
-								([label, value]) => (
-									<div
-										key={label}
-										className="flex items-center justify-between gap-4 px-4 py-3 text-sm"
-									>
-										<dt className={text.micro}>{label}</dt>
-										<dd className="text-right text-zinc-900 dark:text-zinc-200">
-											{value}
-										</dd>
-									</div>
-								),
-							)}
-							<div className="px-4 py-3">
-								<Link
-									href={row.upgrade.href}
-									variant="subtle"
-									className={subtleLink}
-								>
-									{row.upgrade.label}
-									<Icon name="arrow-up-right" className="text-xs" />
-								</Link>
-							</div>
-						</dl>
-					))}
-				</div>
-
-				<p className={`${text.micro} mt-3 text-right`}>
-					Last updated · {POLICY_UPDATED}
-				</p>
-			</Section>
-
-			{/* Real world: a customer-story bento, then ecosystem projects */}
-			<Section
-				id="production"
-				eyebrow="Adoption"
-				title="Effect in the real world"
-				subtitle="See where teams use Effect and the problems they are solving."
-			>
-				{/* Header bar attached to the grid it labels, like a table head */}
-				<div className={groupBar}>
-					<h3 className={groupLabel}>In production</h3>
-					<Link
-						href="https://www.youtube.com/playlist?list=PLDf3uQLaK2lbPLQT6I6xkiV_W3NxnPXRE"
-						variant="subtle"
-						className={subtleLink}
-					>
-						More stories
-						<Icon name="arrow-up-right" className="text-xs" />
-					</Link>
-				</div>
-				<ul className="grid grid-cols-1 gap-px border border-t-0 border-zinc-200 bg-zinc-200 md:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-800">
-					{PRODUCTION.map((story) => (
-						<li key={story.company}>
-							<StoryCard story={story} />
-						</li>
-					))}
-				</ul>
-
-				{/* Continues straight on from the In production table; its top edge is that table's bottom line */}
-				<div id="ecosystem" className={`${groupBar} scroll-mt-24 border-t-0`}>
-					<h3 className={groupLabel}>Ecosystem projects</h3>
-				</div>
-				<div className="grid grid-cols-1 gap-px border border-t-0 border-zinc-200 bg-zinc-200 lg:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-800">
-					{ECOSYSTEM.map((project) => (
-						<ProjectCard key={project.name} project={project} />
-					))}
-				</div>
-			</Section>
-
-			{/* 2. Support */}
-			<Section
-				id="support"
-				eyebrow="Support"
-				title="Support for your company"
-				action={
-					<Button
-						href={`mailto:${CONTACT_EMAIL}?subject=Effect%20for%20enterprise`}
-						variant="secondary"
-					>
-						Talk to the Effect team
-					</Button>
-				}
-			>
-				<ul className="grid grid-cols-1 gap-px border border-zinc-200 bg-zinc-200 lg:grid-cols-3 dark:border-zinc-800 dark:bg-zinc-800">
-					{SUPPORT_OPTIONS.map((o) => (
-						<li
-							key={o.title}
-							className="flex flex-col bg-zinc-50 p-6 md:p-8 dark:bg-zinc-950"
-						>
-							<Icon
-								name={o.icon}
-								className="text-2xl text-zinc-500 dark:text-zinc-400"
-							/>
-							<h3 className={`${text.cardTitle} mt-6`}>{o.title}</h3>
-							{o.body.map((para) => (
-								<p key={para} className={`${text.cardBody} mt-3`}>
-									{para}
-								</p>
-							))}
-						</li>
-					))}
-				</ul>
-
-				<div className="mt-16">
-					<SupportFlow />
-				</div>
-			</Section>
-
-			{/* 3. Security */}
-			<Section
-				id="security"
-				eyebrow="Security"
-				title="Security and stewardship"
-				subtitle="Open source, maintained by the Effect team at Effectful Technologies."
-			>
-				<ul className="grid grid-cols-1 gap-px border border-zinc-200 bg-zinc-200 md:grid-cols-3 dark:border-zinc-800 dark:bg-zinc-800">
-					{SECURITY_LINKS.map((l) => {
-						const content = (
-							<>
-								<Icon
-									name={l.icon}
-									className="mt-0.5 shrink-0 text-xl text-zinc-500 dark:text-zinc-400"
-								/>
-								<span className="flex min-w-0 flex-1 flex-col">
-									<span className={text.smallHeading}>{l.title}</span>
-									<span className={`${text.cardBody} text-pretty`}>
-										{l.body}
-									</span>
-								</span>
-								{l.href ? (
-									<Icon
-										name="arrow-up-right"
-										className="mt-0.5 shrink-0 text-lg text-zinc-400 transition-colors group-hover:text-zinc-900 dark:group-hover:text-white"
-									/>
-								) : (
-									<Tbd>URL</Tbd>
-								)}
-							</>
-						);
-						const tile = "flex h-full items-start gap-3 px-6 py-5 md:px-8";
-						return (
-							<li key={l.title} className="bg-zinc-50 dark:bg-zinc-950">
-								{l.href ? (
-									<a
-										href={l.href}
-										target="_blank"
-										rel="noopener noreferrer"
-										className={`group ${tile} transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900/80`}
-									>
-										{content}
-									</a>
-								) : (
-									<div className={tile}>{content}</div>
-								)}
-							</li>
-						);
-					})}
-				</ul>
-			</Section>
-
-			{/* 4. Adoption guide — one band until the full guide has its own page */}
-			<Section
-				id="adoption-guide"
-				eyebrow="Adoption guide"
-				title="Bring Effect to your team"
-				subtitle="Preparing an internal proposal? Start with our template."
-			>
-				<div className="flex flex-col gap-6 border border-zinc-200 bg-white p-6 md:flex-row md:items-center md:justify-between md:p-8 dark:border-zinc-800 dark:bg-zinc-950">
-					<div className="flex items-start gap-4">
-						<Icon
-							name="file-text"
-							className="mt-0.5 shrink-0 text-2xl text-zinc-500 dark:text-zinc-400"
-						/>
-						<div>
-							<h3 className={text.cardTitle}>Proposal template</h3>
-							<p className={`${text.cardBody} max-w-xl`}>
-								Problem, pilot, maintenance plan, security, and tradeoffs. Ready
-								to adapt for your architecture review.
-							</p>
-						</div>
-					</div>
-					{/* TODO: add "Read the adoption guide" once the guide page exists */}
-					<Button
-						variant="primary"
-						className="shrink-0 self-start md:self-auto"
-						onClick={async () => {
-							try {
-								await navigator.clipboard.writeText(PROPOSAL_TEMPLATE);
-								setTemplateCopied(true);
-								setTimeout(() => setTemplateCopied(false), 1500);
-							} catch {
-								// noop
-							}
-						}}
-					>
-						<Icon
-							name={templateCopied ? "circle-check" : "clipboard-list"}
-							className="text-base"
-						/>
-						{templateCopied ? "Copied" : "Copy proposal template"}
-					</Button>
-				</div>
-			</Section>
-
-			{/* 5. FAQ — the homepage FAQ section with enterprise questions */}
-			<FAQSection
-				id="faq"
-				className="scroll-mt-16 border-t border-zinc-200 dark:border-zinc-800"
-				title="Adopting Effect"
-				subtitle="Something we haven't covered? Ask us directly."
-				cta={
-					<Button
-						href="#contact"
-						variant="secondary"
-						size="md"
-						className="mt-6"
-					>
-						Talk to the Effect team
-					</Button>
-				}
-				items={FAQS}
-			/>
-
-			{/* 6. Contact — the company action lives in the header; routes below */}
-			<Section
-				id="contact"
-				eyebrow="Get in touch"
-				title="Find the right next step"
-				subtitle="Evaluating Effect for your company or already running it in production?"
-				actionPlacement="below"
-				action={
-					<Button
-						href={`mailto:${CONTACT_EMAIL}?subject=Effect%20for%20enterprise`}
-						variant="primary"
-					>
-						Email the Effect team
-					</Button>
-				}
-			>
-				<div className="grid grid-cols-1 gap-px border border-zinc-200 bg-zinc-200 md:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-800">
-					{/* Community */}
-					<div className="flex flex-col bg-zinc-50 p-6 md:p-8 dark:bg-zinc-950">
-						<h3 className={text.cardTitle}>Join the community</h3>
-						<p className={`${text.cardBody} text-pretty`}>
-							Everyone is welcome.
-						</p>
-						<div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-x-8">
-							<Link href={DISCORD_URL} variant="subtle" className={routeLink}>
-								<i
-									aria-hidden="true"
-									className={`ri-discord-line ${routeIcon}`}
-								/>
-								Public Discord
-								<Icon name="arrow-up-right" className="text-xs" />
-							</Link>
-							<Link href={COMMUNITY_HUB} variant="subtle" className={routeLink}>
-								<Icon name="map-pin" className={routeIcon} />
-								Community Hub
-								<Icon name="arrow-right" className="text-xs" />
-							</Link>
-						</div>
-					</div>
-
-					{/* Hiring and sponsorship */}
-					<div className="flex flex-col bg-zinc-50 p-6 md:p-8 dark:bg-zinc-950">
-						<h3 className={text.cardTitle}>Work with Effect</h3>
-						<p className={`${text.cardBody} text-pretty`}>
-							For companies hiring or sponsoring.
-						</p>
-						<div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-x-8">
-							<Link
-								href={getAssetPath("/effect-jobs")}
-								variant="subtle"
-								className={routeLink}
-							>
-								<Briefcase
-									aria-hidden="true"
-									strokeWidth={1.75}
-									className={`h-4 w-4 ${routeIcon}`}
-								/>
-								Find engineers
-								<Icon name="arrow-right" className="text-xs" />
-							</Link>
-							<Link
-								href={`mailto:${CONTACT_EMAIL}?subject=Sponsorship`}
-								variant="subtle"
-								className={routeLink}
-							>
-								<Icon name="heart-handshake" className={routeIcon} />
-								Sponsorship
-								<Icon name="arrow-right" className="text-xs" />
-							</Link>
-						</div>
-					</div>
-				</div>
-			</Section>
+			<Services />
+			<SupportPolicy />
+			<Contact />
 		</MarketingPage>
 	);
 }
