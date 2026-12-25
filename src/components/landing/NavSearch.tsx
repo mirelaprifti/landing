@@ -46,11 +46,12 @@ export function NavSearch({
 	const results = searching
 		? [...destinations, ...(index ?? [])]
 				.filter((item) => !docs || item.section !== "Blog")
-				.filter(({ label, section }) =>
-					terms.every((word) =>
-						`${label} ${section}`.toLowerCase().includes(word),
-					),
-				)
+				.filter((item) => {
+					const keywords = "keywords" in item ? item.keywords : "";
+					const text =
+						`${item.label} ${item.section} ${keywords ?? ""}`.toLowerCase();
+					return terms.every((word) => text.includes(word));
+				})
 				.sort(
 					(a, b) =>
 						Number(b.label.toLowerCase().startsWith(term)) -

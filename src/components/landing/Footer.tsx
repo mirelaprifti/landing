@@ -1,5 +1,6 @@
 import { Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
+import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 
 interface FooterProps {
@@ -51,6 +52,7 @@ const groups: FooterGroup[] = [
 			{ label: "Effect Days", href: "/effect-days" },
 			{ label: "Effect Jobs", href: "/effect-jobs" },
 			{ label: "Merch", href: "/merch" },
+			sponsorEffect,
 		],
 	},
 	{

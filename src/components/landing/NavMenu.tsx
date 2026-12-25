@@ -1,13 +1,20 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 
-export type Destination = { label: string; href: string; match?: string };
+export type Destination = {
+	label: string;
+	href: string;
+	match?: string;
+	keywords?: string;
+};
 
 export const primary: Destination[] = [
 	{ label: "Docs", href: "/docs/onboarding", match: "/docs" },
 	{ label: "Playground", href: "/play" },
 	{ label: "Blog", href: "/blog" },
+	{ label: "Enterprise", href: "/enterprise" },
 ];
 
 export const groups: { label: string; links: Destination[] }[] = [
@@ -34,6 +41,7 @@ export const groups: { label: string; links: Destination[] }[] = [
 			{ label: "Effect Days", href: "/effect-days" },
 			{ label: "Jobs", href: "/effect-jobs" },
 			{ label: "Merch", href: "/merch" },
+			sponsorEffect,
 		],
 	},
 ];

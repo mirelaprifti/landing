@@ -81,7 +81,34 @@
   color: var(--secondary);
   font: 400 12px/1.6 "JetBrains Mono", monospace;
 }
+.ef-production-enterprise {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 7px;
+  margin-top: var(--content-gap);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.ef-production-enterprise span { color: var(--secondary); }
+.ef-production-enterprise a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 520;
+  padding-block: 6px;
+}
+.ef-production-enterprise a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) {
+  .ef-production-enterprise {
+    max-width: 460px;
+    margin-inline: auto;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+    justify-content: start;
+  }
   .ef-production ul { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
   .ef-production li + li { border-left: none; border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 22px; }
   .ef-talk {
