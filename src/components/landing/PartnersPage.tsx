@@ -12,6 +12,7 @@ import {
 	PARTNERS,
 	type PartnerListing,
 	type PartnershipType,
+	sponsorEffect,
 } from "../../data/partners";
 import { getAssetPath } from "../../utils/assetPath";
 
@@ -36,6 +37,10 @@ const PARTNERS_EMAIL = "contact@effectful.co";
 const inquiry = (subject: string) =>
 	`mailto:${PARTNERS_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
+const sponsorInquiry = `${inquiry("Company sponsorship of Effect")}&body=${encodeURIComponent(
+	"Hi Effect team,\n\nOur company is interested in sponsoring Effect’s open-source development. Could you share the sponsorship options and next steps?",
+)}`;
+
 /** One entry per section, in page order. */
 const PROGRAMS: {
 	id: PartnershipType;
@@ -49,11 +54,11 @@ const PROGRAMS: {
 	{
 		id: "sponsorship",
 		eyebrow: "Sponsorship",
-		title: "Sponsorship partners",
+		title: sponsorEffect.label,
 		subtitle:
-			"Companies that run Effect in production and fund its open-source development.",
+			"Your company can help fund the work behind each Effect release, including bug fixes, developer tools, and documentation.",
 		pitch:
-			"Fund the open-source work your production systems depend on. Your logo sits on this page and in the release notes.",
+			"Fund open-source development and discuss how we can recognize your company.",
 		icon: "heart-handshake",
 	},
 	{
@@ -149,7 +154,7 @@ function Section({
 					</div>
 					{action && <div className="shrink-0">{action}</div>}
 				</div>
-				<div className="mt-8">{children}</div>
+				{children && <div className="mt-8">{children}</div>}
 			</div>
 		</section>
 	);
@@ -191,16 +196,15 @@ function OpenSlot({ label, href }: { label: string; href: string }) {
 
 /** Sponsors: a pure logo wall — the point is recognition at a glance. */
 function LogoWall({ listings }: { listings: typeof LISTINGS }) {
-	const slots = Math.max(0, 3 - listings.length);
 	return (
-		<ul className="grid grid-cols-1 gap-px border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3 dark:border-zinc-800 dark:bg-zinc-800">
+		<ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4">
 			{listings.map((l) => (
 				<li key={l.id}>
 					<a
 						href={l.href}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="group relative flex h-40 items-center justify-center bg-zinc-50 p-8 transition-colors hover:bg-zinc-100 dark:bg-zinc-950 dark:hover:bg-zinc-900/80"
+						className="ef-panel group relative flex h-32 items-center justify-center p-8"
 					>
 						<PartnerLogo listing={l} className="h-10 max-w-[70%]" />
 						<Icon
@@ -208,15 +212,6 @@ function LogoWall({ listings }: { listings: typeof LISTINGS }) {
 							className="absolute top-4 right-4 text-lg text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100"
 						/>
 					</a>
-				</li>
-			))}
-			{Array.from({ length: slots }, (_, i) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: static placeholders
-				<li key={i}>
-					<OpenSlot
-						label="Your logo here"
-						href={inquiry("Partnership: Sponsorship")}
-					/>
 				</li>
 			))}
 		</ul>
@@ -321,16 +316,30 @@ export function PartnersPage() {
 			</SectionLinks>
 			{PROGRAMS.map((program) => {
 				const listings = listingsFor(program.id);
+				const isSponsor = program.id === "sponsorship";
 				return (
 					<Section
 						key={program.id}
 						id={program.id}
-						eyebrow={program.eyebrow}
+						eyebrow={isSponsor ? "Open source" : program.eyebrow}
 						title={program.title}
 						subtitle={program.subtitle}
+						action={
+							isSponsor && (
+								<div className="flex flex-col items-start gap-2 md:items-center">
+									<Button href={sponsorInquiry} variant="primary">
+										Discuss sponsorship
+										<Icon name="arrow-up-right" aria-hidden="true" />
+									</Button>
+									<span className="select-all text-sm text-[var(--secondary)]">
+										{PARTNERS_EMAIL}
+									</span>
+								</div>
+							)
+						}
 					>
-						{program.id === "sponsorship" ? (
-							<LogoWall listings={listings} />
+						{isSponsor ? (
+							listings.length > 0 && <LogoWall listings={listings} />
 						) : (
 							<PartnerGrid listings={listings} program={program} />
 						)}
@@ -367,12 +376,19 @@ export function PartnersPage() {
 							<h3 className={`${text.cardTitle} mt-6`}>{p.eyebrow}</h3>
 							<p className={`${text.cardBody} flex-1 text-pretty`}>{p.pitch}</p>
 							<Link
-								href={inquiry(`Partnership: ${p.eyebrow}`)}
+								href={
+									p.id === "sponsorship"
+										? sponsorInquiry
+										: inquiry(`Partnership: ${p.eyebrow}`)
+								}
 								variant="subtle"
 								className={`${subtleLink} mt-6 text-sm`}
 							>
-								Apply
-								<Icon name="arrow-right" className="text-xs" />
+								{p.id === "sponsorship" ? "Discuss sponsorship" : "Apply"}
+								<Icon
+									name={p.id === "sponsorship" ? "arrow-up-right" : "arrow-right"}
+									className="text-xs"
+								/>
 							</Link>
 						</li>
 					))}

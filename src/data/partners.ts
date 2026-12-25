@@ -48,6 +48,11 @@ export interface PartnerCTA {
 	href: string;
 }
 
+export const sponsorEffect = {
+	label: "Sponsor Effect",
+	href: "/partners#sponsorship",
+};
+
 /** The kinds of partnership listed on /partners, in page order. */
 export type PartnershipType =
 	| "sponsorship"
