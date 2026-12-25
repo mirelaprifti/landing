@@ -48,6 +48,12 @@ export interface PartnerCTA {
 	href: string;
 }
 
+export const sponsorEffect = {
+	label: "Sponsor Effect",
+	href: "/partners#sponsorship",
+	keywords: "company corporate sponsorship open source funding",
+};
+
 /** The kinds of partnership listed on /partners, in page order. */
 export type PartnershipType =
 	| "sponsorship"

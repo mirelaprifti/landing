@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 import { Action, MarketingPage, PageIntro } from "./MarketingPage";
 import "./enterprise.css";
@@ -141,6 +142,17 @@ function Services() {
 					concurrency, and dependency injection.
 				</p>
 			</article>
+			<div className="col-span-full flex flex-wrap items-baseline justify-center gap-x-2 text-center text-[15px]">
+				<span className="text-[var(--secondary)]">
+					Want to support open-source development?
+				</span>
+				<a
+					className="ef-enterprise-link py-2"
+					href={getAssetPath(sponsorEffect.href)}
+				>
+					{sponsorEffect.label} <ArrowRight size={15} aria-hidden="true" />
+				</a>
+			</div>
 		</section>
 	);
 }
