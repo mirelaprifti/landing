@@ -75,7 +75,7 @@ export function PackageConsolidationSection() {
 								return (
 									<motion.div
 										key={pkg}
-										className="flex items-center gap-3 rounded-md px-4 py-2.5"
+										className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md px-4 py-2.5"
 										style={{
 											borderWidth: 1,
 											borderColor: showV4 ? "transparent" : `${color}25`,

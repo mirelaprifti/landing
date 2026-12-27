@@ -1,5 +1,6 @@
-import { MarketingPage, PageIntro, SectionLinks } from "./MarketingPage";
+import { MarketingPage, PageIntro } from "./MarketingPage";
 import { getAssetPath } from "../../utils/assetPath";
+import "./myths.css";
 
 type Visual =
 	| {
@@ -457,6 +458,8 @@ function VisualBlock({ visual }: { visual: Visual }) {
 	return null;
 }
 
+const mythTilts = [-1.6, 1.8, -1.2, 1.5, -1.8, 1.2, -1.5];
+
 export function MythsPage() {
 	return (
 		<MarketingPage path="/myths">
@@ -465,14 +468,26 @@ export function MythsPage() {
 				title="Myths about Effect"
 				description="What does it cost to adopt Effect? A closer look at the learning curve, bundle size, and runtime overhead."
 				art="orbit"
-			></PageIntro>
-			<SectionLinks>
-				{MYTHS.map((m) => (
-					<a key={m.id} href={"#" + m.id}>
-						{m.short}
-					</a>
-				))}
-			</SectionLinks>
+			/>
+			<nav className="ef-myth-index" aria-label="Myths on this page">
+				<ol className="ef-width">
+					{MYTHS.map((myth, i) => (
+						<li
+							key={myth.id}
+							style={{
+								rotate: `${mythTilts[i % mythTilts.length]}deg`,
+								// Drop the bottom row first so labels never fall through a settled link.
+								animationDelay: `${(MYTHS.length - 1 - i) * 75}ms`,
+							}}
+						>
+							<a href={`#${myth.id}`}>
+								<span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+								{myth.short}
+							</a>
+						</li>
+					))}
+				</ol>
+			</nav>
 			{/* Myth sections — alternating layout */}
 			{MYTHS.map((m, idx) => {
 				// Per-myth overrides for image placement (idx 4 = myth 5, etc.)
