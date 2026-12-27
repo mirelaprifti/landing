@@ -1,5 +1,6 @@
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { type RefObject, useEffect, useState } from "react";
+import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 import { groups, primary } from "./NavMenu";
 
@@ -18,6 +19,8 @@ const pages = [
 	),
 	{ label: "Effect in production", href: "/#in-production", section: "Effect" },
 	{ label: "Effect & AI", href: "/#ai-title", section: "Effect" },
+	{ label: "What’s new", href: "/#whats-new", section: "Effect" },
+	{ ...sponsorEffect, section: "Community" },
 	{ label: "FAQ", href: "/#faq", section: "Effect" },
 ];
 
@@ -46,11 +49,12 @@ export function NavSearch({
 	const results = searching
 		? [...destinations, ...(index ?? [])]
 				.filter((item) => !docs || item.section !== "Blog")
-				.filter(({ label, section }) =>
-					terms.every((word) =>
-						`${label} ${section}`.toLowerCase().includes(word),
-					),
-				)
+				.filter((item) => {
+					const keywords = "keywords" in item ? item.keywords : "";
+					const text =
+						`${item.label} ${item.section} ${keywords ?? ""}`.toLowerCase();
+					return terms.every((word) => text.includes(word));
+				})
 				.sort(
 					(a, b) =>
 						Number(b.label.toLowerCase().startsWith(term)) -

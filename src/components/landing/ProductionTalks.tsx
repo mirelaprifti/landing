@@ -1,4 +1,4 @@
-import { Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { getAssetPath } from "@/utils/assetPath";
 import { VideoButton } from "./VideoButton";
 import "./production-talks.css";
@@ -76,6 +76,12 @@ export function ProductionTalks() {
           </li>
         ))}
       </ul>
+      <p className="ef-production-enterprise">
+        <span>Considering Effect for your organization?</span>
+        <a href={getAssetPath("/enterprise")}>
+          Explore enterprise support <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </p>
     </section>
   );
 }

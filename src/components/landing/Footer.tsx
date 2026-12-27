@@ -1,5 +1,6 @@
 import { Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
+import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 
 interface FooterProps {
@@ -51,6 +52,7 @@ const groups: FooterGroup[] = [
 			{ label: "Effect Days", href: "/effect-days" },
 			{ label: "Effect Jobs", href: "/effect-jobs" },
 			{ label: "Merch", href: "/merch" },
+			sponsorEffect,
 		],
 	},
 	{
@@ -59,11 +61,7 @@ const groups: FooterGroup[] = [
 			{ label: "What’s new", href: "/#whats-new" },
 			{ label: "Blog", href: "/blog" },
 			{ label: "Myths about Effect", href: "/myths" },
-			{
-				label: "Partners",
-				href: "/partners",
-				match: ["/partners", "/adoption-partners"],
-			},
+			{ label: "Adoption partner", href: "/adoption-partners/ziverge" },
 			{ label: "Logo guidelines", href: "/brand-assets" },
 		],
 	},

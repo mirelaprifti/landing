@@ -2,19 +2,24 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { getAssetPath } from "@/utils/assetPath";
 
-export type Destination = { label: string; href: string; match?: string };
+export type Destination = {
+	label: string;
+	href: string;
+	match?: string;
+	keywords?: string;
+};
 
 export const primary: Destination[] = [
 	{ label: "Docs", href: "/docs/onboarding", match: "/docs" },
 	{ label: "Playground", href: "/play" },
 	{ label: "Blog", href: "/blog" },
+	{ label: "Enterprise", href: "/enterprise" },
 ];
 
 export const groups: { label: string; links: Destination[] }[] = [
 	{
 		label: "Resources",
 		links: [
-			{ label: "What’s new", href: "/#whats-new" },
 			{ label: "Module of the Week", href: "/module-of-the-week" },
 			{
 				label: "Workshops",
@@ -23,6 +28,7 @@ export const groups: { label: string; links: Destination[] }[] = [
 			{
 				label: "Adoption partner",
 				href: "/adoption-partners/ziverge",
+				keywords: "Ziverge implementation training",
 				match: "/adoption-partners",
 			},
 		],

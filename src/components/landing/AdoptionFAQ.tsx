@@ -1,44 +1,39 @@
 import { ArrowUpRight, Plus } from "lucide-react";
-import { EffectTypeFigure } from "./EffectTypeFigure";
-
-const releaseNotes = "https://effect.website/blog/releases/effect/40";
+import { useInView } from "motion/react";
+import { Fragment, useRef } from "react";
+import { illustrations, releaseNotes } from "./FAQIllustrations";
+import "./faq-illustrations.css";
 
 const questions = [
   {
     question: "What do I gain over async/await?",
-    initiallyOpen: true,
+    illustration: "types",
     answer: (
-      <>A Promise tells you what a call returns. An Effect also tells you which errors
-        to expect and which services to provide. TypeScript tracks all three as you
-        combine operations.</>
+      <>A <code>Promise&lt;User&gt;</code> tells you what a successful lookup returns.
+        With Effect, TypeScript also tells you that the lookup can fail with{" "}
+        <code>NotFound</code> and needs a <code>Database</code>.</>
     ),
   },
   {
     question: "Can I use Effect without rewriting my app?",
+    illustration: "adoption",
     answer: (
-      <>Yes. Start with one API call. Wrap it in <code>Effect.tryPromise</code>,
-        add a timeout or retry policy, then return a Promise with <code>Effect.runPromise</code>.
-        The rest of your app can keep using <code>await</code>.</>
+      <>Yes. Keep your existing libraries and wrap one API call with{" "}
+        <code>Effect.tryPromise</code>. Add retries, then use <code>Effect.runPromise</code>{" "}
+        so the rest of your app can still <code>await</code> the result.</>
     ),
   },
   {
-    question: "Do I need to know functional programming?",
+    question: "How much do I need to learn to get started?",
+    illustration: "generators",
     answer: (
-      <>No. Start with <code>Effect.gen</code> and write each step in order.
-        Use <code>yield*</code> to get a result while TypeScript tracks the errors
-        and dependencies for you.</>
+      <>If you’re comfortable with async/await, you can start with <code>Effect.gen</code>.
+        Learn the rest as you need it.</>
     ),
   },
   {
-    question: "Can I keep my existing libraries?",
-    answer: (
-      <>Yes. Keep your database client, HTTP library, or model SDK. Wrap the calls
-        where you need typed errors, retries, or tracing. You can swap in a test
-        implementation at that boundary.</>
-    ),
-  },
-  {
-    question: "What’s the impact on bundle size?",
+    question: "How much does Effect add to my bundle?",
+    illustration: "bundle",
     answer: (
       <>In the <a href={releaseNotes}>Effect 4.0 benchmark</a>, a minimal program
         was 7.1 kB minified and gzipped. Your bundler can remove unused code, so
@@ -46,7 +41,8 @@ const questions = [
     ),
   },
   {
-    question: "What about runtime overhead?",
+    question: "Will Effect slow down my app?",
+    illustration: "runtime",
     answer: (
       <>The runtime adds work to manage cancellation, scheduling, and cleanup.
         Measure latency and memory under your usual load. Keep tight loops in
@@ -55,22 +51,28 @@ const questions = [
   },
   {
     question: "How long will Effect be supported?",
+    illustration: "support",
     answer: (
-      <>Effect 4.x gets bug and security fixes until at least September 2029.
-        Our <a href={`${releaseNotes}#long-term-support`}>support policy</a> also
-        guarantees at least one year of bug fixes and two years of security fixes
-        after Effect 5.0 ships.</>
+      <>The <a href={`${releaseNotes}#long-term-support`}>Effect 4.0 announcement</a>{" "}
+        commits to bug and security fixes for 4.x until at least September 2029.
+        After 5.0 ships, 4.x gets at least one year of bug fixes and two years
+        of security fixes.</>
     ),
   },
-  {
-    question: "How do I evaluate Effect with my team?",
-    answer: (
-      <>Pick a production issue your team knows well, like requests that keep
-        running after a timeout. Test the same failure with and without Effect.
-        Compare what gets cancelled, what gets logged, and how much code you maintain.</>
-    ),
-  },
-];
+] as const;
+
+function Illustration({ name }: { name: keyof typeof illustrations }) {
+  const { title, graphic, href, link } = illustrations[name];
+  const figure = useRef<HTMLElement>(null);
+  const hasBeenVisible = useInView(figure, { amount: 0.3, once: true });
+  return (
+    <figure ref={figure} id={`faq-${name}`} className="ef-faq-visual" data-in-view={hasBeenVisible || undefined}>
+      <figcaption>{title}</figcaption>
+      {graphic}
+      <a href={href}>{link} <ArrowUpRight size={15} aria-hidden="true" /></a>
+    </figure>
+  );
+}
 
 export function AdoptionFAQ() {
   return (
@@ -79,15 +81,24 @@ export function AdoptionFAQ() {
         <div className="ef-label">FAQ</div>
         <h2 id="faq-title">Adopting Effect</h2>
       </header>
-      <div className="ef-questions">
-        {questions.map(({ question, answer, initiallyOpen }) => (
-          <details key={question} name="effect-adoption" open={initiallyOpen}>
-            <summary>{question}<Plus size={18} strokeWidth={1.6} aria-hidden="true" /></summary>
-            <p>{answer}</p>
-          </details>
+      {/* Each figure follows its answer in reading order. On desktop they share one grid area. */}
+      <div
+        className="ef-faq-content ef-questions"
+        style={{ gridTemplateRows: `repeat(${questions.length}, auto)` }}
+      >
+        {questions.map(({ question, answer, illustration }) => (
+          <Fragment key={illustration}>
+            <details name="effect-adoption">
+              <summary aria-details={`faq-${illustration}`}>
+                {question}<Plus size={18} strokeWidth={1.6} aria-hidden="true" />
+              </summary>
+              <p>{answer}</p>
+            </details>
+            <Illustration name={illustration} />
+          </Fragment>
         ))}
+        <Illustration name="overview" />
       </div>
-      <EffectTypeFigure />
       <a className="ef-faq-community" href="https://discord.gg/effect-ts">
         Ask on Discord <ArrowUpRight size={16} aria-hidden="true" />
       </a>

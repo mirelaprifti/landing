@@ -12,12 +12,17 @@ import { Navigation } from "./Navigation";
 import { ProductionTalks } from "./ProductionTalks";
 import { WhyEffect } from "./WhyEffect";
 import { DeveloperQuotes } from "./QuotesSection";
+import { Sponsorship } from "./Sponsorship";
 
 function SectionDivider() {
   return <div className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />;
 }
 
-export function LandingPage({ children }: { children?: ReactNode }) {
+interface LandingPageProps {
+  children?: ReactNode;
+}
+
+export function LandingPage({ children }: LandingPageProps) {
   return (
     <div className="relative min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-white">
       {/* Dithered background overlay - subtle texture across entire page (dark mode only) */}
@@ -64,7 +69,9 @@ export function LandingPage({ children }: { children?: ReactNode }) {
         <SectionDivider />
         <ModuleOfTheWeekSection />
         <SectionDivider />
-        <DeveloperQuotes />
+        <DeveloperQuotes>
+          <Sponsorship />
+        </DeveloperQuotes>
         <SectionDivider />
         <AdoptionFAQ />
         <SectionDivider />

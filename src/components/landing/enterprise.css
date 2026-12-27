@@ -1,0 +1,231 @@
+.ef-enterprise-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 15px;
+	font-weight: 500;
+}
+.ef-enterprise-link:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.ef-masthead-actions .ef-enterprise-link {
+	padding-inline: 8px;
+	font-size: 14px;
+}
+@media (min-width: 741px) {
+	body[data-section="enterprise"] .ef-masthead h1 {
+		font-size: clamp(35px, 4.7vw, 55px);
+	}
+}
+body[data-section="enterprise"] .ef-masthead-art .ef-print {
+	mask-image: radial-gradient(ellipse 49% 55%, black 57%, transparent);
+}
+/* Keep the crossing fixed as the two sides of the weave breathe. */
+@media (prefers-reduced-motion: no-preference) {
+	body[data-section="enterprise"] .ef-weave-strand {
+		transform-origin: center;
+		transform-box: view-box;
+		animation: ef-weave 7s ease-in-out infinite alternate;
+	}
+	@keyframes ef-weave {
+		from {
+			transform: scaleY(0.93);
+		}
+		to {
+			transform: scaleY(1.07);
+		}
+	}
+}
+.ef-enterprise-services {
+	display: grid;
+	gap: clamp(16px, 2vw, 24px);
+	padding-block: var(--section-space);
+}
+.ef-enterprise-services article {
+	--service-gap: clamp(22px, 2.2vw, 32px);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--service-gap) calc(var(--service-gap) * 2);
+	padding: var(--service-gap) clamp(22px, 3vw, 38px);
+}
+.ef-enterprise-services header {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: calc(var(--service-gap) * 0.8);
+	border-bottom: 1px solid var(--rule);
+}
+.ef-enterprise-services article > div + div {
+	position: relative;
+}
+.ef-enterprise-services article > div + div::before {
+	content: "";
+	position: absolute;
+	left: calc(-1 * var(--service-gap));
+	inset-block: 2px;
+	width: 1px;
+	background: var(--rule);
+}
+.ef-enterprise-services img {
+	filter: brightness(0);
+	width: auto;
+	height: 36px;
+}
+.dark .ef-enterprise-services img {
+	filter: brightness(0) invert(1);
+}
+.ef-enterprise-services .ef-label {
+	color: var(--secondary);
+	text-align: right;
+	font-size: 11px;
+}
+.ef-enterprise-services h3 {
+	font-size: clamp(18px, 1.65vw, 21px);
+	line-height: 1.35;
+	font-weight: 550;
+}
+.ef-enterprise-services p {
+	margin-top: 8px;
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--secondary);
+}
+.ef-enterprise-row {
+	border-top: 1px solid var(--rule);
+}
+.ef-enterprise-row .ef-width {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: clamp(24px, 6vw, 88px);
+	padding-block: var(--section-space);
+	align-items: start;
+}
+.ef-enterprise-row h2 {
+	margin-top: 10px;
+	font-size: clamp(30px, 3.3vw, 44px);
+	line-height: 1.1;
+}
+.ef-enterprise-row .ef-questions {
+	grid-area: auto;
+}
+.ef-enterprise-row header p {
+	margin-top: 16px;
+	font-size: 17px;
+	line-height: 1.55;
+	letter-spacing: -0.015em;
+	color: var(--secondary);
+	max-width: 40ch;
+}
+.ef-enterprise-releases .ef-width {
+	align-items: center;
+}
+body[data-section] .ef-enterprise-releases h2 {
+	margin-top: 12px;
+	max-width: 25ch;
+	font-size: clamp(23px, 2.25vw, 27px);
+	font-weight: 540;
+	line-height: 1.22;
+	letter-spacing: -0.035em;
+}
+.ef-enterprise-releases time,
+.ef-enterprise-releases strong {
+	white-space: nowrap;
+}
+.ef-enterprise-releases strong {
+	font-weight: 500;
+	color: var(--ef-ink);
+}
+.ef-enterprise-releases header p {
+	margin-top: 12px;
+	font-size: 16px;
+	text-wrap: balance;
+}
+.ef-enterprise-row header a {
+	margin-top: 16px;
+}
+.ef-enterprise-row form,
+.ef-enterprise-row label {
+	display: grid;
+	gap: 18px;
+	font-size: 14px;
+	font-weight: 500;
+}
+.ef-enterprise-row label {
+	gap: 7px;
+}
+.ef-enterprise-row :is(input, textarea) {
+	width: 100%;
+	min-width: 0;
+	padding: 10px 12px;
+	border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+	border-radius: 6px;
+	background: var(--ef-panel);
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.5;
+	resize: vertical;
+}
+.ef-enterprise-row button {
+	justify-self: start;
+	min-height: 44px;
+	cursor: pointer;
+}
+.ef-enterprise-row form output {
+	color: var(--secondary);
+	font-weight: 400;
+}
+.ef-enterprise-row form a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+@media (max-width: 740px) {
+	body[data-section="enterprise"] .ef-masthead-art {
+		display: block;
+		width: min(100%, 292px);
+		margin-inline: auto;
+	}
+	body[data-section="enterprise"] .ef-masthead-grid {
+		gap: 12px;
+		padding-bottom: 16px;
+	}
+	.ef-enterprise-services article,
+	.ef-enterprise-row .ef-width {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ef-enterprise-row .ef-width {
+		gap: 28px;
+	}
+	.ef-enterprise-row header p {
+		max-width: 52ch;
+	}
+	.ef-enterprise-services article > div + div::before {
+		display: none;
+	}
+	.ef-enterprise-services img {
+		height: 30px;
+	}
+}
+@media (min-width: 640px) and (max-width: 740px) {
+	body[data-section="enterprise"] .ef-masthead-grid {
+		grid-template-columns: minmax(0, 1fr) 40%;
+		padding-bottom: 40px;
+	}
+	body[data-section="enterprise"] .ef-masthead h1 {
+		font-size: 35px;
+	}
+}
+@media (max-width: 380px) {
+	body[data-section="enterprise"] .ef-masthead-actions {
+		column-gap: 14px;
+		row-gap: 0;
+	}
+	.ef-masthead-actions .ef-enterprise-link {
+		padding-inline: 0;
+	}
+	.ef-enterprise-services .ef-label {
+		letter-spacing: 0.045em;
+	}
+}

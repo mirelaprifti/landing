@@ -1,0 +1,60 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import EffectCursor from "@/components/EffectCursor.astro";
+import { LandingPage } from "@/components/landing/LandingPage";
+
+export function getStaticPaths() {
+  return import.meta.env.DEV
+    ? ["current", "outline", "motion"].map((mode) => ({ params: { mode } }))
+    : [];
+}
+
+const mode = Astro.params.mode;
+---
+
+<BaseLayout title="Effect — Cursor preview" themeable>
+  <LandingPage client:load />
+  {mode === "motion" && <EffectCursor />}
+  <nav class="cursor-preview" aria-label="Compare cursors" data-mode={mode}>
+    {["current", "outline", "motion"].map((item) => (
+      <a href={`/preview/cursor/${item}`} aria-current={mode === item ? "page" : undefined}>
+        {item}
+      </a>
+    ))}
+  </nav>
+</BaseLayout>
+
+<style>
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
+    :global(body):has(.cursor-preview:not([data-mode="current"])) {
+      cursor: url("../../../styles/cursor-outline.svg") 5 5, auto;
+    }
+  }
+
+  .cursor-preview {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 80;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    box-shadow: 0 3px 14px #0001;
+  }
+  .cursor-preview a {
+    padding: 6px 12px;
+    color: var(--secondary);
+    text-transform: capitalize;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+  }
+  .cursor-preview a:hover { color: var(--accent-ink); }
+  .cursor-preview a[aria-current] {
+    background: var(--accent-ink);
+    color: var(--surface);
+  }
+</style>

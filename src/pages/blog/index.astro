@@ -4,5 +4,5 @@ import { BlogPage } from "@/components/landing/BlogPage";
 ---
 
 <BaseLayout themeable title="Blog - Effect" description="The latest from the Effect team. Product announcements, engineering deep-dives, and community highlights.">
-  <BlogPage client:load />
+  <BlogPage client:load asOf={Date.now()} />
 </BaseLayout>

@@ -35,8 +35,8 @@ const PROD_LOGOS: { name: string; src: string; h: number; invert?: boolean }[] =
 			h: 34,
 		},
 		{
-			name: "opencode",
-			src: "/assets/effect-jobs-logos/opencode-wordmark-dark.svg",
+			name: "Rogo",
+			src: "/assets/effect-jobs-logos/rogo-wordmark.svg",
 			h: 30,
 		},
 		{

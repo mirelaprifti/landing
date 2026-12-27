@@ -178,7 +178,7 @@
 .ef-nav-search span {
 	display: none;
 }
-@media (min-width: 58rem) {
+@media (min-width: 64rem) {
 	.ef-nav-search {
 		width: auto;
 		height: 32px;
@@ -216,6 +216,7 @@
 		font-weight: 400;
 	}
 }
+
 .ef-nav-sheet,
 .ef-search-dialog {
 	position: fixed;
@@ -254,8 +255,9 @@ html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) {
 	margin-right: -11px;
 }
 .ef-nav-sheet-primary {
-	display: flex;
-	gap: clamp(18px, 5vw, 36px);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 12px;
 	padding-block: 12px;
 	font-size: 17px;
 	letter-spacing: -0.03em;
@@ -317,12 +319,12 @@ html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) {
 	outline: none;
 	color: var(--nav-ink);
 }
+.ef-search-results {
+	padding: 8px;
+}
 .ef-search-results output {
 	display: block;
 	padding: 8px 12px;
-}
-.ef-search-results {
-	padding: 8px;
 }
 .ef-search-results small {
 	gap: 5px;
@@ -351,7 +353,7 @@ html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) {
 		}
 	}
 }
-@media (max-width: 57.999rem) {
+@media (width < 64rem) {
 	.ef-nav-links {
 		gap: 16px;
 	}
@@ -384,6 +386,15 @@ html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) {
 		padding: 0;
 		width: 40px;
 		border: 0;
+	}
+}
+@media (45rem <= width < 52rem) {
+	.ef-nav-links {
+		font-size: 13px;
+		gap: clamp(10px, 5vw - 26px, 15px);
+	}
+	.ef-nav-tools :is(.ef-nav-search, .ef-nav-theme, .ef-nav-social a) {
+		width: 30px;
 	}
 }
 @media (width < 45rem) {

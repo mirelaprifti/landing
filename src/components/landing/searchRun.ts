@@ -6,13 +6,14 @@ import * as Layer from "effect/Layer";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import type { Span } from "effect/Tracer";
+import { findCode, findDocs, query } from "./searchExample";
 
 type Stage = "binding" | "search" | "backoff" | "retry" | "cache" | "complete";
 export type SearchFrame = {
 	stage: Stage;
 	offline: boolean;
-	documents?: number;
-	matches?: number;
+	documents?: readonly string[];
+	matches?: readonly string[];
 	attempts: number;
 	delays: number[];
 	spans: { name: string; start: number; end: number }[];
@@ -24,18 +25,9 @@ const CodeSearch = Context.GenericTag<{
 }>("CodeSearch");
 
 // Only the I/O is local. Both code providers satisfy the same service contract.
-const documents = [
-	"Retry policies",
-	"Retry schedules",
-	"Retrying requests",
-	"Tracing",
-];
-const files = ["retry.ts", "retry.test.ts", "client.ts"];
-const snapshot: unknown = ["retry.ts", "retry.test.ts"];
-const lookup = (items: string[], query: string) =>
-	items.filter((item) => item.toLowerCase().includes(query));
+const snapshot: unknown = ["auth.ts", "auth.test.ts"];
 const online = Layer.succeed(CodeSearch, {
-	search: (query) => Effect.sync(() => lookup(files, query)),
+	search: (term) => Effect.sync(() => findCode(term)),
 });
 const unavailable = Layer.succeed(CodeSearch, {
 	search: () => Effect.fail(new ServiceUnavailable()),
@@ -91,11 +83,10 @@ export function runSearch(
 		),
 	);
 
-	const query = "retry";
 	const docs = Effect.sleep("550 millis").pipe(
-		Effect.flatMap(() => decode(lookup(documents, query))),
+		Effect.flatMap(() => decode(findDocs(query))),
 		trace("docs"),
-		Effect.tap((data) => update({ documents: data.length })),
+		Effect.tap((data) => update({ documents: data })),
 	);
 	const code = Effect.gen(function* () {
 		const provider = yield* CodeSearch;
@@ -131,9 +122,7 @@ export function runSearch(
 		search.pipe(
 			Effect.provide(offline ? unavailable : online),
 			trace("search"),
-			Effect.tap(({ code }) =>
-				update({ stage: "complete", matches: code.length }),
-			),
+			Effect.tap(({ code }) => update({ stage: "complete", matches: code })),
 		),
 		{ signal },
 	);

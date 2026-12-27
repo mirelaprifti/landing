@@ -9,7 +9,7 @@ export const featuredCases = [
 			"Kit Langton shows what it takes to migrate a large TypeScript codebase to Effect.",
 		href: "https://www.youtube.com/watch?v=-mL7VVvkLGM",
 		alt: "opencode",
-		thumbnail: getAssetPath("/assets/images/kit-langton-banner-website.png"),
+		thumbnail: getAssetPath("/assets/images/kitlangton.jpg"),
 	},
 	{
 		headline: "MasterClass Cortex powered by Effect",
@@ -45,7 +45,7 @@ export function TestimonialsSection() {
 					Real-world production systems
 				</h2>
 				<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-
+					
 					<Link
 						href="https://www.youtube.com/playlist?list=PLDf3uQLaK2lY8cjMh4dmq3eFSGJVwPBPO"
 						variant="subtle"

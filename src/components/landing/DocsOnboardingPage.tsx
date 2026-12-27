@@ -126,7 +126,7 @@ export function DocsOnboardingPage() {
 			<article>
 				{/* Hero */}
 				<section id="overview" className="max-w-3xl">
-					<h1 className="text-3xl leading-[1.1] font-bold tracking-tight text-zinc-900 md:text-4xl dark:text-white">
+					<h1 className="ef-page-title text-3xl leading-[1.1] font-bold tracking-tight text-zinc-900 md:text-4xl dark:text-white">
 						Welcome to Effect
 					</h1>
 					<p className="mt-6 text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">

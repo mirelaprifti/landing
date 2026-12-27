@@ -1,24 +1,10 @@
 ---
-import { PARTNERS } from "../../data/partners";
-import { PartnerDetailsPage } from "@/components/landing/PartnerDetailsPage";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAssetPath } from "@/utils/assetPath";
 
-export async function getStaticPaths() {
-	// Ziverge has its own page in this directory.
-	return PARTNERS.filter((partner) => partner.id !== "ziverge").map(
-		(partner) => ({
-			params: { id: partner.id },
-			props: { partner },
-		}),
-	);
+// Keep old agency bookmarks useful without listing former providers as partners.
+export function getStaticPaths() {
+  return ["evryg", "doubleloop"].map((id) => ({ params: { id } }));
 }
 
-const { partner } = Astro.props;
+return Astro.redirect(getAssetPath("/enterprise"));
 ---
-
-<BaseLayout themeable
-  title={`${partner.name} - Effect Adoption Partner`}
-  description={partner.description}
->
-  <PartnerDetailsPage client:load partner={partner} />
-</BaseLayout>

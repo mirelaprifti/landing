@@ -27,7 +27,17 @@ export interface BlogPost {
 	readingTime: string;
 	tags: string[];
 	authors: BlogAuthor[];
+	/** Pin one non-weekly story in the blog’s first slot. */
 	featured?: boolean;
+	/** Optional for launches without a logo or a standard Effect x.0 release title. */
+	announcement?: "product" | "major-release";
+	/** Optional editorial overrides. New posts get copy and artwork automatically. */
+	card?: {
+		title?: string;
+		description?: string;
+		label?: string;
+		art?: "audit" | "sync";
+	};
 	coverImage?: string;
 	/** If true, this post has local content and should be rendered on this site */
 	hasLocalContent?: boolean;
@@ -263,7 +273,6 @@ Glob.match(sources, "src/.cache/index.ts") // => false`,
 	},
 	{
 		slug: "releases/effect/40",
-		featured: true,
 		title: "Effect 4.0",
 		excerpt:
 			"Smaller bundles, zero dependencies in the core package, and long‑term support.",
@@ -275,6 +284,14 @@ Glob.match(sources, "src/.cache/index.ts") // => false`,
 	},
 	{
 		slug: "astra-vs-the-boys",
+		featured: true,
+		card: {
+			title: "One bug, 207 pull requests",
+			description:
+				"Michael Arnaldi on how a Queue bug turned into a three-day, AI-assisted audit of Effect.",
+			label: "Engineering",
+			art: "audit",
+		},
 		title: "Astra vs. The Boys: A Tale of 200 PRs",
 		excerpt:
 			"One Queue bug led to an AI-assisted audit and 207 pull requests in three days.",
@@ -355,6 +372,11 @@ Glob.match(sources, "src/.cache/index.ts") // => false`,
 	},
 	{
 		slug: "module-of-the-week/event-log",
+		card: {
+			description:
+				"What happens when two devices edit the same record offline?",
+			art: "sync",
+		},
 		title: "Module of the Week - EventLog",
 		excerpt:
 			"Record typed events on each device, sync them through an end-to-end encrypted server, and settle conflicting edits per event or per field.",

@@ -318,6 +318,13 @@ export function EffectDaysPage() {
 							</div>
 						))}
 					</div>
+					<a
+						href={getAssetPath("/effect-days/code-of-conduct")}
+						className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-white"
+					>
+						Code of conduct
+						<Icon name="arrow-right" aria-hidden="true" />
+					</a>
 				</div>
 			</section>
 			<SectionDivider />

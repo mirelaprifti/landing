@@ -1,0 +1,119 @@
+---
+import { Copy } from "lucide-react";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { LandingPage } from "@/components/landing/LandingPage";
+
+// Keep the comparison local. No preview routes are generated for deployment.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { design: "code" } }] : [];
+}
+
+const example = `import { Effect } from "effect"
+
+const request = Effect.tryPromise(
+  signal => fetch("/api/me", { signal })
+).pipe(
+  Effect.retry({ times: 2 }),
+  Effect.timeout("3 seconds")
+)
+
+await Effect.runPromise(request)`;
+---
+
+<BaseLayout title="Effect — Homepage code preview" themeable>
+  <LandingPage client:load>
+    <section class="request-example" id="example" aria-labelledby="example-title">
+      <div class="explanation">
+        <div class="ef-label">Effect in code</div>
+        <h2 id="example-title">Two retries. One deadline.</h2>
+        <p>The request and its retries share three seconds. Swap the two highlighted lines and the clock resets on each retry.</p>
+      </div>
+      <div class="sample">
+        <button type="button" aria-label="Copy TypeScript example">
+          <span aria-live="polite"></span>
+          <Copy size={15} aria-hidden="true" />
+        </button>
+        <pre><code>{example.split(/(Effect\.(?:retry|timeout)\(.*\))/g).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</code></pre>
+      </div>
+    </section>
+  </LandingPage>
+</BaseLayout>
+
+<script>
+  const sample = document.querySelector(".request-example .sample")!;
+  const button = sample.querySelector("button")!;
+  const status = button.querySelector("span")!;
+  let reset: number;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(sample.querySelector("code")!.textContent ?? "");
+      status.textContent = "Copied";
+    } catch {
+      status.textContent = "Copy failed";
+    }
+    clearTimeout(reset);
+    reset = window.setTimeout(() => { status.textContent = ""; }, 2000);
+  });
+</script>
+
+<style>
+  .request-example {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: 0 var(--page-gutter) var(--section-space);
+    scroll-margin-top: 110px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--content-gap);
+    align-items: center;
+    color: var(--ef-ink);
+  }
+  .explanation { padding-right: 1vw; }
+  .ef-label, p { color: var(--secondary); }
+  h2 { margin-top: 10px; font-size: clamp(26px, 2.8vw, 37px); line-height: 1.12; }
+  p {
+    max-width: 43ch;
+    margin-top: 14px;
+    font-size: clamp(16px, 1.32vw, 18px);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .sample {
+    position: relative;
+    container-type: inline-size;
+    background: var(--ef-panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  pre {
+    padding: 4.5cqi;
+    font: 400 clamp(11px, 3.64cqi, 15px)/1.62 "JetBrains Mono", monospace;
+    letter-spacing: -.02em;
+    color: var(--secondary);
+    overflow-x: auto;
+  }
+  code { font: inherit; }
+  strong { font-weight: 600; color: var(--ef-ink); }
+  button {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    background: var(--ef-panel);
+    color: var(--secondary);
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  button:hover { color: var(--ef-ink); background: var(--ef-highlight); }
+  button span:not(:empty) { padding-inline: 8px; font-size: 13px; }
+  @media (max-width: 760px) {
+    .request-example { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .explanation { text-align: center; padding: 0; }
+    p { margin: 10px auto 0; font-size: 15px; }
+    .sample { width: min(100%, 520px); margin-inline: auto; }
+  }
+</style>
