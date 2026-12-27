@@ -58,7 +58,6 @@ const groups: FooterGroup[] = [
 	{
 		title: "About Effect",
 		links: [
-			{ label: "What’s new", href: "/#whats-new" },
 			{ label: "Blog", href: "/blog" },
 			{ label: "Myths about Effect", href: "/myths" },
 			{ label: "Adoption partner", href: "/adoption-partners/ziverge" },
