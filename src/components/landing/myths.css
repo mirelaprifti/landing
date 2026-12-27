@@ -1,0 +1,112 @@
+.ef-myth-index {
+	--fall-from: -180px;
+	overflow: clip;
+	border-bottom: 1px solid var(--rule);
+}
+.ef-market .ef-myth-index + section.border-t {
+	border-top: 0;
+}
+.ef-myth-index ol {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 18px 14px;
+	padding-block: clamp(26px, 3.2vw, 42px);
+}
+.ef-myth-index li {
+	display: flex;
+	grid-column: span 3;
+}
+.ef-myth-index li:nth-child(-n + 3) {
+	grid-column: span 4;
+}
+.ef-myth-index a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 12px;
+	border: 1px solid color-mix(in srgb, var(--ef-ink) 9%, var(--rule));
+	border-radius: 7px;
+	background: var(--ef-panel);
+	color: var(--ef-ink);
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.35;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+.ef-myth-index span {
+	font: 12px/1 "JetBrains Mono", monospace;
+	color: var(--secondary);
+}
+.ef-myth-index a:is(:hover, :focus-visible) {
+	border-color: var(--secondary);
+}
+
+@media (max-width: 940px) {
+	.ef-myth-index a {
+		font-size: 14px;
+		gap: 8px;
+		padding-inline: 10px;
+	}
+}
+@media (max-width: 740px) {
+	.ef-myth-index {
+		--fall-from: -330px;
+	}
+	.ef-myth-index ol {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(12px, 3vw, 22px) 10px;
+	}
+	.ef-myth-index li,
+	.ef-myth-index li:nth-child(-n + 3) {
+		grid-column: span 1;
+	}
+	.ef-myth-index li:nth-child(3) {
+		grid-column: 1 / -1;
+	}
+}
+@media (max-width: 540px) {
+	.ef-myth-index a {
+		justify-content: flex-start;
+	}
+	.ef-myth-index li:nth-child(3) a {
+		justify-content: center;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ef-myth-index li {
+		animation: ef-myth-drop 740ms backwards;
+	}
+	.ef-myth-index li:focus-within {
+		animation: none;
+	}
+	.ef-myth-index a {
+		transition: border-color 180ms, translate 180ms;
+	}
+	@media (hover: hover) {
+		.ef-myth-index a:hover {
+			translate: 0 -3px;
+		}
+	}
+	@keyframes ef-myth-drop {
+		0% {
+			transform: translateY(var(--fall-from)) rotate(-5deg);
+			opacity: 0;
+			animation-timing-function: ease-in;
+		}
+		40% { opacity: 1; }
+		56% {
+			transform: translateY(5px) rotate(0.7deg);
+			animation-timing-function: ease-out;
+		}
+		76% {
+			transform: translateY(-3px) rotate(-0.3deg);
+			animation-timing-function: ease-in-out;
+		}
+		100% { transform: none; }
+	}
+}

@@ -75,8 +75,10 @@ body[data-section] .ef-masthead h1 {font-size:clamp(38px, 4.65vw, 60px);margin-t
 	.ef-masthead-copy > p {margin-top:14px}
 	.ef-masthead-actions {gap:10px;margin-top:22px}
 	.ef-masthead-actions a {padding-inline:14px}
-	.ef-masthead-art:has(> .ef-print, > .ef-partner-logo) {display:none}
+	.ef-masthead-grid:has(.ef-print, .ef-partner-logo) {gap:12px; padding-bottom:16px}
+	.ef-masthead-art:has(> .ef-print, > .ef-partner-logo) {width:min(100%, 20rem); justify-self:center}
 	.ef-masthead-art > img {aspect-ratio:2}
+	.ef-masthead-art > img.ef-partner-logo {aspect-ratio:3; padding:16px 12%}
 	.ef-jumps > div {flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
 }
 .ef-goods {display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:12px}
@@ -85,10 +87,6 @@ body[data-section] .ef-masthead h1 {font-size:clamp(38px, 4.65vw, 60px);margin-t
 body[data-section="v4"] .ef-market main > section {filter:grayscale(1)}
 .ef-market main .ef-masthead + section.border-t {border-top:0}
 .ef-market main .ef-jumps + section.border-t {border-top:0}
-@media(min-width:741px) {
-  body[data-section="myths"] .ef-jumps > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 20px}
-  body[data-section="myths"] .ef-jumps a {padding:8px 0}
-}
 .ef-market .ef-gallery {mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
 .ef-market .ef-campaign {overflow-x:clip}
 .ef-market .ef-masthead-copy > p {text-wrap:balance;max-width:48ch}

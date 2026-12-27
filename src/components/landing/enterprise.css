@@ -182,15 +182,6 @@ body[data-section] .ef-enterprise-releases h2 {
 	text-underline-offset: 3px;
 }
 @media (max-width: 740px) {
-	body[data-section="enterprise"] .ef-masthead-art {
-		display: block;
-		width: min(100%, 292px);
-		margin-inline: auto;
-	}
-	body[data-section="enterprise"] .ef-masthead-grid {
-		gap: 12px;
-		padding-bottom: 16px;
-	}
 	.ef-enterprise-services article,
 	.ef-enterprise-row .ef-width {
 		grid-template-columns: minmax(0, 1fr);
