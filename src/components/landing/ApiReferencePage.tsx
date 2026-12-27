@@ -1,17 +1,13 @@
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
-import { GridOverlay } from "../GridOverlay";
+import { DocsFrame, DocsGroup } from "./DocsFrame";
+import { referencePackages } from "./docsLinks";
 import {
 	API_PACKAGE_GROUPS,
 	API_PACKAGES,
 	type ApiPackage,
 } from "./apiReferenceData";
-import { DocsSectionSwitch } from "./DocsSectionSwitch";
-import { DocsLegacyNotice, DocsVersionMenu } from "./DocsVersionMenu";
-import { Footer } from "./Footer";
-import { Navigation } from "./Navigation";
-
 function packageBySlug(slug: string): ApiPackage {
 	const pkg = API_PACKAGES.find((p) => p.slug === slug);
 	if (!pkg) throw new Error(`Unknown API package: ${slug}`);
@@ -49,241 +45,75 @@ export function ApiReferenceLayout({
 	version?: ApiVersion;
 	children: ReactNode;
 }) {
-	const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
-	const [activeId, setActiveId] = useState<string | null>(null);
-
-	useEffect(() => {
-		if (!tocItems || tocItems.length === 0) return;
-		const headings = tocItems
-			.map((item) => document.getElementById(item.id))
-			.filter((el): el is HTMLElement => el !== null);
-		if (headings.length === 0) return;
-
-		const observer = new IntersectionObserver(
-			(entries) => {
-				const visible = entries
-					.filter((e) => e.isIntersecting)
-					.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-				if (visible.length > 0) setActiveId(visible[0].target.id);
-			},
-			{ rootMargin: "-80px 0px -70% 0px", threshold: 0 },
-		);
-
-		for (const el of headings) observer.observe(el);
-		return () => observer.disconnect();
-	}, [tocItems]);
-
-	// A v3 package or module page has no v4 twin yet, so every v3 page
-	// points at the v4 reference index (and vice versa).
-	const versionHrefs = {
+	const versions = {
 		v4: getAssetPath("/docs/api/v4"),
 		v3: getAssetPath("/docs/api/v3"),
 	};
-	const versionMenu = <DocsVersionMenu value={version} hrefs={versionHrefs} />;
-
-	const toggleSection = (title: string) => {
-		setOpenSections((prev) => {
-			const currentlyOpen = prev[title] ?? true;
-			return { ...prev, [title]: !currentlyOpen };
-		});
-	};
-
-	return (
-		<div className="relative min-h-screen bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-white">
-			<a
-				href="#main-content"
-				className="absolute -left-[9999px] z-[999] rounded-br-lg bg-zinc-100 px-6 py-4 font-semibold text-zinc-900 no-underline focus:top-0 focus:left-0 dark:bg-zinc-800 dark:text-white"
-			>
-				Skip to main content
-			</a>
-			<Navigation activePath="/docs" wide versionMenu={versionMenu} />
-			<div className="relative w-full pt-16">
-				{/* No sidebar below lg, so the section switch gets its own row */}
-				<div className="flex items-center gap-2 border-b border-zinc-200 px-4 py-2 lg:hidden dark:border-zinc-800">
-					<DocsSectionSwitch
-						section="api"
-						horizontal
-						className="min-w-0 flex-1"
-					/>
-					{/* The navbar's version menu is desktop-only; below md it lives here. */}
-					<div className="shrink-0 md:hidden">
-						{versionMenu}
-					</div>
-				</div>
-				<div
-					className={`mx-auto grid w-full max-w-[88rem] grid-cols-1 ${
-						tocItems
-							? "lg:grid-cols-[240px_1fr_240px]"
-							: "lg:grid-cols-[240px_1fr]"
-					}`}
-				>
-					{/* Left sidebar: packages */}
-					<aside className="hidden border-r border-zinc-200 lg:block dark:border-zinc-800">
-						<nav
-							aria-label="API packages"
-							className="sticky top-16 flex max-h-[calc(100vh-4rem)] flex-col"
-						>
-							{/* Section switch scrolls with the tree (not pinned).
-							    Version lives in the navbar. */}
-							<div className="min-h-0 flex-1 overflow-y-auto px-4 pt-8 pb-8">
-								<DocsSectionSwitch
-									section="api"
-									className="mb-5 border-b border-zinc-200 pb-5 dark:border-zinc-800"
-								/>
+	const packages =
+		version === "v4" ? (
+			<DocsGroup title="Packages">
+				{referencePackages.map((pkg) => (
+					<li key={pkg.href}>
+						<a className="ed-package" title={pkg.name} href={pkg.href}>
+							{pkg.name}
+						</a>
+					</li>
+				))}
+			</DocsGroup>
+		) : (
+			API_PACKAGE_GROUPS.map((group) => (
+				<DocsGroup key={group.title} title={group.title}>
+					{group.slugs.map((slug) => {
+						const pkg = packageBySlug(slug);
+						const selected = activeSlug === slug;
+						return (
+							<li key={slug}>
 								<a
-									href={getAssetPath(`/docs/api/${version}`)}
-									aria-current={activeSlug === undefined ? "page" : undefined}
-									className={`mb-3 block rounded-md px-3 py-2 text-[15px] font-medium transition-colors ${
-										activeSlug === undefined
-											? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-white"
-											: "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-900/60 dark:hover:text-white"
-									}`}
+									className="ed-package"
+									href={getAssetPath(`/docs/api/v3/${slug}`)}
+									aria-current={selected && !activeModule ? "page" : undefined}
+									title={pkg.name}
 								>
-									API reference
+									{pkg.slug}
 								</a>
-								{version === "v4" && (
-									<p className="px-1 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-										The v4 reference is coming soon.
-									</p>
-								)}
-								{version === "v3" &&
-									API_PACKAGE_GROUPS.map((group) => {
-										const isOpen = openSections[group.title] ?? true;
-										const panelId = `api-group-${group.title.toLowerCase().replace(/\s+/g, "-")}`;
-										return (
-											<div key={group.title} className="mb-1 last:mb-0">
-												<button
-													type="button"
-													onClick={() => toggleSection(group.title)}
-													aria-expanded={isOpen}
-													aria-controls={panelId}
-													className="flex w-full items-center justify-between py-2.5 text-[15px] font-semibold text-zinc-800 transition-colors hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-white"
-												>
-													<span>{group.title}</span>
-													<Icon
-														name="chevron-down"
-														className={`text-base transition-transform ${isOpen ? "rotate-180" : ""}`}
-														aria-hidden="true"
-													/>
-												</button>
-												{isOpen && (
-													<ul
-														id={panelId}
-														className="flex flex-col gap-0.5 pb-4"
-													>
-														{group.slugs.map((slug) => {
-															const pkg = packageBySlug(slug);
-															const isActive = slug === activeSlug;
-															return (
-																<li key={slug}>
-																	<a
-																		href={getAssetPath(`/docs/api/v3/${slug}`)}
-																		aria-current={
-																			isActive && !activeModule
-																				? "page"
-																				: undefined
-																		}
-																		title={pkg.name}
-																		className={`block truncate rounded-md py-1.5 pl-3 font-mono text-[13px] transition-colors ${
-																			isActive
-																				? "bg-zinc-200 font-semibold text-zinc-900 dark:bg-zinc-800 dark:text-white"
-																				: "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900/60 dark:hover:text-white"
-																		}`}
-																	>
-																		{pkg.slug}
-																	</a>
-																	{isActive && activeModule && (
-																		<ul className="mt-1 mb-2 ml-3 flex flex-col gap-0.5 border-l border-zinc-200 pl-2 dark:border-zinc-800">
-																			{pkg.modules.map((mod) => {
-																				const isActiveModule =
-																					mod.name === activeModule;
-																				return (
-																					<li key={mod.name}>
-																						<a
-																							href={getAssetPath(mod.href)}
-																							aria-current={
-																								isActiveModule
-																									? "page"
-																									: undefined
-																							}
-																							className={`block truncate rounded py-1 pl-2 font-mono text-xs transition-colors ${
-																								isActiveModule
-																									? "bg-zinc-200 font-semibold text-zinc-900 dark:bg-zinc-800 dark:text-white"
-																									: "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900/60 dark:hover:text-white"
-																							}`}
-																						>
-																							{mod.name}
-																						</a>
-																					</li>
-																				);
-																			})}
-																		</ul>
-																	)}
-																</li>
-															);
-														})}
-													</ul>
-												)}
-											</div>
-										);
-									})}
-							</div>
-						</nav>
-					</aside>
-
-					{/* Main content */}
-					<main
-						id="main-content"
-						className="min-w-0 px-6 py-12 lg:px-12 lg:py-16"
-					>
-						{version === "v3" && (
-							<DocsLegacyNotice v4Href={versionHrefs.v4} className="mb-8" />
-						)}
-						{children}
-					</main>
-
-					{/* Right TOC */}
-					{tocItems && (
-						<aside className="hidden border-l border-zinc-200 lg:block dark:border-zinc-800">
-							<nav
-								aria-label="On this page"
-								className="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto px-4 py-8"
-							>
-								<p className="mb-4 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-									On this page
-								</p>
-								<div className="mb-5 h-px bg-zinc-200 dark:bg-zinc-800" />
-								<ul className="flex flex-col gap-2.5">
-									{tocItems.map((item) => {
-										const isActive = activeId === item.id;
-										return (
-											<li key={item.id}>
+								{selected && activeModule && (
+									<ul className="ed-modules">
+										{pkg.modules.map((mod) => (
+											<li key={mod.name}>
 												<a
-													href={`#${item.id}`}
-													aria-current={isActive ? "location" : undefined}
-													className={`block truncate text-sm leading-snug transition-colors ${
-														item.depth > 0 ? "font-mono text-[13px]" : ""
-													} ${
-														isActive
-															? "font-semibold text-zinc-900 dark:text-white"
-															: "text-zinc-700 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-													}`}
-													style={{ paddingLeft: `${item.depth * 12}px` }}
+													className="ed-package"
+													title={mod.name}
+													href={
+														mod.href.startsWith("/")
+															? getAssetPath(mod.href)
+															: mod.href
+													}
+													aria-current={
+														mod.name === activeModule ? "page" : undefined
+													}
 												>
-													{item.label}
+													{mod.name}
 												</a>
 											</li>
-										);
-									})}
-								</ul>
-							</nav>
-						</aside>
-					)}
-				</div>
-			</div>
-			<Footer activePath="/docs" />
-			<GridOverlay />
-		</div>
+										))}
+									</ul>
+								)}
+							</li>
+						);
+					})}
+				</DocsGroup>
+			))
+		);
+	return (
+		<DocsFrame
+			section="api"
+			version={version}
+			versionHrefs={versions}
+			tocItems={tocItems}
+			sidebar={packages}
+		>
+			{children}
+		</DocsFrame>
 	);
 }
 

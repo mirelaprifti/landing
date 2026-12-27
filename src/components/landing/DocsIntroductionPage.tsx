@@ -42,6 +42,7 @@ export function DocsIntroductionPage() {
 	return (
 		<DocsLayout activeSlug="introduction" section="guides" tocItems={TOC}>
 			<article className="max-w-3xl">
+				<p className="ed-kicker ed-path">Guides</p>
 				<h1
 					id="overview"
 					className="text-3xl leading-tight font-bold tracking-tight text-zinc-900 md:text-4xl dark:text-white"

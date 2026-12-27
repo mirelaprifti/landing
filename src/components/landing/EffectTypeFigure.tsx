@@ -21,7 +21,7 @@ const channels = [
   },
 ] as const;
 
-export function EffectTypeFigure({ compare = false }: { compare?: boolean }) {
+export function EffectTypeFigure({ compare = false, showExample = true }: { compare?: boolean; showExample?: boolean }) {
   return (
     <div className="ef-type-diagram">
       {compare && (
@@ -56,7 +56,7 @@ export function EffectTypeFigure({ compare = false }: { compare?: boolean }) {
           </div>
         ))}
       </dl>
-      {!compare && (
+      {!compare && showExample && (
         <pre className="ef-type-example"><code><span className="ef-type-binding"><span>const</span> getUser = </span>Effect.gen(<span>function*</span> () {"{"}{"\n"}
           {"  "}<span>const</span> db = <span>yield*</span> Database{"\n"}
           {"  "}<span>return yield*</span> db.findUser(<span>"42"</span>){"\n"}

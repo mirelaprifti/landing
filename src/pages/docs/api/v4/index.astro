@@ -1,34 +1,31 @@
 ---
 import { ApiReferenceLayout } from "@/components/landing/ApiReferencePage";
+import { referencePackages } from "@/components/landing/docsLinks";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getAssetPath } from "@/utils/assetPath";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout
-	themeable
-	title="API Reference — Effect Docs"
-	description="The Effect v4 API reference is coming soon."
->
+<BaseLayout themeable title="API Reference — Effect Docs" description="Browse Effect v4 packages, modules and signatures or open the v3 archive.">
 	<ApiReferenceLayout version="v4" client:load>
-		<article class="max-w-4xl">
-			<h1
-				class="text-3xl leading-tight font-bold tracking-tight text-zinc-900 md:text-4xl dark:text-white"
-			>
-				API Reference
-			</h1>
-			<div
-				class="mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-zinc-700 dark:text-zinc-300"
-			>
-				<p>The v4 API reference is coming soon.</p>
-				<p>
-					Until it lands, you can browse the{" "}
-					<a
-						href={getAssetPath("/docs/api/v3")}
-						class="text-zinc-900 underline underline-offset-4 hover:text-zinc-700 dark:text-white dark:hover:text-zinc-300"
-						>v3 reference</a
-					>.
-				</p>
+		<article class="ed-directory">
+			<p class="ed-kicker ed-path">Effect v4</p>
+			<h1>API Reference</h1>
+			<p class="ed-lead">Explore modules, type signatures and examples by package.</p>
+			<div class="ed-actions">
+				<a href="https://effect.website/docs/v4/api">All v4 packages <ArrowUpRight size={16} aria-hidden="true" /></a>
+				<a href={getAssetPath("/docs/api/v3")}>v3 archive <ArrowRight size={16} aria-hidden="true" /></a>
 			</div>
+			<h2>Selected packages</h2>
+			<ul class="ed-directory-list">
+				{referencePackages.map(pkg=>(
+					<li><a href={pkg.href}>
+						<span>{pkg.label}</span>
+						<code>{pkg.name}</code>
+						<ArrowUpRight size={16} aria-hidden="true"/>
+					</a></li>
+				))}
+			</ul>
 		</article>
 	</ApiReferenceLayout>
 </BaseLayout>
