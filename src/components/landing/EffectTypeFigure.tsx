@@ -1,5 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
-import { getAssetPath } from "../../utils/assetPath";
+import { FAQConnector } from "./FAQConnector";
 
 const channels = [
   {
@@ -22,41 +21,47 @@ const channels = [
   },
 ] as const;
 
-export function EffectTypeFigure() {
+export function EffectTypeFigure({ compare = false }: { compare?: boolean }) {
   return (
-    <figure className="ef-type-figure" aria-label="Reading the type of a user lookup">
-      <div className="ef-type-diagram">
-        <code className="ef-signature">
-          Effect&lt;{channels.map(({ type, name }, index) => (
-            <span key={name}>{index > 0 && ", "}<strong>{type}</strong></span>
-          ))}&gt;
-        </code>
-        <svg className="ef-type-paths" viewBox="0 0 600 76" fill="none" aria-hidden="true">
-          {channels.map(({ name, path }, index) => (
-            <g key={name}>
-              <path d={path} opacity=".35" />
-              <circle cx={100 + index * 200} cy="70" r="3.5" fill="currentColor" />
-            </g>
-          ))}
-        </svg>
-        <dl>
-          {channels.map(({ name, meaning }) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>{meaning}</dd>
+    <div className="ef-type-diagram">
+      {compare && (
+        <>
+          <code className="ef-signature">Promise&lt;<strong>User</strong>&gt;</code>
+          <svg className="ef-type-paths" viewBox="0 0 600 60" fill="none" aria-hidden="true">
+            <FAQConnector d="M342 0 V10 C342 38 300 15 300 46 V54" x={300} y={54} />
+          </svg>
+          <dl className="ef-promise-result">
+            <div>
+              <dt>Success</dt>
+              <dd>What it returns</dd>
             </div>
-          ))}
-        </dl>
-        <pre className="ef-type-example"><code><span>const</span> getUser = Effect.gen(<span>function*</span> () {"{"}{"\n"}
+          </dl>
+        </>
+      )}
+      <code className="ef-signature">
+        Effect&lt;{channels.map(({ type, name }, index) => (
+          <span key={name}>{index > 0 && ", "}<strong>{type}</strong></span>
+        ))}&gt;
+      </code>
+      <svg className="ef-type-paths" viewBox="0 0 600 76" fill="none" aria-hidden="true">
+        {channels.map(({ name, path }, index) => (
+          <FAQConnector key={name} d={path} x={100 + index * 200} y={70} />
+        ))}
+      </svg>
+      <dl>
+        {channels.map(({ name, meaning }) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+      {!compare && (
+        <pre className="ef-type-example"><code><span className="ef-type-binding"><span>const</span> getUser = </span>Effect.gen(<span>function*</span> () {"{"}{"\n"}
           {"  "}<span>const</span> db = <span>yield*</span> Database{"\n"}
           {"  "}<span>return yield*</span> db.findUser(<span>"42"</span>){"\n"}
           {"})"}</code></pre>
-      </div>
-      <figcaption>
-        <a href={getAssetPath("/docs/why-effect")}>
-          Why Effect was designed this way <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
-      </figcaption>
-    </figure>
+      )}
+    </div>
   );
 }

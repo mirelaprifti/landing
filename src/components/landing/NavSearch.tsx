@@ -1,5 +1,6 @@
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { type RefObject, useEffect, useState } from "react";
+import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 import { groups, primary } from "./NavMenu";
 
@@ -18,6 +19,8 @@ const pages = [
 	),
 	{ label: "Effect in production", href: "/#in-production", section: "Effect" },
 	{ label: "Effect & AI", href: "/#ai-title", section: "Effect" },
+	{ label: "What’s new", href: "/#whats-new", section: "Effect" },
+	{ ...sponsorEffect, section: "Community" },
 	{ label: "FAQ", href: "/#faq", section: "Effect" },
 ];
 

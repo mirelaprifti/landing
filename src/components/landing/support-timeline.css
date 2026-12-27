@@ -1,0 +1,95 @@
+.ef-lts {
+	container-type: inline-size;
+	min-width: 0;
+}
+.ef-lts-plot {
+	--edge: 14%;
+	display: grid;
+	grid-template-rows: 28px auto auto;
+	margin: clamp(28px, 7cqi, 46px) clamp(14px, 4cqi, 32px);
+}
+.ef-lts-plot ol {
+	display: grid;
+	grid-area: 1 / 1 / -1 / 2;
+	grid-template-rows: subgrid;
+	grid-template-columns: calc(2 * var(--edge)) 1fr calc(2 * var(--edge));
+}
+.ef-lts-plot li {
+	display: grid;
+	grid-row: 1 / -1;
+	grid-template-rows: subgrid;
+	justify-items: center;
+	text-align: center;
+}
+.ef-lts-plot li span {
+	align-self: end;
+	margin-top: 12px;
+	font-size: clamp(13px, 2.4cqi, 14px);
+	line-height: 1.4;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+.ef-lts-plot time {
+	margin-top: 5px;
+	color: var(--secondary);
+	font: 400 clamp(12px, 2.35cqi, 14px) / 1.5 var(--font-mono);
+	font-variant-numeric: tabular-nums;
+}
+.ef-lts-plot li::before {
+	content: "";
+	position: relative;
+	grid-row: 1;
+	margin-top: 14px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	border: 1.5px solid var(--ef-ink);
+	background: var(--ef-panel);
+	box-shadow: 0 0 0 3px var(--ef-panel);
+}
+.ef-lts-plot li:first-child::before {
+	background: var(--ef-ink);
+}
+.ef-lts-plot li:nth-child(2)::before {
+	background: radial-gradient(circle, var(--ef-ink) 1.5px, var(--ef-panel) 2px);
+}
+.ef-lts-scale {
+	position: relative;
+	overflow: hidden;
+	grid-area: 1 / 1;
+	margin-inline: var(--edge);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ef-lts-shade {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0.3;
+}
+.ef-lts-shade::before {
+	content: "";
+	position: absolute;
+	inset: 0 -100%;
+	background: linear-gradient(
+		90deg,
+		var(--ef-panel) 35%,
+		transparent 50%,
+		var(--ef-panel) 65%
+	);
+}
+@media (prefers-reduced-motion: reduce), print {
+	.ef-lts-shade {
+		display: none;
+	}
+}
+@container (max-width: 450px) {
+	.ef-lts-plot {
+		--edge: 16.6667%;
+		margin-inline: 8px;
+	}
+	.ef-lts-plot li span {
+		max-width: 5.3em;
+	}
+}

@@ -216,6 +216,7 @@
 		font-weight: 400;
 	}
 }
+
 .ef-nav-sheet,
 .ef-search-dialog {
 	position: fixed;
@@ -318,12 +319,12 @@ html:has(:is(.ef-nav-sheet, .ef-search-dialog)[open]) {
 	outline: none;
 	color: var(--nav-ink);
 }
+.ef-search-results {
+	padding: 8px;
+}
 .ef-search-results output {
 	display: block;
 	padding: 8px 12px;
-}
-.ef-search-results {
-	padding: 8px;
 }
 .ef-search-results small {
 	gap: 5px;

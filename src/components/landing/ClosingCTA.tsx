@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { GetStartedLink } from "./GetStartedLink";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { getAssetPath } from "@/utils/assetPath";
 
@@ -55,9 +56,7 @@ export function ClosingCTA() {
       <div className="ef-closing-copy">
         <h2 id="ef-closing-title">Stop installing a new package for every problem</h2>
         <div className="ef-closing-actions">
-          <a className="ef-action" href={getAssetPath("/docs/onboarding")}>
-            Get started <ArrowRight size={17} aria-hidden="true" />
-          </a>
+          <GetStartedLink />
           <a className="ef-closing-community" href="https://discord.gg/effect-ts">
             Join Discord <ArrowUpRight size={16} aria-hidden="true" />
           </a>

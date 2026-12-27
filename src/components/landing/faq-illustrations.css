@@ -1,0 +1,250 @@
+.ef-faq-visual {
+  --figure-type: clamp(12px, 3.5cqi, 15px);
+  --figure-code: clamp(12px, 3.35cqi, 14px);
+  --figure-line: color-mix(in srgb, var(--secondary) 52%, transparent);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ef-faq-flow,
+.ef-faq-code-pair,
+.ef-faq-support,
+.ef-faq-bundle {
+  text-align: center;
+  font-size: var(--figure-type);
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+
+.ef-faq-flow {
+  display: grid;
+  gap: clamp(20px, 5cqi, 22px);
+}
+
+.ef-faq-flow > div {
+  color: var(--secondary);
+  font-size: var(--figure-code);
+}
+
+.ef-faq-flow > div code {
+  display: block;
+  margin-top: 2px;
+  color: var(--ef-ink);
+}
+
+.ef-faq-flow pre,
+.ef-faq-code-pair {
+  position: relative;
+  padding: 3cqi 5cqi;
+  background: var(--ef-panel);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+}
+
+.ef-faq-flow pre::before,
+.ef-faq-flow pre::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: clamp(12px, 4cqi, 16px);
+  border-left: 1px solid var(--figure-line);
+}
+.ef-faq-flow pre::before { bottom: 100%; }
+.ef-faq-flow pre::after { top: 100%; }
+
+.ef-faq-flow pre, .ef-faq-code-pair pre {
+  text-align: left;
+  font: 450 var(--figure-code)/1.65 var(--font-mono);
+  letter-spacing: -.02em;
+}
+
+.ef-faq-code-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+}
+
+.ef-faq-code-pair > div + div { border-left: 1px solid var(--rule); }
+.ef-faq-code-pair > div > div { padding: 3.5cqi 0; border-bottom: 1px solid var(--rule); }
+.ef-faq-code-pair pre {
+  padding: 5cqi 0;
+  width: fit-content;
+  margin: auto;
+  font-size: clamp(11px, 3.3cqi, 14px);
+  color: var(--secondary);
+}
+.ef-faq-code-pair strong {
+  color: var(--ef-ink);
+  font-weight: 600;
+  background: var(--ef-highlight);
+  box-shadow: 0 0 0 2px var(--ef-highlight);
+  border-radius: 2px;
+}
+
+.ef-faq-bundle {
+  display: grid;
+  place-items: center;
+  color: var(--secondary);
+}
+.ef-faq-bundle svg, .ef-faq-bundle strong {
+  grid-area: 1 / 1;
+}
+.ef-faq-bundle svg {
+  width: 100%;
+  stroke: currentColor;
+  stroke-linecap: round;
+  mask-image: linear-gradient(90deg, transparent, black 20% 80%, transparent);
+}
+.ef-faq-bundle strong {
+  color: var(--ef-ink);
+  font-size: 15cqi;
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-weight: 550;
+}
+.ef-faq-bundle strong span { font-size: .6em; letter-spacing: -.04em; }
+
+.ef-faq-support > div:first-child {
+  font-size: var(--figure-code);
+  color: var(--secondary);
+}
+.ef-faq-support time {
+  display: block;
+  font-size: 7.6cqi;
+  font-weight: 550;
+  letter-spacing: -.045em;
+}
+.ef-faq-scale {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-block: 8cqi 4cqi;
+  color: var(--secondary);
+  font: 450 var(--figure-code)/1.5 var(--font-mono);
+}
+.ef-faq-scale span:first-child { text-align: left; }
+.ef-faq-scale span:last-child { text-align: right; }
+.ef-faq-scale::after {
+  content: "";
+  grid-column: 1 / -1;
+  margin-top: 2cqi;
+  height: 12px;
+  border-bottom: 1px solid var(--figure-line);
+  border-right: 1px solid var(--figure-line);
+  background: linear-gradient(to right, var(--figure-line) 1px, transparent 1px) left bottom / calc(100% / 24) 6px repeat-x,
+    linear-gradient(to right, var(--figure-line) 1px, transparent 1px) left bottom / 50% 100% repeat-x;
+}
+.ef-faq-term {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: 2cqi;
+}
+.ef-faq-term strong { text-align: right; font-weight: 400; color: var(--secondary); }
+.ef-faq-term::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.ef-faq-scale + .ef-faq-term { margin-bottom: 4cqi; }
+.ef-faq-scale + .ef-faq-term::after { width: 50%; }
+.ef-faq-term:last-child::after {
+  background: repeating-linear-gradient(120deg, currentColor 0 1.5px, transparent 1.5px 4px);
+}
+
+.ef-faq-visual .ef-faq-trace {
+  opacity: 0;
+  stroke: var(--ef-ink);
+  stroke-opacity: 1;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 17 4 .1 101;
+}
+
+.ef-promise-result ~ * { --phase: 1.15s; }
+.ef-type-paths .ef-faq-route:nth-child(2),
+.ef-signature span:nth-child(2) { --stagger: .22s; }
+.ef-type-paths .ef-faq-route:nth-child(3),
+.ef-signature span:nth-child(3) { --stagger: .44s; }
+
+.ef-faq-accumulator { position: relative; }
+
+/* Start after the panel crossfade. Removing the open state cancels the sequence. */
+@media (prefers-reduced-motion: no-preference) {
+  .ef-faq-content details[open] + .ef-faq-visual[data-in-view],
+  .ef-faq-content:not(:has(details[open])) #faq-overview[data-in-view] {
+    --phase: .3s;
+
+    & .ef-faq-trace {
+      animation: ef-faq-trace 1s ease-in-out calc(var(--phase) + var(--stagger, 0s));
+    }
+    & .ef-faq-route circle {
+      animation: ef-faq-arrival .68s ease-out calc(var(--phase) + var(--stagger, 0s) + .74s);
+    }
+
+    & .ef-signature strong,
+    & .ef-faq-code-pair strong,
+    & .ef-faq-flow code > span {
+      animation: ef-faq-emphasis .95s ease-in-out calc(var(--phase) + var(--stagger, 0s));
+    }
+    & .ef-faq-code-pair strong + strong { --stagger: .95s; }
+    & .ef-faq-flow span:nth-child(2) { --stagger: .72s; }
+    & .ef-faq-flow span:nth-child(3) { --stagger: 1.44s; }
+    & .ef-faq-flow pre::before,
+    & .ef-faq-flow pre::after {
+      animation: ef-faq-pass .65s ease-in-out .2s;
+    }
+    & .ef-faq-flow pre::after { animation-delay: 1.9s; }
+    & .ef-faq-flow .ef-faq-accumulator { animation-duration: 2.4s; }
+    & .ef-faq-accumulator > span::after {
+      position: absolute;
+      left: calc(100% + 2ch);
+      color: var(--secondary);
+      content: "";
+      animation: ef-faq-total 2.16s linear .62s;
+    }
+
+    & .ef-faq-bundle path[stroke-dasharray] { animation: ef-faq-compress 3s ease-in-out .25s; }
+    & .ef-faq-term::after { animation: ef-faq-coverage .95s linear .3s backwards; }
+    & .ef-faq-term:last-child::after { animation-duration: 1.9s; }
+  }
+
+  @keyframes ef-faq-trace {
+    from { stroke-dashoffset: 22; opacity: 0; }
+    25%, 75% { opacity: .9; }
+    to { stroke-dashoffset: -100; opacity: 0; }
+  }
+  @keyframes ef-faq-arrival {
+    0% { stroke: currentColor; stroke-width: 0; stroke-opacity: 0; }
+    35% { stroke-opacity: .3; }
+    100% { stroke: currentColor; stroke-width: 14; stroke-opacity: 0; }
+  }
+  @keyframes ef-faq-emphasis {
+    45%, 60% {
+      background-color: color-mix(in srgb, var(--ef-ink) 14%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ef-ink) 14%, transparent);
+      border-radius: 2px;
+    }
+  }
+  @keyframes ef-faq-pass {
+    from { clip-path: inset(0 0 100%); }
+    50% { clip-path: inset(0); border-color: var(--ef-ink); }
+    to { clip-path: inset(100% 0 0); }
+  }
+  @keyframes ef-faq-total {
+    0% { content: "// 2"; opacity: 0; }
+    12%, 88% { opacity: 1; }
+    32% { content: "// 2"; }
+    33%, 65% { content: "// 6"; }
+    66% { content: "// 12"; }
+    100% { content: "// 12"; opacity: 0; }
+  }
+  @keyframes ef-faq-compress {
+    45% { stroke-width: 1.75; }
+    to { stroke-dashoffset: -28; }
+  }
+  @keyframes ef-faq-coverage {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+}

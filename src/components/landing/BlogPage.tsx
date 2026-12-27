@@ -3,497 +3,445 @@ import {
 	ArrowLeft,
 	ArrowRight,
 	ArrowUpRight,
+	Check,
 	ChevronDown,
 	CirclePlay,
 	Rss,
 	Search,
 	X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import {
+	useEffect,
+	useId,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import {
 	BLOG_POSTS,
-	BLOG_TAGS,
 	type BlogPost,
 	type BlogTag,
 	getPostUrl,
 } from "../../data/blog";
 import { getAssetPath } from "../../utils/assetPath";
+import { BlogArtwork } from "./BlogArtwork";
+import {
+	type BlogIndex,
+	cardLabel,
+	createBlogIndex,
+	defaults,
+	type Filters,
+	MODULE,
+	primaryTopics,
+	readFilters,
+	storyTitle,
+	topicName,
+	updateUrl,
+	WEEKLY,
+} from "./blogIndex";
 import { MarketingPage } from "./MarketingPage";
-import { MOTW_URL, moduleTitle } from "./moduleOfTheWeek";
+import { MOTW_URL } from "./moduleOfTheWeek";
 import { VideoButton } from "./VideoButton";
 import "./blog.css";
-
-const WEEKLY = "This Week In Effect";
-const MODULE = "Module of the Week";
-const PAGE_SIZE = 10;
-const byDate = [...BLOG_POSTS].sort(
-	(a, b) => Date.parse(b.date) - Date.parse(a.date),
-);
-const featured = byDate.find((post) => post.featured);
-const currentModule = byDate.find((post) =>
-	post.slug.startsWith("module-of-the-week/"),
-);
-const articles = byDate.filter(
-	(post) =>
-		post !== featured &&
-		!post.tags.includes(WEEKLY) &&
-		!post.tags.includes(MODULE),
-);
-const recent = articles.slice(0, 3);
-const archive = articles.slice(3);
-const categories = BLOG_TAGS.filter(
-	(tag) => tag === "All" || byDate.some((post) => post.tags.includes(tag)),
-);
 
 function href(post: BlogPost) {
 	const url = getPostUrl(post);
 	return url.startsWith("/") ? getAssetPath(url) : url;
 }
 
-function categoryName(tag: BlogTag) {
-	if (tag === "All") return "All categories";
-	if (tag === WEEKLY) return "This Week in Effect";
-	if (tag === "Release") return "Releases";
-	return tag;
-}
-
-function categorySlug(tag: string) {
-	return tag.toLowerCase().replace(/ & /g, "-and-").replaceAll(" ", "-");
-}
-
-function readCategory() {
-	const raw = new URLSearchParams(location.search).get("category") ?? "";
+function EditorPicks({ picks }: { picks: BlogPost[] }) {
 	return (
-		categories.find(
-			(tag) =>
-				categorySlug(raw) === categorySlug(tag) ||
-				categorySlug(raw) === categorySlug(categoryName(tag)),
-		) ?? "All"
+		<section className="eb-cards" aria-labelledby="picks-title">
+			<h2 id="picks-title" className="sr-only">
+				Editor’s picks
+			</h2>
+			{picks.map((post) => {
+				const title = post.card?.title ?? storyTitle(post);
+				const description = post.card?.description ?? post.excerpt;
+				const label = cardLabel(post);
+				return (
+					<article key={post.slug} className="eb-card">
+						<div className="eb-art">
+							<BlogArtwork post={post} />
+						</div>
+						<div className="eb-card-copy">
+							<div className="eb-byline">
+								{label === MODULE ? (
+									<a href={getAssetPath(MOTW_URL)}>{label}</a>
+								) : (
+									<span>{label}</span>
+								)}
+								<span>{post.date}</span>
+							</div>
+							<h3>
+								<a className="eb-card-link" href={href(post)}>
+									{title}
+									<ArrowUpRight size={18} aria-hidden="true" />
+								</a>
+							</h3>
+							<p>{description}</p>
+							{post.video && (
+								<VideoButton
+									className="eb-watch"
+									title={title}
+									videoId={post.video.youtubeId}
+									label={`Watch ${title}, ${post.video.duration}`}
+								>
+									<CirclePlay size={16} aria-hidden="true" /> Watch{" "}
+									{post.video.duration}
+								</VideoButton>
+							)}
+						</div>
+					</article>
+				);
+			})}
+		</section>
 	);
 }
 
-// The release number is printed on the same dot grid as the homepage mark.
-function ReleasePrint() {
+type TopicProps = {
+	index: BlogIndex;
+	tag: BlogTag;
+	query: string;
+	choose: (tag: BlogTag) => void;
+};
+
+function focusOption(panel: HTMLDivElement | null, index: number) {
+	if (!panel) return;
+	const length = panel.children.length;
+	if (!length) return;
+	const item = panel.children[(index + length) % length] as HTMLButtonElement;
+	item.focus({ preventScroll: true });
+	// Scroll only the popup, even when the filter strip is near a viewport edge.
+	if (item.offsetTop < panel.scrollTop) panel.scrollTop = item.offsetTop;
+	else if (
+		item.offsetTop + item.offsetHeight >
+		panel.scrollTop + panel.clientHeight
+	)
+		panel.scrollTop = item.offsetTop + item.offsetHeight - panel.clientHeight;
+}
+
+function MoreTopics({
+	tag,
+	query,
+	choose,
+	index: { otherTopics, results },
+}: TopicProps) {
+	const [open, setOpen] = useState(false);
+	const trigger = useRef<HTMLButtonElement>(null);
+	const menu = useRef<HTMLDivElement>(null);
+	const menuId = useId();
+	const openAtEnd = useRef(false);
+	const selected = otherTopics.includes(tag);
+
+	function dismiss() {
+		setOpen(false);
+		trigger.current?.focus({ preventScroll: true });
+	}
+
+	useLayoutEffect(() => {
+		const button = trigger.current;
+		const panel = menu.current;
+		if (!open || !button || !panel) return;
+		const position = () => {
+			const rect = button.getBoundingClientRect();
+			const below = window.innerHeight - rect.bottom - 16;
+			const above = rect.top - 80; // Leave room for the fixed navbar.
+			const up = below < panel.scrollHeight + 2 && above > below;
+			panel.toggleAttribute("data-above", up);
+			panel.style.maxHeight = `${Math.max(0, up ? above : below)}px`;
+			const rightEdge = document.documentElement.clientWidth - 12;
+			panel.style.left = `${Math.max(12 - rect.left, Math.min(-12, rightEdge - rect.left - panel.offsetWidth))}px`;
+		};
+		const outside = (event: Event) => {
+			const target = event.target as Node;
+			if (!button.contains(target) && !panel.contains(target)) setOpen(false);
+		};
+		position();
+		focusOption(
+			panel,
+			openAtEnd.current ? -1 : Math.max(0, otherTopics.indexOf(tag)),
+		);
+		window.addEventListener("resize", position);
+		document.addEventListener("pointerdown", outside);
+		document.addEventListener("focusin", outside);
+		return () => {
+			window.removeEventListener("resize", position);
+			document.removeEventListener("pointerdown", outside);
+			document.removeEventListener("focusin", outside);
+		};
+	}, [open, tag, otherTopics]);
+
 	return (
-		<svg viewBox="0 0 480 236" aria-hidden="true" className="eb-print">
-			<defs>
-				<pattern
-					id="eb-fine"
-					patternUnits="userSpaceOnUse"
-					width="4"
-					height="4"
+		<div className="eb-picker">
+			<button
+				ref={trigger}
+				className="eb-topic eb-more"
+				type="button"
+				data-selected={selected || undefined}
+				aria-label={selected ? `More topics, ${topicName(tag)}` : "More topics"}
+				aria-haspopup="menu"
+				aria-expanded={open}
+				aria-controls={open ? menuId : undefined}
+				onClick={() => {
+					openAtEnd.current = false;
+					setOpen(!open);
+				}}
+				onKeyDown={(event) => {
+					if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+						event.preventDefault();
+						openAtEnd.current = event.key === "ArrowUp";
+						setOpen(true);
+					}
+				}}
+			>
+				{selected ? topicName(tag) : "More topics"}
+				<ChevronDown size={14} aria-hidden="true" />
+			</button>
+			{open && (
+				<div
+					ref={menu}
+					className="eb-topic-menu"
+					id={menuId}
+					role="menu"
+					aria-label="More topics"
 				>
-					<circle cx="2" cy="2" r=".7" fill="currentColor" />
-				</pattern>
-				<pattern id="eb-ink" patternUnits="userSpaceOnUse" width="4" height="4">
-					<circle cx="2" cy="2" r="1.74" fill="currentColor" />
-				</pattern>
-				<g id="eb-40" fillRule="evenodd">
-					<path d="M151 44 97 136H149V96H180V136H200V162H180V192H149V162H64V135L118 44Z" />
-					<circle cx="234" cy="176" r="17" />
-					<path d="M336 40C377 40 400 70 400 118S377 196 336 196 272 166 272 118 295 40 336 40ZM336 66C315 66 304 85 304 118S315 170 336 170 368 151 368 118 357 66 336 66Z" />
-					<circle cx="336" cy="118" r="10" />
-				</g>
-			</defs>
-			<rect width="480" height="236" fill="url(#eb-fine)" opacity=".22" />
-			<g fill="url(#eb-ink)">
-				<use href="#eb-40" x="16" y="12" opacity=".14" />
-				<use href="#eb-40" x="8" y="4" opacity=".22" />
-				<use href="#eb-40" />
-			</g>
-		</svg>
+					{otherTopics.map((topic, index) => (
+						<button
+							type="button"
+							key={topic}
+							role="menuitemradio"
+							aria-checked={tag === topic}
+							tabIndex={-1}
+							onClick={() => {
+								dismiss();
+								choose(topic);
+							}}
+							onKeyDown={(event) => {
+								if (event.key === "Tab") {
+									setOpen(false);
+									return;
+								}
+								switch (event.key) {
+									case "Escape":
+										dismiss();
+										break;
+									case "ArrowDown":
+										focusOption(menu.current, index + 1);
+										break;
+									case "ArrowUp":
+										focusOption(menu.current, index - 1);
+										break;
+									case "Home":
+										focusOption(menu.current, 0);
+										break;
+									case "End":
+										focusOption(menu.current, -1);
+										break;
+									default:
+										return;
+								}
+								event.preventDefault();
+							}}
+						>
+							{topicName(topic)}
+							{tag === topic && <Check size={14} aria-hidden="true" />}
+							<span aria-hidden="true">
+								{results({ ...defaults, query, tag: topic }).count}
+							</span>
+						</button>
+					))}
+				</div>
+			)}
+		</div>
 	);
 }
 
-function Lead({ post }: { post: BlogPost }) {
+function ArticleRow({
+	post,
+	issueCount,
+	showSeries,
+}: {
+	post: BlogPost;
+	issueCount: number;
+	showSeries?: () => void;
+}) {
+	const weekly = post.tags.includes(WEEKLY);
 	return (
-		<article>
-			<a className="eb-lead ef-panel" href={href(post)}>
-				<div className="eb-intro">
-					<div className="ef-label">
-						Featured {post.tags.includes("Release") ? "release" : "article"}{" "}
-						<span>·</span> {post.date}
-					</div>
-					<h2>{post.title}</h2>
-					<p>{post.excerpt}</p>
-					<span className="eb-read">
-						Read article
-						<ArrowRight size={17} aria-hidden="true" />
-					</span>
-				</div>
-				<div className="eb-art" aria-hidden="true">
-					{post.slug === "releases/effect/40" ? (
-						<ReleasePrint />
-					) : (
-						<StoryArt post={post} />
-					)}
-				</div>
-			</a>
+		<article className="eb-row">
+			<span className="eb-date">{post.date}</span>
+			<div className="eb-row-copy">
+				<h3>
+					<a href={href(post)}>{storyTitle(post)}</a>
+				</h3>
+				<p>{post.excerpt}</p>
+			</div>
+			<span className="eb-meta">
+				{weekly && showSeries ? (
+					<button type="button" onClick={showSeries}>
+						All {issueCount} issues <ArrowRight size={14} aria-hidden="true" />
+					</button>
+				) : (
+					<span>{weekly ? "Weekly roundup" : post.tags[0]}</span>
+				)}
+				{post.readingTime && <span>{post.readingTime}</span>}
+			</span>
+			<ArrowUpRight className="eb-arrow" size={18} aria-hidden="true" />
 		</article>
 	);
 }
 
-function ModuleSpotlight({ post }: { post: BlogPost }) {
-	const title = moduleTitle(post);
-	const isEventLog = post.slug === "module-of-the-week/event-log";
-	return (
-		<section className="eb-module" aria-labelledby="eb-module-title">
-			<a className="ef-label" href={getAssetPath(MOTW_URL)}>
-				Module of the Week <ArrowUpRight size={15} aria-hidden="true" />
-			</a>
-			<h2 id="eb-module-title">
-				<a href={href(post)}>{title}</a>
-			</h2>
-			<p>
-				{isEventLog
-					? "Record changes offline and sync devices when they reconnect."
-					: post.excerpt}
-			</p>
-			<div className="eb-module-actions">
-				<a className="eb-read" href={href(post)}>
-					Read guide <ArrowRight size={16} aria-hidden="true" />
-				</a>
-				{post.video && (
-					<VideoButton
-						className="eb-watch"
-						title={title}
-						videoId={post.video.youtubeId}
-						label={`Watch ${title}, ${post.video.duration}`}
-					>
-						<CirclePlay size={17} aria-hidden="true" /> Watch{" "}
-						{post.video.duration}
-					</VideoButton>
-				)}
-			</div>
-		</section>
-	);
-}
-
-function StoryArt({ post }: { post: BlogPost }) {
-	if (post.logo)
-		return <img className="ef-ui-mark" src={getAssetPath(post.logo)} alt="" />;
-	if (post.slug === "devin-jameson-joins-effect")
-		return (
-			<img
-				className="eb-portrait"
-				src={getAssetPath("/assets/effect-days/devin-jameson.jpg")}
-				alt=""
-			/>
-		);
-	if (post.coverImage)
-		return (
-			<img className="eb-cover" src={getAssetPath(post.coverImage)} alt="" />
-		);
-	return (
-		<svg
-			viewBox="0 0 320 140"
-			fill="none"
-			stroke="currentColor"
-			aria-hidden="true"
-		>
-			{[22, 11, 0].map((offset, i) => (
-				<g key={offset} transform={`translate(${offset} ${-offset * 0.65})`}>
-					<rect
-						x="92"
-						y="34"
-						width="114"
-						height="86"
-						rx="6"
-						fill="var(--ef-panel)"
-						strokeOpacity={0.3 + 0.28 * i}
-					/>
-					<path d="M92 54H206" strokeOpacity=".35" />
-				</g>
-			))}
-			<g fill="currentColor" stroke="none" opacity=".55">
-				{[103, 111, 119].map((x) => (
-					<circle key={x} cx={x} cy="44" r="1.8" />
-				))}
-			</g>
-			<path
-				d="M108 72H145M108 83H185M108 94H172M108 105H153"
-				strokeOpacity=".55"
-				strokeWidth="2"
-				strokeLinecap="round"
-			/>
-			<path
-				d="m166 73 4 4 8-9"
-				strokeWidth="2"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-			/>
-		</svg>
-	);
-}
-
-function Latest() {
-	return (
-		<section className="eb-block" aria-labelledby="latest-posts">
-			<h2 id="latest-posts">Latest articles</h2>
-			<div className="eb-cards">
-				{recent.map((post) => (
-					<a key={post.slug} className="ef-story" href={href(post)}>
-						<div className="ef-story-top">
-							<span className="ef-label">{post.date}</span>
-							<ArrowUpRight size={18} aria-hidden="true" />
-						</div>
-						<div className="ef-story-art" aria-hidden="true">
-							<StoryArt post={post} />
-						</div>
-						<div className="ef-story-copy">
-							<h3>{post.title.replace(" (Release)", "")}</h3>
-							<p>{post.excerpt}</p>
-						</div>
-					</a>
-				))}
-			</div>
-		</section>
-	);
-}
-
-function Series({
-	tag,
-	viewAll,
-}: {
-	tag: typeof WEEKLY | typeof MODULE;
-	viewAll: () => void;
-}) {
-	const title = categoryName(tag);
-	const posts = byDate
-		.filter((post) => post !== currentModule && post.tags.includes(tag))
-		.slice(0, 3);
-	return (
-		<section aria-label={title}>
-			<div className="eb-heading">
-				<h2>{tag === MODULE ? "Previous modules" : title}</h2>
-				<button
-					onClick={viewAll}
-					type="button"
-					aria-label={`View all ${title} posts`}
-				>
-					View all <ArrowRight size={15} aria-hidden="true" />
-				</button>
-			</div>
-			{posts.map((post) => (
-				<a key={post.slug} className="eb-issue" href={href(post)}>
-					<span>
-						{tag === WEEKLY && post.headline ? (
-							<>
-								<small>{post.title.match(/#\d+/)?.[0]}</small>
-								{post.headline}
-							</>
-						) : (
-							moduleTitle(post)
-						)}
-					</span>
-					<span className="eb-date">{post.date}</span>
-				</a>
-			))}
-		</section>
-	);
-}
-
-export function BlogPage() {
-	const [tag, setTag] = useState<BlogTag>("All");
-	const [query, setQuery] = useState("");
-	const [page, setPage] = useState(1);
-	const [oldest, setOldest] = useState(false);
+export function BlogPage({ asOf }: { asOf: number }) {
+	const index = useMemo(() => createBlogIndex(BLOG_POSTS, asOf), [asOf]);
+	const { picks, results, issueCount } = index;
+	const [filters, setFilters] = useState(defaults);
+	const { tag, query, oldest } = filters;
 	const search = useRef<HTMLInputElement>(null);
-	const listing = useRef<HTMLElement>(null);
-	const header = useRef<HTMLDivElement>(null);
-	const term = query.trim().toLowerCase();
-	const browsing = !term && tag === "All";
+	const archive = useRef<HTMLElement>(null);
+	const { posts, page, pages, count, isMainList } = results(filters);
+	const highlights = !query.trim() && picks.length > 0;
 
 	useEffect(() => {
-		const restore = () => {
-			setTag(readCategory());
-			setQuery("");
-			setPage(1);
-			setOldest(false);
-		};
+		function restore() {
+			setFilters(readFilters(new URL(location.href)));
+			if (location.hash === "#blog-grid") {
+				requestAnimationFrame(() => archive.current?.scrollIntoView());
+			}
+		}
 		restore();
 		window.addEventListener("popstate", restore);
 		return () => window.removeEventListener("popstate", restore);
 	}, []);
 
-	function chooseCategory(next: BlogTag) {
-		setTag(next);
-		setPage(1);
-		setOldest(false);
-		const url = new URL(location.href);
-		if (next === "All") url.searchParams.delete("category");
-		else url.searchParams.set("category", categorySlug(next));
-		url.hash = "";
-		if (url.href !== location.href) history.pushState(null, "", url);
+	function change(patch: Partial<Filters>) {
+		const switchingTopics =
+			patch.tag !== undefined && patch.query === undefined;
+		const next = { ...filters, page: switchingTopics ? page : 1, ...patch };
+		if (switchingTopics && next.page > 1 && next.page > results(next).pages)
+			next.page = 1;
+		setFilters(next);
+		const url = updateUrl(new URL(location.href), next);
+		if (url.href !== location.href) {
+			if (switchingTopics || (patch.query !== undefined && query))
+				history.replaceState(null, "", url);
+			else history.pushState(null, "", url);
+		}
+		if (patch.page && patch.page !== page) {
+			requestAnimationFrame(() => {
+				archive.current?.focus({ preventScroll: true });
+				archive.current?.scrollIntoView();
+			});
+		}
 	}
 
-	const matches = browsing
-		? archive
-		: byDate.filter(
-				(post) =>
-					(tag === "All" || post.tags.includes(tag)) &&
-					(!term ||
-						[
-							post.title,
-							post.excerpt,
-							post.headline,
-							post.packageName,
-							post.date,
-							...post.authors.map((author) => author.name),
-							...post.tags,
-						]
-							.join(" ")
-							.toLowerCase()
-							.includes(term)),
-			);
-	const totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
-	const shown = (oldest ? [...matches].reverse() : matches).slice(
-		(page - 1) * PAGE_SIZE,
-		page * PAGE_SIZE,
-	);
-
-	function changePage(next: number) {
-		setPage(next);
-		listing.current?.focus({ preventScroll: true });
-		listing.current?.scrollIntoView({ block: "start" });
+	function clearSearch() {
+		change({ query: "" });
+		search.current?.focus();
 	}
 
 	return (
 		<MarketingPage path="/blog">
 			<div className="ef-width eb-index">
-				<div className="eb-toolbar" ref={header}>
+				<div className="eb-toolbar">
 					<h1>Blog</h1>
-					<div className="eb-tools">
-						<div className="eb-search">
-							<Search size={16} aria-hidden="true" />
-							<input
-								ref={search}
-								type="search"
-								value={query}
-								aria-label="Search articles"
-								placeholder="Search articles"
-								onChange={(event) => {
-									setQuery(event.target.value);
-									setPage(1);
-								}}
-							/>
-							{query && (
-								<button
-									type="button"
-									aria-label="Clear search"
-									onClick={() => {
-										setQuery("");
-										setPage(1);
-										search.current?.focus();
-									}}
-								>
-									<X size={15} />
-								</button>
-							)}
-						</div>
-						<label className="eb-filter">
-							<span aria-hidden="true">{categoryName(tag)}</span>
-							<ChevronDown size={15} aria-hidden="true" />
-							<select
-								aria-label="Category"
-								value={tag}
-								onChange={(event) =>
-									chooseCategory(event.target.value as BlogTag)
-								}
+					<div className="eb-search">
+						<Search size={16} aria-hidden="true" />
+						<input
+							ref={search}
+							type="search"
+							value={query}
+							aria-label="Search articles"
+							placeholder="Search articles"
+							onChange={(event) => change({ query: event.target.value })}
+						/>
+						{query && (
+							<button
+								type="button"
+								aria-label="Clear search"
+								onClick={clearSearch}
 							>
-								{categories.map((category) => (
-									<option key={category} value={category}>
-										{categoryName(category)}
-									</option>
-								))}
-							</select>
-						</label>
-						<a
-							className="eb-rss"
-							href="https://effect.website/rss.xml"
-							aria-label="RSS feed"
-						>
-							<Rss size={15} aria-hidden="true" />
-							<span>RSS</span>
-						</a>
+								<X size={15} aria-hidden="true" />
+							</button>
+						)}
 					</div>
+					<a
+						className="eb-rss"
+						href="https://effect.website/rss.xml"
+						aria-label="RSS feed"
+					>
+						<Rss size={15} aria-hidden="true" />
+						<span>RSS</span>
+					</a>
 				</div>
 
-				{browsing && (
-					<>
-						<div className="eb-features">
-							{featured && <Lead post={featured} />}
-							{currentModule && <ModuleSpotlight post={currentModule} />}
-						</div>
-						<Latest />
-						<div className="eb-series eb-block">
-							{([WEEKLY, MODULE] as const).map((series) => (
-								<Series
-									key={series}
-									tag={series}
-									viewAll={() => {
-										chooseCategory(series);
-										listing.current?.focus({ preventScroll: true });
-										header.current?.scrollIntoView({ block: "start" });
-									}}
-								/>
-							))}
-						</div>
-					</>
-				)}
+				{highlights && <EditorPicks picks={picks} />}
 
 				<section
-					className={`eb-archive${browsing ? " eb-block" : ""}`}
-					ref={listing}
+					className={`eb-archive${highlights ? " eb-below" : ""}`}
+					ref={archive}
 					id="blog-grid"
 					aria-labelledby="blog-list-title"
 					tabIndex={-1}
 				>
-					<div className="eb-heading">
-						<h2 id="blog-list-title" aria-live="polite">
-							{browsing
-								? "Archive"
-								: term
-									? matches.length +
-										(matches.length === 1 ? " result" : " results")
-									: categoryName(tag)}
-						</h2>
-						{matches.length > 1 && (
+					<h2
+						id="blog-list-title"
+						className={query.trim() ? "eb-result-title" : "sr-only"}
+						aria-live="polite"
+						aria-atomic="true"
+					>
+						{query.trim()
+							? `${count} ${count === 1 ? "result" : "results"}`
+							: `${topicName(tag)} (${count})`}
+					</h2>
+					<fieldset className="eb-topics" aria-label="Filter by topic">
+						{primaryTopics.map((topic) => (
 							<button
+								className="eb-topic"
+								key={topic}
 								type="button"
-								onClick={() => {
-									setOldest(!oldest);
-									setPage(1);
-								}}
-								aria-label={
-									oldest ? "Sort by newest first" : "Sort by oldest first"
-								}
+								aria-pressed={tag === topic}
+								onClick={() => change({ tag: topic })}
 							>
-								{oldest ? "Oldest first" : "Newest first"}{" "}
-								<ArrowDownUp size={15} aria-hidden="true" />
+								{topicName(topic)}
 							</button>
-						)}
-					</div>
-					{shown.map((post) => (
-						<a className="eb-row" href={href(post)} key={post.slug}>
-							<span className="eb-date">{post.date}</span>
-							<div>
-								<h3>{post.title}</h3>
-								{(term || tag === WEEKLY || tag === MODULE) && (
-									<p>{post.excerpt}</p>
-								)}
-							</div>
-							<ArrowUpRight size={17} aria-hidden="true" />
-						</a>
+						))}
+						<MoreTopics
+							index={index}
+							tag={tag}
+							query={query}
+							choose={(next) => change({ tag: next })}
+						/>
+						<button
+							type="button"
+							className="eb-sort"
+							disabled={count < 2}
+							onClick={() => change({ oldest: !oldest })}
+							aria-label={
+								oldest ? "Sort by newest first" : "Sort by oldest first"
+							}
+						>
+							{oldest ? "Oldest first" : "Newest first"}
+							<ArrowDownUp size={15} aria-hidden="true" />
+						</button>
+					</fieldset>
+					{posts.map((post) => (
+						<ArticleRow
+							issueCount={issueCount}
+							post={post}
+							key={post.slug}
+							showSeries={
+								isMainList ? () => change({ tag: WEEKLY }) : undefined
+							}
+						/>
 					))}
-					{!matches.length && (
+					{!count && (
 						<div className="eb-empty">
 							<p>No articles match your search.</p>
 							<button
 								type="button"
 								onClick={() => {
-									chooseCategory("All");
-									setQuery("");
+									change(defaults);
 									search.current?.focus();
 								}}
 							>
@@ -501,23 +449,23 @@ export function BlogPage() {
 							</button>
 						</div>
 					)}
-					{totalPages > 1 && (
+					{pages > 1 && (
 						<nav className="ef-carousel-controls" aria-label="Archive pages">
 							<button
 								type="button"
 								disabled={page === 1}
-								onClick={() => changePage(page - 1)}
+								onClick={() => change({ page: page - 1 })}
 								aria-label="Previous page"
 							>
 								<ArrowLeft size={17} />
 							</button>
 							<span aria-live="polite">
-								{page} of {totalPages}
+								{page} of {pages}
 							</span>
 							<button
 								type="button"
-								disabled={page === totalPages}
-								onClick={() => changePage(page + 1)}
+								disabled={page === pages}
+								onClick={() => change({ page: page + 1 })}
 								aria-label="Next page"
 							>
 								<ArrowRight size={17} />

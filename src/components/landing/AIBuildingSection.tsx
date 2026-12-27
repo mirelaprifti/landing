@@ -17,11 +17,7 @@ const AI_CASE_STUDIES = [
 		effectLogo: getAssetPath(
 			"/assets/effect-logo/Combination mark/SVG/effect-logo-white.svg",
 		),
-		partnerLogo: getAssetPath(
-			"/assets/effect-jobs-logos/opencode-wordmark-dark.svg",
-		),
-		partnerLogoClass: "h-5",
-		thumbnail: getAssetPath("/assets/images/kit-langton-banner.png"),
+		thumbnail: getAssetPath("/assets/images/kitlangton.jpg"),
 		title: "// Coding Agent",
 		href: "https://www.youtube.com/watch?v=-mL7VVvkLGM",
 	},
@@ -168,12 +164,16 @@ export function AIBuildingSection() {
 								<div className="flex items-center justify-between">
 									<div className="flex items-center gap-5">
 										<img src={study.effectLogo} alt="Effect" className="h-6" />
-										<span className="text-zinc-700">|</span>
-										<img
-											src={study.partnerLogo}
-											alt=""
-											className={study.partnerLogoClass}
-										/>
+										{study.partnerLogo && (
+											<>
+												<span className="text-zinc-700">|</span>
+												<img
+													src={study.partnerLogo}
+													alt=""
+													className={study.partnerLogoClass}
+												/>
+											</>
+										)}
 									</div>
 									<Icon
 										name="arrow-up-right"

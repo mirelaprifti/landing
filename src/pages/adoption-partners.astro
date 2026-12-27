@@ -1,5 +1,5 @@
 ---
-// The adoption-partners index now lives in the partners directory.
-const base = import.meta.env.PROD ? "/landing" : "";
-return Astro.redirect(`${base}/partners#adoption`);
+import { getAssetPath } from "@/utils/assetPath";
+
+return Astro.redirect(getAssetPath("/adoption-partners/ziverge"));
 ---

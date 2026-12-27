@@ -9,7 +9,7 @@ import { getAssetPath } from "../../utils/assetPath";
 function FeaturedPartnerHero({ partner }: { partner: Partner }) {
 	return (
 		<PageIntro
-			label={<a href={getAssetPath("/partners")}>← Adoption partners</a>}
+			label="Adoption partner"
 			title={partner.name}
 			description={partner.tagline || partner.description}
 			visual={

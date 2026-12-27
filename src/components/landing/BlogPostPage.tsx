@@ -185,12 +185,16 @@ function TableOfContents({
 }
 
 function PostNavigation({ currentSlug }: { currentSlug: string }) {
-	const currentIndex = BLOG_POSTS.findIndex((p) => p.slug === currentSlug);
-	const prevPost = currentIndex > 0 ? BLOG_POSTS[currentIndex - 1] : null;
-	const nextPost =
-		currentIndex < BLOG_POSTS.length - 1 ? BLOG_POSTS[currentIndex + 1] : null;
-
-	if (!prevPost && !nextPost) return null;
+	const current = BLOG_POSTS.find((post) => post.slug === currentSlug);
+	if (!current) return null;
+	// Keep readers in the same series, in publication order.
+	const posts = BLOG_POSTS.filter((post) =>
+		post.tags.includes(current.tags[0]),
+	).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+	if (posts.length < 2) return null;
+	const currentIndex = posts.indexOf(current);
+	const prevPost = posts[currentIndex - 1];
+	const nextPost = posts[currentIndex + 1];
 
 	const prevUrl = prevPost ? getPostUrl(prevPost) : null;
 	const nextUrl = nextPost ? getPostUrl(nextPost) : null;

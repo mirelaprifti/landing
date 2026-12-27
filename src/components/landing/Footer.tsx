@@ -61,11 +61,7 @@ const groups: FooterGroup[] = [
 			{ label: "What’s new", href: "/#whats-new" },
 			{ label: "Blog", href: "/blog" },
 			{ label: "Myths about Effect", href: "/myths" },
-			{
-				label: "Partners",
-				href: "/partners",
-				match: ["/partners", "/adoption-partners"],
-			},
+			{ label: "Adoption partner", href: "/adoption-partners/ziverge" },
 			{ label: "Logo guidelines", href: "/brand-assets" },
 		],
 	},

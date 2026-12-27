@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Carousel } from "./Carousel";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
@@ -10,18 +10,21 @@ const quotes = [
 		author: "Adam Rankin",
 		company: "Warp",
 		logo: getAssetPath("/assets/test-logos/warp-logo-white.svg"),
+		logoHeight: 21,
 	},
 	{
 		text: "The real-world impact is tangible: few production bugs, simple testing, and clear code organization.",
 		author: "Samuel Briole",
 		company: "Spiko",
 		logo: getAssetPath("/assets/quotes-logos/spiko-logo.svg"),
+		logoHeight: 18,
 	},
 	{
 		text: "Effect tracing is simply magical. Was able to fully integrate with our existing microservice observability stack fairly easily.",
 		author: "Zach Warunek",
-		company: "Twitter",
-		logo: undefined,
+		company: "X",
+		logo: getAssetPath("/assets/test-logos/x-logo.svg"),
+		logoHeight: 20,
 	},
 	{
 		text: "I feel like I'm writing some of the best code in my career using Effect.",
@@ -38,6 +41,7 @@ const quotes = [
 		author: "David Golightly",
 		company: "MasterClass",
 		logo: getAssetPath("/assets/quotes-logos/masterclass-noM.svg"),
+		logoHeight: 12,
 		logoSize: "h-2.5",
 	},
 	{
@@ -45,10 +49,11 @@ const quotes = [
 		author: "Matthew Phillips",
 		company: "Astro",
 		logo: getAssetPath("/assets/quotes-logos/Astro.svg"),
+		logoHeight: 20,
 	},
 ];
 
-export function DeveloperQuotes() {
+export function DeveloperQuotes({ children }: { children?: ReactNode }) {
   return (
     <section className="ef-quotes" id="testimonials" aria-labelledby="quotes-head">
       <header>
@@ -56,18 +61,23 @@ export function DeveloperQuotes() {
         <h2 id="quotes-head">What developers are saying</h2>
       </header>
       <Carousel id="ef-testimonials" label="Developer testimonials" itemName="quote" className="ef-voices" autoPlay>
-        {quotes.map(({ author, text, company }) => (
+        {quotes.map(({ author, text, company, logo, logoHeight }) => (
           <li key={author}>
             <figure>
               <blockquote>“{text}”</blockquote>
               <figcaption>
                 <span>{author}</span>
-                <span>{company === "Twitter" ? "X" : company}</span>
+                {logo ? (
+                  <img src={logo} alt={company} style={{ height: logoHeight }} loading="lazy" />
+                ) : (
+                  <span>{company}</span>
+                )}
               </figcaption>
             </figure>
           </li>
         ))}
       </Carousel>
+      {children}
     </section>
   );
 }

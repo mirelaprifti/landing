@@ -53,10 +53,9 @@ const HERO_LOGOS: {
 		h: "20px",
 	},
 	{
-		name: "opencode",
-		src: "/assets/effect-jobs-logos/opencode-wordmark-dark.svg",
+		name: "Rogo",
+		src: "/assets/effect-jobs-logos/rogo-wordmark.svg",
 		h: "18px",
-		nudgeY: 2,
 	},
 	{
 		name: "MasterClass",

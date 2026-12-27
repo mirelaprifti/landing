@@ -1,3 +1,4 @@
+import { GetStartedLink } from "./GetStartedLink";
 import { getAssetPath } from "@/utils/assetPath"
 import { HeroCommandPanel } from "./HeroCommandPanel"
 
@@ -180,11 +181,12 @@ export function HeroSection() {
             <br />
             for the AI era
           </h1>
-          <p className="text-pretty">Effect brings errors, dependencies, and concurrency into one programming model for both humans and AI agents.</p>
+          <p className="text-pretty">
+            Effect gives humans and AI agents a shared programming model to build,
+            understand, and evolve complex software with confidence.
+          </p>
           <div className="ef-actions">
-            <a className="ef-action" href={getAssetPath("/docs/onboarding")}>
-              Get started <span aria-hidden="true">→</span>
-            </a>
+            <GetStartedLink />
             <HeroCommandPanel />
           </div>
         </div>

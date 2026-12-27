@@ -18,72 +18,77 @@
 		font-size: clamp(35px, 4.7vw, 55px);
 	}
 }
-.ef-enterprise-mark {
-	mask-image: radial-gradient(ellipse 52% 56%, black 57%, transparent);
+body[data-section="enterprise"] .ef-masthead-art .ef-print {
+	mask-image: radial-gradient(ellipse 49% 55%, black 57%, transparent);
 }
-/* Settle once on the same curve as the homepage film. */
+/* Keep the crossing fixed as the two sides of the weave breathe. */
 @media (prefers-reduced-motion: no-preference) {
-	.ef-enterprise-lines {
+	body[data-section="enterprise"] .ef-weave-strand {
 		transform-origin: center;
-		animation: ef-join 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+		transform-box: view-box;
+		animation: ef-weave 7s ease-in-out infinite alternate;
 	}
-	@keyframes ef-join {
+	@keyframes ef-weave {
 		from {
-			transform: scale(1.24, 0.68);
-			opacity: 0.1;
+			transform: scaleY(0.93);
+		}
+		to {
+			transform: scaleY(1.07);
 		}
 	}
 }
 .ef-enterprise-services {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: clamp(16px, 2vw, 24px);
 	padding-block: var(--section-space);
 }
 .ef-enterprise-services article {
-	padding: clamp(20px, 2.6vw, 32px);
+	--service-gap: clamp(22px, 2.2vw, 32px);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--service-gap) calc(var(--service-gap) * 2);
+	padding: var(--service-gap) clamp(22px, 3vw, 38px);
 }
 .ef-enterprise-services header {
+	grid-column: 1 / -1;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	padding-bottom: 20px;
+	padding-bottom: calc(var(--service-gap) * 0.8);
 	border-bottom: 1px solid var(--rule);
 }
-.ef-enterprise-services h2,
-.ef-enterprise-services h2 a {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	min-height: 38px;
+.ef-enterprise-services article > div + div {
+	position: relative;
+}
+.ef-enterprise-services article > div + div::before {
+	content: "";
+	position: absolute;
+	left: calc(-1 * var(--service-gap));
+	inset-block: 2px;
+	width: 1px;
+	background: var(--rule);
 }
 .ef-enterprise-services img {
 	filter: brightness(0);
 	width: auto;
-	height: 20px;
-}
-.ef-enterprise-services .ef-enterprise-team {
-	height: 38px;
+	height: 36px;
 }
 .dark .ef-enterprise-services img {
 	filter: brightness(0) invert(1);
 }
-.ef-enterprise-services a:hover img {
-	opacity: 0.72;
-}
 .ef-enterprise-services .ef-label {
+	color: var(--secondary);
 	text-align: right;
 	font-size: 11px;
 }
 .ef-enterprise-services h3 {
-	margin-top: 21px;
-	font-size: 19px;
+	font-size: clamp(18px, 1.65vw, 21px);
 	line-height: 1.35;
 	font-weight: 550;
 }
 .ef-enterprise-services p {
-	margin-top: 6px;
+	margin-top: 8px;
 	font-size: 15px;
 	line-height: 1.55;
 	color: var(--secondary);
@@ -113,6 +118,30 @@
 	letter-spacing: -0.015em;
 	color: var(--secondary);
 	max-width: 40ch;
+}
+.ef-enterprise-releases .ef-width {
+	align-items: center;
+}
+body[data-section] .ef-enterprise-releases h2 {
+	margin-top: 12px;
+	max-width: 25ch;
+	font-size: clamp(23px, 2.25vw, 27px);
+	font-weight: 540;
+	line-height: 1.22;
+	letter-spacing: -0.035em;
+}
+.ef-enterprise-releases time,
+.ef-enterprise-releases strong {
+	white-space: nowrap;
+}
+.ef-enterprise-releases strong {
+	font-weight: 500;
+	color: var(--ef-ink);
+}
+.ef-enterprise-releases header p {
+	margin-top: 12px;
+	font-size: 16px;
+	text-wrap: balance;
 }
 .ef-enterprise-row header a {
 	margin-top: 16px;
@@ -153,7 +182,16 @@
 	text-underline-offset: 3px;
 }
 @media (max-width: 740px) {
-	.ef-enterprise-services,
+	body[data-section="enterprise"] .ef-masthead-art {
+		display: block;
+		width: min(100%, 292px);
+		margin-inline: auto;
+	}
+	body[data-section="enterprise"] .ef-masthead-grid {
+		gap: 12px;
+		padding-bottom: 16px;
+	}
+	.ef-enterprise-services article,
 	.ef-enterprise-row .ef-width {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -163,14 +201,20 @@
 	.ef-enterprise-row header p {
 		max-width: 52ch;
 	}
-	.ef-enterprise-services h3 {
-		font-size: 18px;
+	.ef-enterprise-services article > div + div::before {
+		display: none;
 	}
-	.ef-enterprise-services header {
-		padding-bottom: 14px;
+	.ef-enterprise-services img {
+		height: 30px;
 	}
-	.ef-enterprise-services .ef-label {
-		max-width: 14ch;
+}
+@media (min-width: 640px) and (max-width: 740px) {
+	body[data-section="enterprise"] .ef-masthead-grid {
+		grid-template-columns: minmax(0, 1fr) 40%;
+		padding-bottom: 40px;
+	}
+	body[data-section="enterprise"] .ef-masthead h1 {
+		font-size: 35px;
 	}
 }
 @media (max-width: 380px) {

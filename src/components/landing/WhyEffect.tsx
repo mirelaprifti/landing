@@ -1,174 +1,242 @@
-import { Play, RotateCcw } from "lucide-react";
+import {
+	ArrowLeft,
+	ArrowRight,
+	Braces,
+	ChartNoAxesGantt,
+	CircleAlert,
+	CircleCheck,
+	Clock3,
+	FileText,
+	Gauge,
+	GitFork,
+	KeyRound,
+	MessageSquare,
+	Plug,
+} from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { type Feature, features, SearchSignal } from "./SearchSignal";
-import type { SearchFrame } from "./searchRun";
+import { useRef, useState } from "react";
+import { getAssetPath } from "@/utils/assetPath";
 import "./why-effect.css";
 
-const overview: Record<Feature, string> = {
-	"Dependency injection": "Swap a service",
-	"Structured concurrency": "Search docs and code",
-	"Typed errors": "Know what can fail",
-	Scheduling: "Retry with backoff",
-	"Unified schema": "Validate every result",
-	"Built-in tracing": "See every attempt",
+const mark = getAssetPath(
+	"/assets/effect-logo/Logo symbol/SVG/effect-logomark-black.svg",
+);
+
+const features = [
+	[CircleAlert, "Typed errors", "See which failures you need to handle."],
+	[Plug, "Dependency injection", "Catch missing services at compile time."],
+	[
+		GitFork,
+		"Structured concurrency",
+		"Cancel child tasks when a request ends.",
+	],
+	[Braces, "Unified schema", "Share validation across client and server."],
+	[Clock3, "Scheduling", "Retry temporary failures with backoff."],
+	[
+		ChartNoAxesGantt,
+		"Built-in tracing",
+		"Follow a request across async tasks.",
+	],
+] as const;
+
+// These are the two application boundaries checked in tests/model-change.test.ts.
+// The illustration never sends a prompt or needs a real API key.
+const callers = [
+	{
+		name: "Chat endpoint",
+		icon: MessageSquare,
+		issue: "Unhandled rate limit",
+		fix: "Returns HTTP 429",
+	},
+	{
+		name: "Summary job",
+		icon: FileText,
+		issue: "Missing API key",
+		fix: "API key provided",
+	},
+] as const;
+
+// One quiet pass from the updated model through the shared function to both
+// callers. The labels stay readable for the entire cycle, including on first paint.
+const period = 12;
+const connections = {
+	input: {
+		paths: ["M0 50 H100"],
+		delay: 0.5,
+		duration: 1.15,
+	},
+	output: {
+		paths: [
+			"M0 50 H16 C50 50 50 25 84 25 H100",
+			"M0 50 H16 C50 50 50 75 84 75 H100",
+		],
+		delay: 1.95,
+		duration: 1.55,
+	},
 };
 
-function details(frame?: SearchFrame) {
-	if (!frame) return overview;
-	const { offline, stage, delays, attempts, spans, documents } = frame;
-	const labels = { ...overview };
-	labels["Dependency injection"] = offline
-		? "Code search offline"
-		: "Code search online";
-	labels["Built-in tracing"] = "Tracing this request";
-	if (attempts)
-		labels["Structured concurrency"] = documents
-			? "Docs ready"
-			: "Searching in parallel";
-	if (delays.length) {
-		labels["Typed errors"] = "Service unavailable";
-		labels.Scheduling =
-			stage === "retry"
-				? `Running retry ${attempts - 1}`
-				: `Retry after ${delays.map((ms) => `${ms / 1000}s`).join(" → ")}`;
-	}
-	if (stage === "cache") labels["Unified schema"] = "Checking cache";
-	if (stage === "complete") {
-		const docCalls = spans.filter((span) => span.name === "docs").length;
-		labels["Structured concurrency"] =
-			docCalls === 1 ? "Docs searched once" : `${docCalls} docs searches`;
-		labels["Unified schema"] = spans.some((span) => span.name === "cache")
-			? "Cached data verified"
-			: "Live data verified";
-		labels["Built-in tracing"] =
-			`${spans.length} spans · ${(spans[0].end / 1000).toFixed(2)}s`;
-		if (!delays.length) {
-			labels["Typed errors"] = "No errors";
-			labels.Scheduling = "No retries";
-		}
-	}
-	return labels;
+function Connection({
+	side,
+	playing,
+}: {
+	side: keyof typeof connections;
+	playing: boolean;
+}) {
+	const { paths, delay, duration } = connections[side];
+	return (
+		<div className={`ef-change-wire ef-change-${side}`}>
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 100 100"
+				preserveAspectRatio="none"
+				fill="none"
+			>
+				{paths.map((d) => (
+					<g key={d} stroke="currentColor">
+						<path
+							d={d}
+							strokeOpacity={0.28}
+							vectorEffect="non-scaling-stroke"
+						/>
+						{playing && (
+							<motion.path
+								d={d}
+								strokeWidth="1.6"
+								strokeLinecap="round"
+								vectorEffect="non-scaling-stroke"
+								initial={{ pathLength: 0, pathOffset: 0, opacity: 0 }}
+								animate={{
+									pathLength: [0, 0.36, 0.36, 0],
+									pathOffset: [0, 0, 0.64, 1],
+									opacity: [0, 0.9, 0.9, 0],
+								}}
+								transition={{
+									delay,
+									duration,
+									times: [0, 0.29, 0.71, 1],
+									ease: "linear",
+									repeat: Infinity,
+									repeatDelay: period - duration,
+								}}
+							/>
+						)}
+					</g>
+				))}
+			</svg>
+		</div>
+	);
 }
 
-function message(frame?: SearchFrame) {
-	if (!frame) return "When one service fails, Effect can retry just that call.";
-	if (frame.stage === "complete") {
-		return frame.spans.some((span) => span.name === "cache")
-			? `Search returned ${frame.documents} live docs and ${frame.matches} cached code matches.`
-			: `Code search is back. All ${(frame.documents ?? 0) + (frame.matches ?? 0)} results came from live services.`;
-	}
-	if (frame.stage === "cache")
-		return "Code search is still down. Checking the last saved results.";
-	if (frame.delays.length)
-		return "Docs are ready. Effect retries only the code search.";
-	return frame.offline
-		? "Searching docs and code for “retry” while code search is offline."
-		: "Running the same search with both services online.";
-}
+function ServiceChange() {
+	const stage = useRef<HTMLDivElement>(null);
+	const inView = useInView(stage, { amount: 0.45 });
+	const quiet = useReducedMotion();
+	const [fixed, setFixed] = useState(false);
+	const playing = inView && !quiet;
+	const Status = fixed ? CircleCheck : CircleAlert;
+	const Arrow = fixed ? ArrowLeft : ArrowRight;
 
-const activeFeature: Record<SearchFrame["stage"], Feature> = {
-	binding: "Dependency injection",
-	search: "Structured concurrency",
-	backoff: "Scheduling",
-	retry: "Typed errors",
-	cache: "Unified schema",
-	complete: "Built-in tracing",
-};
+	return (
+		<figure
+			className="ef-change"
+			aria-label="How a change to an AI model affects two callers"
+		>
+			<div className="ef-change-stage" ref={stage}>
+				<div className="ef-change-source">
+					<div className="ef-change-head">
+						<span>Local model</span>
+						<ArrowRight size={16} aria-hidden="true" />
+						<strong>Hosted model</strong>
+					</div>
+					<ul>
+						<li>
+							<Gauge size={16} aria-hidden="true" />
+							Can hit rate limits
+						</li>
+						<li>
+							<KeyRound size={16} aria-hidden="true" />
+							Requires an API key
+						</li>
+					</ul>
+				</div>
+				<Connection side="input" playing={playing} />
+				<div className="ef-change-service">
+					<img src={mark} width={21} height={21} alt="Effect" />
+					Generate text
+					{playing && (
+						<motion.span
+							aria-hidden="true"
+							initial={{ opacity: 0 }}
+							animate={{ opacity: [0, 0.52, 0] }}
+							transition={{
+								duration: 1.2,
+								delay: 1.2,
+								ease: "easeInOut",
+								repeat: Infinity,
+								repeatDelay: period - 1.2,
+							}}
+						/>
+					)}
+				</div>
+				<Connection side="output" playing={playing} />
+				<ul className="ef-change-callers">
+					{callers.map(({ name, icon: Icon, issue, fix }) => (
+						<li key={name}>
+							<Icon size={18} strokeWidth={1.6} aria-hidden="true" />
+							<strong>{name}</strong>
+							<span>
+								<Status size={14} aria-hidden="true" />
+								{fixed ? fix : issue}
+							</span>
+						</li>
+					))}
+				</ul>
+			</div>
+			<figcaption>
+				<span aria-live="polite" aria-atomic="true">
+					{fixed
+						? "Both callers now pass the type check."
+						: "TypeScript flags both issues before you deploy."}
+					<span className="sr-only">
+						{callers
+							.map(
+								({ name, issue, fix }) => ` ${name}. ${fixed ? fix : issue}.`,
+							)
+							.join("")}
+					</span>
+				</span>
+				<button type="button" onClick={() => setFixed((value) => !value)}>
+					{fixed ? "Show issues" : "Show fixes"}
+					<Arrow size={15} aria-hidden="true" />
+				</button>
+			</figcaption>
+		</figure>
+	);
+}
 
 export function WhyEffect() {
-	const panel = useRef<HTMLOListElement>(null);
-	const visible = useInView(panel, { once: true, margin: "200px 0px" });
-	const reduced = useReducedMotion();
-	const controller = useRef<AbortController | null>(null);
-	const [frame, setFrame] = useState<SearchFrame>();
-	const [busy, setBusy] = useState(false);
-	const [error, setError] = useState(false);
-	useEffect(() => {
-		if (visible) void import("./searchRun").catch(() => {});
-	}, [visible]);
-	useEffect(() => () => controller.current?.abort(), []);
-
-	async function play() {
-		if (busy) return;
-		controller.current = new AbortController();
-		const { signal } = controller.current;
-		setBusy(true);
-		setError(false);
-		try {
-			const { runSearch } = await import("./searchRun");
-			if (!signal.aborted) await runSearch(!frame?.offline, setFrame, signal);
-		} catch {
-			if (!signal.aborted) {
-				setError(true);
-				setFrame(undefined);
-			}
-		} finally {
-			if (!signal.aborted) setBusy(false);
-		}
-	}
-
-	const captions = details(frame);
-	const current = frame && activeFeature[frame.stage];
-	const restore = frame?.offline;
 	return (
 		<section id="why-effect" className="ef-why" aria-labelledby="why-title">
 			<header className="ef-why-intro">
 				<div className="ef-label">Why Effect</div>
 				<h2 id="why-title">Keep complexity in&nbsp;check as you scale.</h2>
-				<p aria-live="polite" aria-atomic="true">
-					{error ? "The demo couldn’t run. Please try again." : message(frame)}
+				<p>
+					One programming model for your entire application. Errors,
+					dependencies, and concurrency stay explicit as your codebase grows.
 				</p>
 			</header>
-			<ol ref={panel} className="ef-flow" aria-label="How the search works">
-				{features.map((feature) => {
-					const currentStep =
-						busy &&
-						(feature === current ||
-							(feature === "Typed errors" && frame?.stage === "backoff"));
-					return (
-						<li
-							key={feature}
-							data-active={currentStep}
-							aria-current={busy && feature === current ? "step" : undefined}
-						>
-							<SearchSignal feature={feature} frame={frame} />
-							<div className="ef-flow-label">
-								<h3>{feature}</h3>
-								<motion.span
-									key={captions[feature]}
-									initial={reduced || !frame ? false : { opacity: 0.5, y: 2 }}
-									animate={{ opacity: 1, y: 0 }}
-									transition={{ duration: 0.32, ease: [0.37, 0, 0.22, 1] }}
-								>
-									{captions[feature]}
-								</motion.span>
-							</div>
-						</li>
-					);
-				})}
-			</ol>
-			<button
-				className="ef-simulate"
-				type="button"
-				onClick={play}
-				aria-disabled={busy}
-			>
-				{busy ? (
-					<span className="ef-progress" aria-hidden="true" />
-				) : restore ? (
-					<RotateCcw size={15} aria-hidden="true" />
-				) : (
-					<Play size={14} fill="currentColor" aria-hidden="true" />
-				)}
-				{busy
-					? "Running search…"
-					: error
-						? "Try again"
-						: restore
-							? "Restore service"
-							: "Simulate an outage"}
-			</button>
+			<ServiceChange />
+			<dl className="ef-why-features">
+				{features.map(([Icon, name, description]) => (
+					<div key={name}>
+						<dt>
+							<Icon size={17} strokeWidth={1.65} aria-hidden="true" />
+							{name}
+						</dt>
+						<dd>{description}</dd>
+					</div>
+				))}
+			</dl>
 		</section>
 	);
 }

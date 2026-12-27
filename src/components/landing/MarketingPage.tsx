@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getAssetPath } from "@/utils/assetPath";
 import { GridOverlay } from "../GridOverlay";
 import { Button } from "../ui/Button";
-import { EffectDaysNavigation } from "./EffectDaysNavigation";
 import { Footer } from "./Footer";
 import { Navigation } from "./Navigation";
 import "./marketing.css";
@@ -20,11 +19,7 @@ export function MarketingPage({
 			<a className="ef-skip" href="#main-content">
 				Skip to main content
 			</a>
-			{path.startsWith("/effect-days") ? (
-				<EffectDaysNavigation activePath={path} />
-			) : (
-				<Navigation themeable activePath={path} />
-			)}
+			<Navigation themeable activePath={path} />
 			<GridOverlay />
 			<main id="main-content" className="relative pt-16">
 				{children}
@@ -156,6 +151,8 @@ function Illustration({ art }: { art: Motif }) {
 							return (
 								<path
 									key={i}
+									className="ef-weave-strand"
+									style={{ animationDelay: `${-i * 170}ms` }}
 									d={`M-248 ${-32 + 64 * t} C-90 ${-32 + 64 * t} -94 ${-218 + 210 * t} 0 0 S90 ${32 - 64 * t} 248 ${32 - 64 * t}`}
 									opacity={opacity}
 								/>

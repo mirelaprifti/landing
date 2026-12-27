@@ -1,6 +1,5 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 
 export type Destination = {
@@ -21,7 +20,6 @@ export const groups: { label: string; links: Destination[] }[] = [
 	{
 		label: "Resources",
 		links: [
-			{ label: "What’s new", href: "/#whats-new" },
 			{ label: "Module of the Week", href: "/module-of-the-week" },
 			{
 				label: "Workshops",
@@ -30,6 +28,7 @@ export const groups: { label: string; links: Destination[] }[] = [
 			{
 				label: "Adoption partner",
 				href: "/adoption-partners/ziverge",
+				keywords: "Ziverge implementation training",
 				match: "/adoption-partners",
 			},
 		],
@@ -41,7 +40,6 @@ export const groups: { label: string; links: Destination[] }[] = [
 			{ label: "Effect Days", href: "/effect-days" },
 			{ label: "Jobs", href: "/effect-jobs" },
 			{ label: "Merch", href: "/merch" },
-			sponsorEffect,
 		],
 	},
 ];
