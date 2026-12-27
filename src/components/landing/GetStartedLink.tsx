@@ -6,7 +6,7 @@ export function GetStartedLink() {
   return (
     <motion.a
       className="ef-action"
-      href={getAssetPath("/docs/onboarding")}
+      href={getAssetPath("/docs/v4/onboarding")}
       initial="rest"
       animate="rest"
       whileHover={reduced ? undefined : "open"}

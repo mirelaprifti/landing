@@ -10,7 +10,7 @@ export type Destination = {
 };
 
 export const primary: Destination[] = [
-	{ label: "Docs", href: "/docs/onboarding", match: "/docs" },
+	{ label: "Docs", href: "/docs/v4/onboarding", match: "/docs" },
 	{ label: "Playground", href: "/play" },
 	{ label: "Blog", href: "/blog" },
 	{ label: "Enterprise", href: "/enterprise" },

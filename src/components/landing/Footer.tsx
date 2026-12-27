@@ -18,7 +18,7 @@ const groups: FooterGroup[] = [
 	{
 		title: "Learn",
 		links: [
-			{ label: "Documentation", href: "/docs/introduction", match: ["/docs"] },
+			{ label: "Documentation", href: "/docs/v4/onboarding", match: ["/docs"] },
 			{ label: "API reference", href: "/docs/api/v4" },
 			{ label: "Module of the Week", href: "/module-of-the-week" },
 			{

@@ -5,10 +5,11 @@ import { getAssetPath } from "@/utils/assetPath";
 import { groups, primary } from "./NavMenu";
 
 const guides = [
-	{ label: "Getting started", href: "/docs/onboarding" },
+	{ label: "Welcome to Effect", href: "/docs/v4/onboarding" },
 	{ label: "Why Effect?", href: "/docs/why-effect" },
 	{ label: "Introduction", href: "/docs/introduction" },
-	{ label: "API reference", href: "/docs/api/v3" },
+	{ label: "API reference", href: "/docs/api/v4" },
+	{ label: "API reference · v3 archive", href: "/docs/api/v3" },
 ].map((link) => ({ ...link, section: "Docs" }));
 
 const pages = [
