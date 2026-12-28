@@ -3,7 +3,6 @@ import { HeroCommandPanel } from "./HeroCommandPanel";
 import { WhyEffect } from "./WhyEffect";
 import { ProductionTalks } from "./ProductionTalks";
 import { AISection } from "./AISection";
-import { DeveloperQuotes } from "./QuotesSection";
 import { AdoptionFAQ } from "./AdoptionFAQ";
 import { ClosingCTA } from "./ClosingCTA";
 
@@ -25,7 +24,6 @@ export function LaunchLandingPage() {
 				<WhyEffect />
 				<ProductionTalks />
 				<AISection />
-				<DeveloperQuotes />
 				<AdoptionFAQ />
 				<ClosingCTA />
 			</div>
