@@ -82,11 +82,3 @@ body[data-section] main .es-intro :is(h1, h2) {
 		font-size: 13px;
 	}
 }
-@media (max-width: 380px) {
-	.es-intro .es-date {
-		display: contents;
-	}
-	.es-intro .es-date span::before {
-		content: none;
-	}
-}

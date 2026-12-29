@@ -32,15 +32,7 @@ export function LandingPage({ children }: LandingPageProps) {
           backgroundSize: "4px 4px",
         }}
       />
-      {/* Skip Navigation Link */}
-      <a
-        href="#main-content"
-        className="absolute -left-[9999px] z-[999] rounded-br-lg bg-zinc-200 px-6 py-4 font-semibold text-zinc-900 no-underline focus:left-0 focus:top-0 dark:bg-zinc-800 dark:text-white"
-      >
-        Skip to main content
-      </a>
-
-      <Navigation activePath="/" />
+      <Navigation skipToMain activePath="/" />
       <GridOverlay />
 
       {/* Vertical border lines container */}
@@ -54,7 +46,7 @@ export function LandingPage({ children }: LandingPageProps) {
       </div>
 
       {/* Main Content */}
-      <main id="main-content" className="ef-home relative w-full pt-16">
+      <main id="main-content" tabIndex={-1} className="ef-home relative w-full pt-16">
         <HeroSection />
         <SectionDivider />
         <WhyEffect />

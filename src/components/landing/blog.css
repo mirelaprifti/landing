@@ -51,6 +51,7 @@
 	background: var(--page-fade);
 }
 .eb-search input {
+	scroll-margin-top: 6rem;
 	min-width: 0;
 	width: 100%;
 	outline: none;
@@ -222,6 +223,7 @@ html:not(.dark) .eb-ui-logo {
 	display: none;
 }
 .eb-archive {
+	scroll-margin-top: 5rem;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) clamp(188px, 18vw, 212px);
 	align-items: start;
@@ -329,6 +331,7 @@ body[data-section] main .eb-topics button:focus-visible {
 	.eb-archive {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 18px;
+		align-content: start;
 	}
 	.eb-topics {
 		display: none;

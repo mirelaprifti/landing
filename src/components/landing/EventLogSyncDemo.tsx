@@ -1,5 +1,5 @@
 import { LockKeyhole } from "lucide-react";
-import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useState } from "react";
 
 /**
@@ -102,7 +102,6 @@ export function EventLogSyncDemo() {
 							<li key={s}>
 								<button
 									type="button"
-									aria-label={`Go to step ${i + 1}: ${s}`}
 									aria-current={i === stage ? "step" : undefined}
 									onClick={() => setStage(i)}
 									className={`cursor-pointer rounded-md border px-2 py-1 text-xs transition-colors ${
@@ -117,9 +116,8 @@ export function EventLogSyncDemo() {
 							</li>
 						))}
 					</ol>
-					<div
+					<fieldset
 						className="flex rounded-md border border-zinc-200 p-0.5 dark:border-zinc-800"
-						role="group"
 						aria-label="Transport encryption"
 					>
 						{[true, false].map((on) => (
@@ -131,13 +129,13 @@ export function EventLogSyncDemo() {
 								className={`cursor-pointer rounded px-2 py-1 text-xs transition-colors ${
 									encrypted === on
 										? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
-										: "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+										: "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
 								}`}
 							>
 								{on ? "Encrypted" : "Unencrypted"}
 							</button>
 						))}
-					</div>
+					</fieldset>
 				</div>
 
 				<div className="ef-log-panels grid gap-2">
@@ -159,7 +157,7 @@ export function EventLogSyncDemo() {
 						dashed={stage === 0}
 					>
 						{stage === 0 ? (
-							<span className="m-auto font-mono text-[0.625rem] text-zinc-500 italic">
+							<span className="m-auto font-mono text-[0.625rem] text-zinc-600 dark:text-zinc-400 italic">
 								offline
 							</span>
 						) : (

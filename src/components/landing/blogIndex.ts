@@ -178,7 +178,7 @@ export function createBlogIndex(posts: readonly BlogPost[], asOf: number) {
 				topic === "All"
 					? search
 						? matches.length
-						: articles.length
+						: mainList.length
 					: countFor(topic),
 		}));
 		const hits =

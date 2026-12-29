@@ -7,6 +7,7 @@ import { NavSearch } from "./NavSearch";
 import "./navigation.css";
 
 interface NavigationProps {
+	skipToMain?: boolean;
 	themeable?: boolean;
 	transparent?: boolean;
 	activePath?: string;
@@ -44,6 +45,7 @@ function SocialLinks({ mobile = false }: { mobile?: boolean }) {
 }
 
 export function Navigation({
+	skipToMain = false,
 	themeable = false,
 	transparent = false,
 	activePath = "/",
@@ -106,6 +108,11 @@ export function Navigation({
 				data-transparent={transparent || undefined}
 				data-banner={belowBanner || undefined}
 			>
+				{skipToMain && (
+					<a href="#main-content" className="ef-nav-skip">
+						Skip to main content
+					</a>
+				)}
 				<nav className="ef-nav-inner" aria-label="Main">
 					<a
 						className="ef-nav-brand"
@@ -132,13 +139,15 @@ export function Navigation({
 						<button
 							type="button"
 							className="ef-nav-search"
-							aria-label="Open search"
 							aria-haspopup="dialog"
 							aria-keyshortcuts="Meta+k Control+k"
 							onClick={() => search.current?.showModal()}
 						>
 							<Search size={17} aria-hidden="true" />
-							{docsSearch && <span>Search the docs…</span>}
+							<span className="sr-only">
+								{docsSearch ? "Search the docs" : "Open search"}
+							</span>
+							{docsSearch && <span aria-hidden="true">Search the docs…</span>}
 							<kbd>{shortcut}</kbd>
 						</button>
 						<SocialLinks />

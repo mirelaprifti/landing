@@ -183,14 +183,13 @@ export const BLOG_POSTS: BlogPost[] = [
 		slug: "effect-ui",
 		featured: true,
 		hasLocalContent: true,
-		title: "Effect UI: Bringing Effect to the Frontend",
+		title: "Introducing Effect UI",
 		excerpt:
 			"Build web, terminal, and native interfaces with one component model.",
 		date: "Nov 27, 2026",
 		readingTime: "5 min read",
 		tags: ["Effect"],
 		authors: [AUTHORS.devin],
-		headline: "Introducing Effect UI",
 		logo: "/assets/effect-ui/effect-ui-symbol-white.svg",
 		// From This Week in Effect #146, Community Highlights
 		builds: [

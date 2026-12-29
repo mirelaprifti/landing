@@ -312,7 +312,7 @@ body[data-section] main.ef-home h1 {
   flex: 1;
   justify-content: space-around;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 16px;
   opacity: 0.81;
 }
 .ef-trust img {
@@ -691,9 +691,6 @@ body[data-section] main .ef-story:focus-visible { outline-offset: -2px; }
   .ef-trust {
     padding: 20px 0;
   }
-  .ef-trust ul {
-    gap: 18px 26px;
-  }
   .ef-trust img {
     max-width: 106px;
     object-fit: contain;
@@ -703,8 +700,13 @@ body[data-section] main .ef-story:focus-visible { outline-offset: -2px; }
     margin-top: 20px;
   }
 }
-@media (max-width: 490px) {
-  .ef-trust ul { max-width: 290px; gap: 16px 24px; }
+@media (max-width: 680px) {
+  /* Keep the seven logos in two centered rows of four and three. */
+  .ef-trust ul {
+    width: min(100%, 332px);
+    gap: 18px clamp(10px, 10vw - 21px, 22px);
+  }
+  .ef-trust img { --logo-scale: 0.85; }
 }
 @container (min-width: 400px) and (max-width: 559px) {
   .ef-actions .ef-action { padding-inline: 12px; gap: 10px; font-size: 14px; }

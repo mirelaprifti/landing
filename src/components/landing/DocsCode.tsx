@@ -1,5 +1,6 @@
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
+import { scrollableCode } from "../../utils/scrollableCode";
 
 const TS_KEYWORDS = new Set([
 	"import",
@@ -104,7 +105,11 @@ export function CodeBlock({
 					</button>
 				</div>
 			)}
-			<pre>
+			<pre
+				ref={scrollableCode}
+				title={`${filename} code`}
+				className="focus-visible:outline-offset-[-3px]"
+			>
 				<code className={plain ? undefined : "tok-fg"}>
 					{plain ? children : highlightTs(children)}
 				</code>
