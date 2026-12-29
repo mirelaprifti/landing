@@ -72,6 +72,7 @@ export function FAQList({
 
 						{/* Answer */}
 						<div
+							inert={!isOpen}
 							className={`grid transition-all duration-300 ease-out ${
 								isOpen
 									? "grid-rows-[1fr] opacity-100"

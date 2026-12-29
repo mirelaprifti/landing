@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./cursor.css";
+@import "./effect-tokens.css";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -22,27 +23,6 @@
 	color: inherit !important;
 }
 
-/* GitHub code color scheme — the one palette for every snippet on the site.
-   Token values are copied from Shiki's github-light / github-dark themes,
-   which the API reference renders with; hand-authored snippets using these
-   tok-* classes are indistinguishable from real Shiki output. If the scheme
-   ever changes, change it here AND the shikiThemes in the API pages. */
-:root {
-	--tok-keyword: #cf222e;
-	--tok-string: #0a3069;
-	--tok-entity: #006b75;
-	--tok-constant: #0550ae;
-	--tok-comment: #6e7781;
-	--tok-fg: #1f2328;
-}
-.dark {
-	--tok-keyword: #ff7b72;
-	--tok-string: #a5d6ff;
-	--tok-entity: #87dfe1;
-	--tok-constant: #79c0ff;
-	--tok-comment: #8b949e;
-	--tok-fg: #e6edf3;
-}
 .tok-keyword {
 	color: var(--tok-keyword);
 }
@@ -95,7 +75,7 @@
 
 	/* Font Families */
 	--font-sans: Inter, sans-serif;
-	--font-mono: "JetBrains Mono", monospace;
+	--font-mono: var(--ef-mono);
 
 	/* Border Radius */
 	--radius: 8px;
@@ -119,13 +99,11 @@
 
 /* Theme-aware values for inline-style backgrounds (grid lines, fades, glows) */
 :root {
-	--page-fade: #ffffff;
 	--grid-line: rgba(228, 228, 231, 0.7);
 	--hero-glow-a: rgba(9, 9, 11, 0.05);
 	--hero-glow-b: rgba(9, 9, 11, 0.03);
 }
 .dark {
-	--page-fade: #09090b;
 	--grid-line: rgba(39, 39, 42, 0.7);
 	--hero-glow-a: rgba(255, 255, 255, 0.12);
 	--hero-glow-b: rgba(255, 255, 255, 0.08);

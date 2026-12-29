@@ -86,7 +86,7 @@ body[data-section] main .eb-search input:focus-visible {
 	padding: clamp(28px, 3vw, 40px);
 	background: var(--ef-panel);
 	border: 1px solid var(--rule);
-	border-radius: 12px;
+	border-radius: var(--ef-feature-radius);
 }
 .eb-art svg {
 	width: 100%;

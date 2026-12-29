@@ -1,5 +1,5 @@
 body[data-section] main .es-intro :is(h1, h2) {
-	font-size: clamp(36px, 3.8vw, 46px);
+	font-size: var(--ef-story-size);
 	line-height: 1.1;
 	font-weight: 590;
 	letter-spacing: -0.05em;
@@ -64,9 +64,6 @@ body[data-section] main .es-intro :is(h1, h2) {
 	height: 22px;
 }
 @media (max-width: 760px) {
-	body[data-section] main .es-intro :is(h1, h2) {
-		font-size: clamp(28px, 7vw, 38px);
-	}
 	.es-intro p {
 		margin-top: 10px;
 	}

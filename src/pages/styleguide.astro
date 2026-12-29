@@ -1,12 +1,16 @@
 ---
-import { TypographyStyleguidePage } from "@/components/landing/TypographyStyleguidePage";
+import { DesignSystemPage } from "@/components/landing/DesignSystemPage";
+import { BLOG_POSTS } from "../data/blog";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const story = BLOG_POSTS.find((post) => post.slug === "effect-ui");
+if (!story) throw new Error("Missing styleguide article");
 ---
 
 <BaseLayout
-  light
-  title="Styleguide - Effect"
-  description="Internal reference for the website's text elements and spacing in both themes."
+  themeable
+  title="Design system — Effect"
+  description="Color, typography, spacing and components for the Effect website."
 >
-  <TypographyStyleguidePage client:load />
+  <DesignSystemPage story={story} client:load />
 </BaseLayout>
