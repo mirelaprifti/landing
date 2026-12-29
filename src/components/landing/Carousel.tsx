@@ -11,10 +11,11 @@ type CarouselProps = {
   itemName: string;
   className: string;
   autoPlay?: boolean;
+  pageByView?: boolean;
   children: ReactNode;
 };
 
-export function Carousel({ id, label, itemName, className, children, autoPlay = false }: CarouselProps) {
+export function Carousel({ id, label, itemName, className, children, autoPlay = false, pageByView = false }: CarouselProps) {
   const count = Children.count(children);
   const track = useRef<HTMLUListElement>(null);
   const [range, setRange] = useState({ first: 0, last: count - 1 });
@@ -128,6 +129,10 @@ export function Carousel({ id, label, itemName, className, children, autoPlay = 
     const list = track.current;
     if (!list) return;
     let index = range.first + direction;
+    if (pageByView && !loop) {
+      const size = range.last - range.first + 1;
+      index = Math.max(0, Math.min(range.first + direction * size, count - size));
+    }
     if (loop && range.first === 0) {
       // Start on the identical copy that has a neighbour in the requested direction.
       const cycle = (list.children[count] as HTMLElement).offsetLeft;

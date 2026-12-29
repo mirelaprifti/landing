@@ -1,38 +1,61 @@
 .ef-production {
   max-width: 1180px;
   margin: auto;
-  padding: clamp(32px, 4vw, 48px) var(--page-gutter);
+  padding: var(--section-space) var(--page-gutter);
   scroll-margin-top: 64px;
 }
-.ef-production header { text-align: center; }
 .ef-production .ef-label { color: var(--secondary); }
+.ef-production-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 10px 0 clamp(20px, 2.4vw, 30px);
+}
 .ef-production h2 {
-  margin-top: 10px;
   font-size: clamp(30px, 3.3vw, 44px);
   line-height: 1.1;
 }
-.ef-production ul {
+.ef-production-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 8px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.ef-production-heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ef-production-talks {
+  --talk-inset: clamp(24px, 3vw, 36px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: var(--content-gap) 0 0;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  border-block: 1px solid var(--rule);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.ef-production li + li { border-left: 1px solid var(--rule); }
+.ef-production-talks > li:first-child { grid-row: span 2; }
+.ef-production-talks > li + li { border-left: 1px solid var(--rule); }
+.ef-production-talks > li:last-child { border-top: 1px solid var(--rule); }
 .ef-talk {
-  display: grid;
-  grid-template-rows: 36px 1fr auto;
-  justify-items: center;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   width: 100%;
   height: 100%;
-  padding: 0 clamp(12px, 2vw, 28px);
-  text-align: center;
+  padding: 28px 0 26px var(--talk-inset);
+  text-align: left;
   cursor: pointer;
 }
 .ef-talk-brand {
   display: flex;
   align-items: center;
+  min-height: 28px;
   gap: 6px;
   font-size: 27px;
   font-weight: 650;
@@ -42,81 +65,116 @@
 .ef-talk-brand img { width: auto; filter: brightness(0); }
 .dark .ef-talk-brand img { filter: brightness(0) invert(1); }
 .ef-talk-takeaway {
-  margin: 18px 0 22px;
-  max-width: 28ch;
-  font-size: clamp(17px, 1.5vw, 20px);
-  font-weight: 530;
-  line-height: 1.35;
-  letter-spacing: -.025em;
+  margin: 16px 0 22px;
+  max-width: 23ch;
+  font-size: clamp(19px, 1.8vw, 21px);
+  font-weight: 570;
+  line-height: 1.28;
+  letter-spacing: -.028em;
   text-wrap: balance;
+}
+:where(.ef-production-talks > li:first-child) .ef-talk {
+  padding: 32px var(--talk-inset) 26px 0;
+}
+.ef-production-talks > li:first-child .ef-talk-takeaway {
+  margin: 26px 0 18px;
+  font-size: clamp(36px, 4.65vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+}
+.ef-talk-quote {
+  max-width: 40ch;
+  margin-bottom: 32px;
+  color: var(--secondary);
+  font-size: clamp(18px, 1.65vw, 21px);
+  letter-spacing: -.018em;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 .ef-talk-byline {
   display: grid;
-  grid-template-columns: 44px auto;
-  gap: 2px 12px;
+  grid-template-columns: 48px auto;
   align-items: center;
-  text-align: left;
+  gap: 2px 12px;
+  margin-top: auto;
 }
-.ef-talk-byline img {
+.ef-talk-portrait {
   grid-row: span 2;
+  overflow: hidden;
+  border-radius: 50%;
+  isolation: isolate;
+  background: #e2e2e2;
+}
+.ef-talk-portrait img {
+  width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 50%;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
 }
 .ef-talk-speaker { font-size: 15px; font-weight: 500; }
 .ef-talk-watch {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 550;
   line-height: 1.4;
 }
-.ef-talk-watch svg { margin-left: -2px; }
-.ef-talk:is(:hover, :focus-visible) .ef-talk-watch span:first-of-type {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.ef-talk-play {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ef-ink);
+  color: var(--page-fade);
 }
+.ef-talk-play svg { margin-left: 1px; }
 .ef-talk-duration {
   color: var(--secondary);
   font: 400 12px/1.6 "JetBrains Mono", monospace;
 }
-.ef-production-enterprise {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0 7px;
-  margin-top: var(--content-gap);
-  font-size: 15px;
-  line-height: 1.6;
-  text-wrap: balance;
+.ef-talk:is(:hover, :focus-visible) .ef-talk-play + span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.ef-production-enterprise span { color: var(--secondary); }
-.ef-production-enterprise a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 520;
-  padding-block: 6px;
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .ef-talk-play { transition: transform 160ms ease-out; }
+  .ef-talk:hover .ef-talk-play { transform: scale(1.14); }
 }
-.ef-production-enterprise a:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 760px) {
-  .ef-production-enterprise {
-    max-width: 460px;
-    margin-inline: auto;
-    border-top: 1px solid var(--rule);
-    padding-top: 22px;
-    justify-content: start;
+
+.ef-production #testimonials { scroll-margin-top: 100px; }
+.ef-production .ef-voices {
+  --slide-gap: clamp(32px, 4vw, 56px);
+}
+.ef-production .ef-voices figure {
+  max-width: none;
+  gap: 18px;
+}
+.ef-production .ef-voices figure::before { display: none; }
+.ef-production .ef-voices blockquote { font-size: 16px; }
+.ef-production .ef-voices figcaption { font-size: 14px; }
+
+@media (max-width: 860px) {
+  .ef-production-talks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ef-production-talks > li:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .ef-production-talks > li + li { border-top: 1px solid var(--rule); }
+  .ef-production-talks > li:nth-child(2) { border-left: none; }
+  :where(.ef-production-talks > li:nth-child(2)) .ef-talk { padding-inline: 0 var(--talk-inset); }
+  :where(.ef-production-talks > li:first-child) .ef-talk { padding-inline: 0; }
+  .ef-production-talks > li:first-child .ef-talk-takeaway {
+    font-size: clamp(32px, 6vw, 44px);
+    max-width: 24ch;
   }
-  .ef-production ul { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
-  .ef-production li + li { border-left: none; border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 22px; }
-  .ef-talk {
-    padding: 0;
-    grid-template-rows: 28px auto auto;
-    justify-items: start;
-    text-align: left;
-  }
-  .ef-talk-brand { transform: scale(.85); transform-origin: left center; }
-  .ef-talk-takeaway { max-width: none; margin: 8px 0 14px; font-size: 16px; text-wrap: pretty; }
+}
+@media (max-width: 620px) {
+  .ef-production-heading { flex-direction: column; align-items: start; gap: 4px; margin-bottom: 14px; }
+  .ef-production-talks { grid-template-columns: minmax(0, 1fr); }
+  .ef-production-talks > li + li { border-left: none; }
+  .ef-talk { padding: 24px 0; }
+  .ef-production-talks > li:first-child .ef-talk-takeaway { margin: 18px 0 14px; }
+  .ef-talk-quote { margin-bottom: 22px; }
+  .ef-talk-takeaway { margin: 12px 0 18px; max-width: 28ch; font-size: 20px; }
+  .ef-talk-brand { transform: scale(.9); transform-origin: left center; }
 }

@@ -11,7 +11,6 @@ import { ModuleOfTheWeekSection } from "./ModuleOfTheWeekSection";
 import { Navigation } from "./Navigation";
 import { ProductionTalks } from "./ProductionTalks";
 import { WhyEffect } from "./WhyEffect";
-import { DeveloperQuotes } from "./QuotesSection";
 import { Sponsorship } from "./Sponsorship";
 
 function SectionDivider() {
@@ -69,16 +68,14 @@ export function LandingPage({ children }: LandingPageProps) {
         <SectionDivider />
         <ModuleOfTheWeekSection />
         <SectionDivider />
-        <DeveloperQuotes>
-          <Sponsorship />
-        </DeveloperQuotes>
-        <SectionDivider />
         <AdoptionFAQ />
         <SectionDivider />
         <ClosingCTA />
+        <SectionDivider />
+        <Sponsorship />
       </main>
 
-      <Footer hideCommunityBorder />
+      <Footer activePath="/" />
     </div>
   );
 }

@@ -1,17 +1,27 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Carousel } from "./Carousel";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
 
-const quotes = [
-	{
-		// https://x.com/rankintweets/status/2130992145355931802
-		text: "We're now processing >$1B/year on Effect workflows and it's 100% of our new code.",
-		author: "Adam Rankin",
-		company: "Warp",
-		logo: getAssetPath("/assets/test-logos/warp-logo-white.svg"),
-		logoHeight: 21,
-	},
+type DeveloperQuote = {
+	text: string;
+	author: string;
+	company: string;
+	logo?: string;
+	logoHeight?: number;
+	logoSize?: string;
+};
+
+export const warpQuote: DeveloperQuote = {
+	// https://x.com/rankintweets/status/2130992145355931802
+	text: "We're now processing >$1B/year on Effect workflows and it's 100% of our new code.",
+	author: "Adam Rankin",
+	company: "Warp",
+	logo: getAssetPath("/assets/test-logos/warp-logo-white.svg"),
+	logoHeight: 21,
+};
+
+const communityQuotes: DeveloperQuote[] = [
 	{
 		text: "The real-world impact is tangible: few production bugs, simple testing, and clear code organization.",
 		author: "Samuel Briole",
@@ -53,31 +63,45 @@ const quotes = [
 	},
 ];
 
-export function DeveloperQuotes({ children }: { children?: ReactNode }) {
+const quotes = [warpQuote, ...communityQuotes];
+
+export function DeveloperQuotes({ embedded = false }: { embedded?: boolean }) {
+  const carousel = (
+    <Carousel
+      id="ef-testimonials"
+      label="Developer testimonials"
+      itemName={embedded ? "testimonials" : "quote"}
+      className="ef-voices"
+      autoPlay={!embedded}
+      pageByView={embedded}
+    >
+      {(embedded ? communityQuotes : quotes).map(({ author, text, company, logo, logoHeight }) => (
+        <li key={author}>
+          <figure>
+            <blockquote>“{text}”</blockquote>
+            <figcaption>
+              <span>{author}</span>
+              {logo ? (
+                <img src={logo} alt={company} style={{ height: logoHeight }} loading="lazy" />
+              ) : (
+                <span>{company}</span>
+              )}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </Carousel>
+  );
+
+  if (embedded) return <div id="testimonials">{carousel}</div>;
+
   return (
     <section className="ef-quotes" id="testimonials" aria-labelledby="quotes-head">
       <header>
         <div className="ef-label">Community</div>
         <h2 id="quotes-head">What developers are saying</h2>
       </header>
-      <Carousel id="ef-testimonials" label="Developer testimonials" itemName="quote" className="ef-voices" autoPlay>
-        {quotes.map(({ author, text, company, logo, logoHeight }) => (
-          <li key={author}>
-            <figure>
-              <blockquote>“{text}”</blockquote>
-              <figcaption>
-                <span>{author}</span>
-                {logo ? (
-                  <img src={logo} alt={company} style={{ height: logoHeight }} loading="lazy" />
-                ) : (
-                  <span>{company}</span>
-                )}
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </Carousel>
-      {children}
+      {carousel}
     </section>
   );
 }
@@ -88,13 +112,7 @@ function QuoteCard({
 	company,
 	logo,
 	logoSize = "h-4",
-}: {
-	text: string;
-	author: string;
-	company: string;
-	logo?: string;
-	logoSize?: string;
-}) {
+}: DeveloperQuote) {
 	return (
 		<div className="flex h-[18.125rem] w-[calc(73.75rem*0.5-10px)] flex-shrink-0 flex-col rounded-md border border-zinc-300 bg-zinc-100/30 p-8 dark:border-zinc-700 dark:bg-zinc-900/30">
 			<p className="text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">

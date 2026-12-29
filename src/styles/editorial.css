@@ -394,28 +394,45 @@ body[data-section] main.ef-home h1 {
 .ef-quotes .ef-carousel-controls { margin-top: 32px; }
 .ef-sponsorship {
   display: grid;
-  grid-template-columns: clamp(108px, 13vw, 156px) 1fr auto;
+  grid-template-columns: clamp(108px, 13vw, 144px) minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(16px, 2vw, 28px);
-  margin-top: var(--section-space);
-  padding-right: var(--content-gap);
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--ef-panel);
-  scroll-margin-top: 112px;
+  gap: clamp(16px, 2vw, 24px);
+  max-width: 1180px;
+  margin: auto;
+  padding: clamp(28px, 3vw, 40px) var(--page-gutter);
+  scroll-margin-top: 64px;
   font-size: 15px;
   line-height: 1.55;
 }
-.ef-sponsor-text { padding-block: 26px; }
-.ef-sponsorship h3 { font-size: 24px; font-weight: 560; line-height: 1.2; }
+.ef-sponsorship h2 { font-size: 24px; line-height: 1.2; }
 .ef-sponsorship p { margin-top: 6px; color: var(--secondary); text-wrap: balance; }
 .ef-sponsor-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 20px;
+  margin-right: -10px;
+}
+.ef-sponsor-contact {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-right: -10px;
+  color: var(--secondary);
+}
+.ef-sponsor-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color .18s;
+}
+.ef-sponsor-email:is(:hover, :focus-visible) {
+  color: var(--ef-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .ef-sponsor-copy {
   display: grid;
@@ -497,18 +514,28 @@ body[data-section] main.ef-home h1 {
   12% { color: var(--heart-rose); }
   62% { color: var(--heart-sky); }
 }
+@media (700px < width <= 840px) {
+  .ef-sponsor-actions { flex-direction: column; margin-right: 0; }
+  .ef-sponsor-contact { margin-right: -10px; }
+  .ef-sponsor-tip { top: 100%; bottom: auto; }
+}
 @media (max-width: 700px) {
   .ef-sponsorship {
     grid-template-columns: 1fr;
     justify-items: center;
     gap: 0;
     text-align: center;
-    padding: 6px 20px 28px;
+    padding-block: 16px 32px;
   }
   .ef-sponsor-heart { width: 124px; }
-  .ef-sponsor-text { padding-block: 0 20px; max-width: 36ch; }
-  .ef-sponsor-actions { margin-right: 0; }
-  .ef-sponsor-tip { top: calc(100% + 2px); bottom: auto; }
+  .ef-sponsor-text { padding-bottom: 20px; max-width: 36ch; }
+  .ef-sponsor-actions { flex-wrap: wrap; margin-right: 0; }
+  .ef-sponsor-tip { top: 100%; bottom: auto; }
+}
+@media (max-width: 420px) {
+  .ef-sponsor-actions { flex-direction: column; }
+  .ef-sponsor-contact { margin-right: -10px; }
+  .ef-sponsor-tip { right: 50%; transform: translateX(50%); }
 }
 @media (max-width: 900px) {
   .ef-voices { grid-auto-columns: calc((100% - var(--slide-gap)) / 2); }
@@ -695,8 +722,7 @@ body[data-section] main .ef-story:focus-visible { outline-offset: -2px; }
 
 /* Keep the community monochrome except for the sponsorship heart. */
 body:has(.ef-home) :is([data-site-nav], footer),
-.ef-home > section:not(.ef-ai, .ef-modules, .ef-faq, .ef-quotes),
-.ef-quotes > :not(.ef-sponsorship),
+.ef-home > section:not(.ef-ai, .ef-modules, .ef-faq),
 .ef-sponsorship > :not(.ef-sponsor-heart) {
   filter: grayscale(1);
 }

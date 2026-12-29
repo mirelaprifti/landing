@@ -4,8 +4,6 @@ import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 
 interface FooterProps {
-	/** Older page layouts still pass this flag. The footer no longer has column borders. */
-	hideCommunityBorder?: boolean;
 	activePath?: string;
 }
 
@@ -132,6 +130,7 @@ export function Footer({ activePath }: FooterProps = {}) {
 							<h3 className="ef-label">{title}</h3>
 							<ul>
 								{links.map(({ label, href, match = [href] }) => {
+									if (activePath === "/" && href === sponsorEffect.href) return null;
 									const external = href.startsWith("https://");
 									const active = match.some((path) =>
 										activePath?.startsWith(path),

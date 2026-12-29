@@ -1,4 +1,4 @@
-import { Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -58,14 +58,13 @@ function SponsorContact() {
   }
 
   return (
-    <div className="ef-sponsor-actions">
-      <Button
+    <div className="ef-sponsor-contact">
+      <a
         href={`mailto:${email}?subject=${subject}&body=${body}`}
-        variant="primary"
-        className="min-h-11 whitespace-nowrap"
+        className="ef-sponsor-email"
       >
         Email us
-      </Button>
+      </a>
       <button
         type="button"
         className="ef-sponsor-copy"
@@ -93,10 +92,19 @@ export function Sponsorship() {
     <aside id="sponsorship" className="ef-sponsorship" aria-labelledby="sponsorship-title">
       <SponsorHeart />
       <div className="ef-sponsor-text">
-        <h3 id="sponsorship-title">{sponsorEffect.label}</h3>
-        <p>Your company can help fund the core library, developer tools, and docs.</p>
+        <h2 id="sponsorship-title">{sponsorEffect.label}</h2>
+        <p>Help fund Effect’s core library, developer tools, and documentation.</p>
       </div>
-      <SponsorContact />
+      <div className="ef-sponsor-actions">
+        <Button
+          href="https://github.com/sponsors/Effect-TS"
+          variant="secondary"
+          className="min-h-11 whitespace-nowrap"
+        >
+          Sponsor on GitHub <ArrowUpRight size={16} aria-hidden="true" />
+        </Button>
+        <SponsorContact />
+      </div>
     </aside>
   );
 }
