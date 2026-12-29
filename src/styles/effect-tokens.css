@@ -10,6 +10,10 @@
 	--ef-measure: 720px;
 	--ef-radius: 8px;
 	--ef-feature-radius: 12px;
+	--ef-fast: 150ms;
+	--ef-standard: 220ms;
+	--ef-slow: 350ms;
+	--ef-ease-out: cubic-bezier(0.2, 0, 0, 1);
 	--ef-focus-width: 2px;
 	--ef-focus-offset: 3px;
 	--page-fade: #ffffff;

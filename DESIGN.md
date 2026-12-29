@@ -144,3 +144,48 @@ The CSS file is the source for exact values in both themes. Choose a token by it
 The live reference is `/styleguide`. The previous examples at `/styleguide/legacy` document older pages for migration. In the prototype, start with `MarketingPage`, `PageIntro`, `Action`, `Button`, `StoryIntro`, `Byline`, and `CodeBlock`. The corresponding styles live in `src/styles` and `src/components/landing`.
 
 When a pattern repeats, update the shared component or token first. Include the live example, usage guidance, and light and dark screenshots in the same change. Keep a page-specific exception scoped to that page and record why it exists. In the original project, link this file from the contributor guide and point to the equivalent local components as they are adopted.
+
+## Using the v2 kit
+
+Extract the entire archive and open `starter.html` in a browser. It reads the included stylesheet locally. Toggle the theme and narrow the window to see the same split stack into reading order. The starter uses installed fonts with a system fallback. Load the project’s authorized fonts when integrating it.
+
+- **DESIGN.md** defines shared decisions and page patterns. The stylesheet holds their values.
+- **COMPONENTS.md** is generated from the live explorer. Treat the TSX as usage examples. Bring over behavior, labels and states using the original project’s own components.
+- **AGENTS.md** contains instructions to merge into the project’s existing guidance. Preserve local commands.
+- **REVIEW.md** provides a pull request template, migration record and release notes.
+
+### Decisions to make before drawing a page
+
+| Question | Prefer | Avoid |
+| --- | --- | --- |
+| Where should I look first? | A single lead with one clear action | Several equally prominent actions or featured stories |
+| How can I assess this claim? | A working example or labeled result nearby | A decorative graphic carrying the explanation |
+| What belongs together? | Consistent columns, repeated spacing and thin rules | Nested cards or shifting visual widths |
+| What changes when I open it? | Preserve the headline and full author/date group | Moving the date above the heading or changing classification |
+| Where can I find related material? | Dedicated series spaces and a continuous archive | Repeating the lead in several equally prominent lists |
+
+### Art direction
+
+Start with the concept. Use a stack to explain layers, a weave for collaboration, or a sequence for dependencies. Draw related diagrams in the same projection. Keep stroke weight, arrowheads, radii and endpoint shapes consistent at final display size. Label the starting point and the result. Add a legend for unfamiliar notation and include a text equivalent for meaningful diagrams.
+
+Keep dots and halftones away from text. Test at actual size, at fractional zoom and on high-density screens. If the texture shimmers, reduce density or use solid silhouettes. Fade decoration toward the surrounding surface. Check both themes individually. Use unique IDs for repeated SVG definitions.
+
+Use approved partner artwork and respect its clear space. Adjust each mark by visible mass, baseline and negative space. Compare wide wordmarks and compact symbols side by side at phone size. Preserve aspect ratio. Give a standalone logo the company name as its alternative text and omit duplicate announcements beside visible names.
+
+Choose documentary photography with a clear subject. Preserve faces and gestures across crops. Reserve image dimensions, set a deliberate focal point and provide a neutral fallback. Retain the source, credit and permission with the asset. Keep text on an opaque surface when an image has unpredictable contrast.
+
+### Motion reference
+
+| Role | Token | Example |
+| --- | --- | --- |
+| Immediate feedback | `--ef-fast` · 150ms | Hover fill or copy confirmation |
+| Small transition | `--ef-standard` · 220ms | A disclosure opening |
+| Illustration | `--ef-slow` · 350ms | A short movement between two steps |
+
+Use `--ef-ease-out` for arrival. Let a new input interrupt the current transition. Apply interactive state immediately, including focus and expanded state. Keep confirmation text available long enough to read. Under reduced motion, show the result directly and disable decorative loops and smooth scrolling. Never hide an explanation until an animation finishes.
+
+### Writing and recovery
+
+Lead with what the reader can do. Use sentence case and keep API names, package names, brand spelling and terminal commands exact. Prefer “Open playground” to “Get started” when that is the destination. Use “Copy command” before a copy, “Copied” after success, and “Select the command and copy it manually” after a failure.
+
+Name the problem and the next step. For example, “No articles match this search. Clear filters” or “Couldn’t save. Your draft is still here. Try again.” Only promise retained data when the application keeps it. Associate errors with the field, keep submitted values, and announce the result once. Avoid announcing each keystroke. Test singular, plural and zero counts, long translations and missing optional metadata. Show the time zone for live events.

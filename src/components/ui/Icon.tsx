@@ -163,6 +163,8 @@ const ICONS = {
 
 export type IconName = keyof typeof ICONS;
 
+export const iconNames = Object.keys(ICONS) as IconName[];
+
 export interface IconProps extends ComponentPropsWithoutRef<"svg"> {
 	name: IconName;
 }

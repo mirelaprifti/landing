@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 interface SegmentedControlProps<T extends string | number> {
@@ -20,6 +20,7 @@ export function SegmentedControl<T extends string | number>({
 	options,
 	value,
 }: SegmentedControlProps<T>) {
+	const reduced = useReducedMotion();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const buttonRefs = useRef<Map<T, HTMLButtonElement>>(new Map());
 	const [indicatorStyle, setIndicatorStyle] = useState({
@@ -32,15 +33,26 @@ export function SegmentedControl<T extends string | number>({
 		const activeButton = buttonRefs.current.get(value);
 		const container = containerRef.current;
 
-		if (activeButton && container) {
+		if (!activeButton || !container) return;
+		const measure = () => {
 			const containerRect = container.getBoundingClientRect();
 			const buttonRect = activeButton.getBoundingClientRect();
 
 			const left = buttonRect.left - containerRect.left;
 			const width = buttonRect.width;
 
-			setIndicatorStyle({ left, width });
+			setIndicatorStyle((prev) =>
+				prev.left === left && prev.width === width ? prev : { left, width },
+			);
+		};
+		measure();
+		const observer = new ResizeObserver(measure);
+		observer.observe(container);
+		for (const option of options) {
+			const button = buttonRefs.current.get(option);
+			if (button) observer.observe(button);
 		}
+		return () => observer.disconnect();
 	}, [value, options]);
 
 	// Set button ref
@@ -64,6 +76,7 @@ export function SegmentedControl<T extends string | number>({
 					ref={setButtonRef(option)}
 					onClick={() => !disabled && onChange(option)}
 					disabled={disabled}
+					aria-pressed={option === value}
 					className={`
             relative z-10 px-3 py-1.5 text-sm font-mono rounded-md transition-colors duration-200 flex-1 text-center cursor-pointer
             ${
@@ -85,11 +98,15 @@ export function SegmentedControl<T extends string | number>({
 					left: indicatorStyle.left,
 					width: indicatorStyle.width,
 				}}
-				transition={{
-					type: "spring",
-					visualDuration: 0.3,
-					bounce: 0.0,
-				}}
+				transition={
+					reduced
+						? { duration: 0 }
+						: {
+								type: "spring",
+								visualDuration: 0.3,
+								bounce: 0.0,
+							}
+				}
 				style={{ zIndex: 0 }}
 			/>
 		</div>

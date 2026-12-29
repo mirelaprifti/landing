@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { type ReactNode, useId } from "react";
 import { getAssetPath } from "@/utils/assetPath";
 import { GridOverlay } from "../GridOverlay";
 import { Button } from "../ui/Button";
@@ -26,7 +26,7 @@ export function MarketingPage({
 	);
 }
 
-type Motif =
+export type Motif =
 	| "sheets"
 	| "layers"
 	| "signal"
@@ -41,13 +41,14 @@ const mark = getAssetPath(
 );
 
 // One continuous family of engraved contours. Use a single dot pitch and a soft falloff at the edges.
-function Illustration({ art }: { art: Motif }) {
+export function Illustration({ art }: { art: Motif }) {
+	const uid = useId();
 	const contours = Array.from({ length: 37 }, (_, i) => i);
 	return (
 		<svg className="ef-print" viewBox="-250 -136 500 272" aria-hidden="true">
 			<defs>
 				<pattern
-					id="ef-paper"
+					id={`${uid}-paper`}
 					patternUnits="userSpaceOnUse"
 					width="5"
 					height="5"
@@ -55,14 +56,14 @@ function Illustration({ art }: { art: Motif }) {
 					<circle cx="2.5" cy="2.5" r=".7" fill="currentColor" />
 				</pattern>
 				<pattern
-					id="ef-dots"
+					id={`${uid}-dots`}
 					patternUnits="userSpaceOnUse"
 					width="4"
 					height="4"
 				>
 					<circle cx="2" cy="2" r="1.52" fill="currentColor" />
 				</pattern>
-				<mask id="ef-emblem" style={{ maskType: "alpha" }}>
+				<mask id={`${uid}-emblem`} style={{ maskType: "alpha" }}>
 					<image href={mark} x="-90" y="-90" width="180" height="180" />
 				</mask>
 			</defs>
@@ -71,7 +72,7 @@ function Illustration({ art }: { art: Motif }) {
 				y="-136"
 				width="500"
 				height="272"
-				fill="url(#ef-paper)"
+				fill={`url(#${uid}-paper)`}
 				opacity=".26"
 			/>
 			{art === "mark" && (
@@ -80,8 +81,8 @@ function Illustration({ art }: { art: Motif }) {
 					y="-90"
 					width="180"
 					height="180"
-					fill="url(#ef-dots)"
-					mask="url(#ef-emblem)"
+					fill={`url(#${uid}-dots)`}
+					mask={`url(#${uid}-emblem)`}
 				/>
 			)}
 			{art === "structure" && (
@@ -98,12 +99,12 @@ function Illustration({ art }: { art: Motif }) {
 							/>
 							<path
 								d="M0 -31 L26 -45 V49 L0 63Z"
-								fill="url(#ef-dots)"
+								fill={`url(#${uid}-dots)`}
 								stroke="none"
 							/>
 							<path
 								d="M-26 -45 L0 -59 L26 -45 L0 -31 Z"
-								fill="url(#ef-paper)"
+								fill={`url(#${uid}-paper)`}
 								stroke="none"
 							/>
 						</g>
@@ -121,7 +122,7 @@ function Illustration({ art }: { art: Motif }) {
 						/>
 						<path
 							d="M-126 0 0 -66 126 0 0 66Z"
-							fill="url(#ef-dots)"
+							fill={`url(#${uid}-dots)`}
 							opacity={0.55 - offset / 150}
 						/>
 					</g>
@@ -201,6 +202,7 @@ function Illustration({ art }: { art: Motif }) {
 							);
 						}
 					}
+					return null;
 				})}
 			</g>
 		</svg>

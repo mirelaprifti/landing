@@ -168,12 +168,17 @@ export function ThemeToggle() {
 
 	// Read stored preference on mount
 	useEffect(() => {
-		const stored = localStorage.getItem("theme") as Theme | null;
-		if (stored === "light" || stored === "dark") {
-			setTheme(stored);
-		} else {
-			setTheme("system");
-		}
+		const read = () => {
+			const stored = localStorage.getItem("theme");
+			setTheme(stored === "dark" || stored === "light" ? stored : "system");
+		};
+		read();
+		const observer = new MutationObserver(read);
+		observer.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ["class"],
+		});
+		return () => observer.disconnect();
 	}, []);
 
 	// Listen for system preference changes when in system mode
@@ -212,6 +217,7 @@ export function ThemeToggle() {
 					type="button"
 					onClick={() => setAndApply(opt.value)}
 					aria-label={opt.label}
+					aria-pressed={theme === opt.value}
 					className={`flex items-center justify-center rounded-md px-2 py-1.5 text-sm transition-colors ${
 						theme === opt.value
 							? "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-white"
