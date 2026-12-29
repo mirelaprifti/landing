@@ -122,7 +122,7 @@ export function BlogPage({ asOf }: { asOf: number }) {
 	const search = useRef<HTMLInputElement>(null);
 	const archive = useRef<HTMLElement>(null);
 	const { posts, page, pages, count, options } = results(filters);
-	const highlights = !query.trim();
+	const highlights = tag === "All" && !query.trim();
 	const years = new Map<string, BlogPost[]>();
 	for (const post of posts) {
 		const year = post.date.slice(-4);
@@ -148,11 +148,21 @@ export function BlogPage({ asOf }: { asOf: number }) {
 		setFilters(next);
 		const url = updateUrl(new URL(location.href), next);
 		if (url.href !== location.href) {
-			if (switchingTopics || (patch.query !== undefined && query))
+			if (patch.query !== undefined && query)
 				history.replaceState(null, "", url);
 			else history.pushState(null, "", url);
 		}
-		if (switchingTopics || patch.oldest !== undefined) {
+		if (patch.page && patch.page > page) {
+			requestAnimationFrame(() => {
+				const links =
+					archive.current?.querySelectorAll<HTMLAnchorElement>(".eb-row h3 a");
+				links?.[posts.length]?.focus({ preventScroll: true });
+			});
+		} else if (patch.query !== undefined) {
+			if (search.current && search.current.getBoundingClientRect().top < 80) {
+				window.scrollTo({ top: 0 });
+			}
+		} else if (switchingTopics || patch.oldest !== undefined) {
 			requestAnimationFrame(() => {
 				archive.current?.focus({ preventScroll: true });
 				archive.current?.scrollIntoView();
@@ -283,7 +293,10 @@ export function BlogPage({ asOf }: { asOf: number }) {
 						))}
 						{!count && (
 							<div className="eb-empty">
-								<p>No articles match your search.</p>
+								<p>
+									No posts match your search
+									{tag !== "All" ? ` in ${topicName(tag)}` : ""}.
+								</p>
 								<button
 									type="button"
 									onClick={() => {

@@ -44,6 +44,7 @@ export default defineConfig({
 		"/spread-the-effect": "/community-hub",
 	},
 	vite: {
+		optimizeDeps: { exclude: ["@resvg/resvg-js"] },
 		define: { "import.meta.env.INVITE_API": JSON.stringify(serveInvites) },
 		plugins: [tailwindcss()],
 		resolve: {

@@ -38,7 +38,7 @@ it("separates both series and the lead story from the article archive", () => {
 	const modules = byDate.filter((post) => post.tags.includes(MODULE));
 	expect(index.modules).toEqual(modules);
 	expect(allPages({ ...defaults, tag: MODULE })).toEqual(modules);
-	expect(index.results(defaults).options[0].total).toBe(articles.length + 1);
+	expect(index.results(defaults).options[0].total).toBe(articles.length);
 	expect(allPages({ ...defaults, oldest: true })).toEqual(
 		[...articles].reverse(),
 	);

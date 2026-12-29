@@ -232,14 +232,14 @@ export function PlaygroundMockPage() {
 		>
 			<Navigation activePath="/play" />
 			<main className="mx-auto flex h-full max-w-[77.75rem] flex-col pt-16 md:px-8 md:pb-6">
-				<header className="flex shrink-0 items-center gap-2 px-3 py-4 max-[370px]:gap-1 max-[370px]:px-2 md:gap-4 md:px-0 md:py-5">
+				<header className="flex shrink-0 items-center gap-2 px-3 py-4 max-[370px]:px-2 md:gap-4 md:px-0 md:py-5">
 					<h1 className="text-lg font-semibold tracking-tight max-[370px]:text-base sm:text-3xl">
 						Playground
 					</h1>
 					<VersionSwitch
 						value={version}
 						onChange={setVersion}
-						className="max-[370px]:[&_button]:px-2"
+						className="max-[370px]:[&_button]:px-1.5"
 					/>
 					<div className="ml-auto flex gap-1 sm:gap-2">
 						<Button
@@ -362,16 +362,15 @@ export function PlaygroundMockPage() {
 									<span
 										// biome-ignore lint/suspicious/noArrayIndexKey: fixed source line numbers
 										key={i}
-										className="block w-max min-w-full pr-5 hover:bg-zinc-100/60 dark:hover:bg-zinc-800/40"
+										className="block w-max min-w-full pr-4 max-sm:w-full max-sm:whitespace-pre-wrap max-sm:wrap-anywhere max-sm:pl-9 max-sm:pr-2 hover:bg-zinc-100/60 dark:hover:bg-zinc-800/40"
 									>
 										<span
-											className="inline-block w-11 pr-4 text-right text-zinc-400 select-none md:w-16 md:pr-6 dark:text-zinc-500"
+											className="inline-block w-11 pr-4 max-sm:-ml-9 max-sm:w-9 max-sm:pr-3 text-right text-zinc-400 select-none md:w-16 md:pr-6 dark:text-zinc-500"
 											aria-hidden="true"
 										>
 											{i + 1}
 										</span>
 										{highlight(line)}
-										{"\n"}
 									</span>
 								))}
 							</code>
