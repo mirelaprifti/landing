@@ -31,7 +31,7 @@ function Section({
 	children,
 }: {
 	id: keyof typeof sections;
-	description: string;
+	description?: string;
 	children: ReactNode;
 }) {
 	return (
@@ -39,7 +39,7 @@ function Section({
 			<div className="ds-grid">
 				<header>
 					<h2 id={`ds-${id}`}>{sections[id]}</h2>
-					<p>{description}</p>
+					{description && <p>{description}</p>}
 				</header>
 				<div className="ds-examples">{children}</div>
 			</div>
@@ -138,10 +138,7 @@ export function DesignSystemPage({ story }: { story: BlogPost }) {
 						Download kit
 					</Button>
 				</header>
-				<Section
-					id="color"
-					description="Use neutrals for the interface. Reserve color for status and syntax."
-				>
+				<Section id="color">
 					<Palette />
 				</Section>
 				<Section
@@ -154,7 +151,7 @@ export function DesignSystemPage({ story }: { story: BlogPost }) {
 						["section", "Built for production", "26–39px · 570 · 1.15"],
 						["story", "Introducing Effect UI", "28–46px · 590 · 1.1"],
 						["prose", "A request can fail.", "17–18px · 400 · 1.72"],
-						["body", "Read the guide to get started.", "16px · 400 · 1.5"],
+						["body", "Read the guide.", "16px · 400 · 1.5"],
 						["metadata", "Devin Jameson · Nov 27, 2026", "13–14px · 440–550"],
 						["code", "bun add effect", "14px · 400 · 1.5"],
 					].map(([role, copy, spec]) => (
@@ -166,10 +163,7 @@ export function DesignSystemPage({ story }: { story: BlogPost }) {
 						</div>
 					))}
 				</Section>
-				<Section
-					id="layout"
-					description="Align sections to a 1,180px frame. Keep reading width within 720px."
-				>
+				<Section id="layout" description="1,180px frame · 720px text width">
 					<dl className="ds-spacing">
 						{[
 							["Page gutter", "--page-gutter", "18–40px"],
@@ -187,10 +181,7 @@ export function DesignSystemPage({ story }: { story: BlogPost }) {
 						))}
 					</dl>
 				</Section>
-				<Section
-					id="components"
-					description="Use one primary action per task. Keep keyboard focus visible."
-				>
+				<Section id="components">
 					<Explorer story={story} />
 				</Section>
 			</div>

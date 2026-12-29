@@ -12,7 +12,7 @@ import tokens from "../../styles/effect-tokens.css?raw";
 
 const components = [
 	"# Effect website components",
-	"These are prototype usage examples. The kit contains the token stylesheet and standalone HTML starter. React implementations live in the source paths below. Supply host data and callbacks, and map imports to local equivalents. Keep the host router, theme provider and asset base.",
+	"Adapt imports, data and callbacks to your project.",
 	...names.map((name) => {
 		const [group, usage, states] = catalog[name];
 		return [

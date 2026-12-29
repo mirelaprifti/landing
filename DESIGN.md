@@ -1,19 +1,9 @@
 # Effect website
 
-## Color
+Import `src/styles/effect-tokens.css`. Apply `.ef-market` to the page wrapper and `html.dark` for dark mode. See `starter.html`.
 
-Use the shared CSS variables. Use `--ef-ink` for text, `--secondary` for supporting details and `--rule` for dividers. Reserve color for status and syntax. Pair status colors with text or an icon.
-
-## Typography
-
-Use Inter for text and JetBrains Mono for labels and code. Use sentence case. Keep one clear page title and a maximum reading width of 720px.
-
-## Spacing
-
-Center a 1,180px frame including 18–40px gutters. Align adjacent sections. Leave 24–36px between columns and 36–64px inside sections. Stack columns when the content stops fitting.
-
-## Components
-
-Reuse existing components. Give one action visual priority. Keep focus visible, label icon buttons and respect reduced motion.
-
-Import `src/styles/effect-tokens.css` once. Use `.ef-market` on the page wrapper and `html.dark` for dark mode. Open `starter.html` for a working example.
+- **Color** — `--ef-ink` for text, `--secondary` for details, `--rule` for dividers. Pair status colors with labels or icons.
+- **Type** — Inter for text, JetBrains Mono for labels and code. Use sentence case.
+- **Layout** — Center a 1,180px frame. Limit text to 720px. Stack columns when space runs out.
+- **Spacing** — 18–40px gutters, 24–36px gaps, 36–64px section padding.
+- **Components** — One primary action per task. Label icon buttons, keep focus visible and respect reduced motion.

@@ -34,14 +34,7 @@ import { FAQList } from "../FAQList";
 import { HeroCommandPanel } from "../HeroCommandPanel";
 import { ResourceCard } from "../ResourceCard";
 import { VideoButton } from "../VideoButton";
-import {
-	type ComponentName,
-	catalog,
-	example,
-	groups,
-	names,
-	sourcePath,
-} from "./catalog";
+import { type ComponentName, catalog, example, groups, names } from "./catalog";
 
 const VolumeToggle = lazy(async () => ({
 	default: (await import("@/components/ui/VolumeToggle")).VolumeToggle,
@@ -172,7 +165,7 @@ function Buttons({ soldOut }: { soldOut: boolean }) {
 								Saved
 							</>
 						) : (
-							"Save example"
+							"Save"
 						)}
 					</Button>
 				)}
@@ -182,7 +175,7 @@ function Buttons({ soldOut }: { soldOut: boolean }) {
 					"\n\n" +
 					(soldOut
 						? `<SoldOutButton size="${size}" />`
-						: `<Button type="button" variant="${variant}" size="${size}"${busy ? ' disabled aria-busy="true"' : state === "Disabled" ? " disabled" : " onClick={save}"}>${busy ? "Saving…" : "Save example"}</Button>`)}
+						: `<Button type="button" variant="${variant}" size="${size}"${busy ? ' disabled aria-busy="true"' : state === "Disabled" ? " disabled" : " onClick={save}"}>${busy ? "Saving…" : "Save"}</Button>`)}
 			</Snippet>
 		</>
 	);
@@ -197,12 +190,11 @@ function IconLibrary() {
 	return (
 		<>
 			<label className="ds-field">
-				Find an icon
+				Search icons
 				<input
 					type="search"
 					value={query}
 					onChange={(e) => setQuery(e.target.value)}
-					placeholder="Search by name"
 				/>
 			</label>
 			<div className="ds-icons">
@@ -222,7 +214,7 @@ function IconLibrary() {
 			<output>
 				{filtered.length
 					? `${filtered.length} icons · selected ${selected}`
-					: "No matching icons. Try arrow or book."}
+					: "No matching icons."}
 			</output>
 			<Snippet>{example("Icon").replace("arrow-right", selected)}</Snippet>
 		</>
@@ -294,7 +286,7 @@ function Demo({
 				return (
 					<div className="ds-row">
 						<ThemeToggle />
-						<span>Applies to the whole site</span>
+						<span>Site-wide</span>
 					</div>
 				);
 			case "FAQList":
@@ -307,8 +299,7 @@ function Demo({
 							},
 							{
 								question: "Where do I find the tokens?",
-								answer:
-									"Download the kit at the top of this guide. It includes the CSS tokens.",
+								answer: "In the downloadable kit.",
 							},
 						]}
 					/>
@@ -420,20 +411,22 @@ function Demo({
 						<Button type="button" onClick={() => setOn(!on)}>
 							{on ? "Pause" : "Play"} animation
 						</Button>
-						<span>Respects reduced motion</span>
 					</div>
 				);
 			case "VolumeToggle":
 				return (
-					<div className="ds-sound">
-						<Suspense fallback="Loading control…">
-							<VolumeToggle
-								previewOnly
-								isMuted={!on}
-								onToggle={() => setOn(!on)}
-							/>
-						</Suspense>
-					</div>
+					<>
+						<span>Silent preview</span>
+						<div className="ds-sound">
+							<Suspense fallback="Loading…">
+								<VolumeToggle
+									previewOnly
+									isMuted={!on}
+									onToggle={() => setOn(!on)}
+								/>
+							</Suspense>
+						</div>
+					</>
 				);
 		}
 	}
@@ -456,11 +449,13 @@ export function Explorer({ story }: { story: BlogPost }) {
 		window.addEventListener("popstate", sync);
 		return () => window.removeEventListener("popstate", sync);
 	}, []);
-	const [, description, states] = catalog[name];
+
 	return (
 		<>
 			<div className="ds-picker">
-				<label htmlFor="ds-component">Choose a component</label>
+				<label className="sr-only" htmlFor="ds-component">
+					Component
+				</label>
 				<Select
 					id="ds-component"
 					value={name}
@@ -487,18 +482,11 @@ export function Explorer({ story }: { story: BlogPost }) {
 				</Select>
 			</div>
 			<div className="ds-box">
-				<div className="ds-info" aria-live="polite">
-					<h3>{name}</h3>
-					<p>{description}</p>
-					{name !== "Button" && name !== "SoldOutButton" && (
-						<small>{states}</small>
-					)}
-				</div>
+				<h3 className="sr-only" aria-live="polite">
+					{name}
+				</h3>
 				<Demo key={name} name={name} story={story} />
 			</div>
-			<p className="ds-file">
-				Source <code>{sourcePath(name)}</code>
-			</p>
 		</>
 	);
 }
