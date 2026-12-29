@@ -1,11 +1,24 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { PartnersPage } from "@/components/landing/PartnersPage";
----
+import { sponsorEffect } from "@/data/partners";
+import { getAssetPath } from "@/utils/assetPath";
 
-<BaseLayout
-  title="Effect partners"
-  description="The companies that adopt Effect, fund its development and help other teams ship it in production."
->
-  <PartnersPage client:load />
-</BaseLayout>
+const adoption = getAssetPath("/adoption-partners/ziverge");
+const sponsorship = getAssetPath(sponsorEffect.href);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Effect adoption and sponsorship</title>
+    <!-- Fragments are only available in the browser. Preserve old sponsorship links. -->
+    <script define:vars={{ adoption, sponsorship }}>
+      location.replace(location.hash === "#sponsorship" ? sponsorship : adoption);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${adoption}`} /></noscript>
+  </head>
+  <body>
+    <a href={adoption}>Ziverge</a>
+    <a href={sponsorship}>{sponsorEffect.label}</a>
+  </body>
+</html>

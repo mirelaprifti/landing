@@ -121,7 +121,7 @@ export function RealWorldExampleSection() {
 											return (
 												<div
 													key={i}
-													className={`flex transition-colors ${isHighlighted ? "bg-violet-500/10" : ""}`}
+													className={`flex transition-colors ${isHighlighted ? "bg-sky-500/10" : ""}`}
 												>
 													<span className="w-6 pr-3 text-right text-zinc-600 select-none">
 														{lineNum}
@@ -149,7 +149,7 @@ export function RealWorldExampleSection() {
 								onMouseLeave={() => setActiveAnnotation(null)}
 								className={`rounded-lg border p-4 text-left transition-all ${
 									activeAnnotation === index
-										? "border-violet-500/50 bg-violet-500/10"
+										? "border-sky-500/50 bg-sky-500/10"
 										: "border-zinc-800 bg-zinc-900/50 hover:border-zinc-700"
 								}`}
 							>

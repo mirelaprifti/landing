@@ -3,11 +3,26 @@ import react from "@astrojs/react";
 import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 
+// GitHub Pages serves static files only. Dev and Vercel can stream the API.
+const serveInvites = !import.meta.env.PROD || process.env.VERCEL === "1";
+
 export default defineConfig({
 	site: "https://mirelaprifti.github.io",
 	base: import.meta.env.PROD ? "/landing" : "/",
 	output: "static",
 	integrations: [
+		{
+			name: "invite-demo",
+			hooks: {
+				"astro:config:setup"({ injectRoute }) {
+					if (serveInvites) injectRoute({
+						pattern: "/api/invite",
+						entrypoint: "./src/lib/invite/endpoint.ts",
+						prerender: false,
+					});
+				},
+			},
+		},
 		react({
 			include: ["**/react/*", "**/components/**/*", "**/examples/**/*"],
 		}),
@@ -29,6 +44,7 @@ export default defineConfig({
 		"/spread-the-effect": "/community-hub",
 	},
 	vite: {
+		define: { "import.meta.env.INVITE_API": JSON.stringify(serveInvites) },
 		plugins: [tailwindcss()],
 		resolve: {
 			alias: {

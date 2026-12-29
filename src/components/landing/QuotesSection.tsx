@@ -1,6 +1,110 @@
 import { useEffect, useRef, useState } from "react";
+import { Carousel } from "./Carousel";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
+
+type DeveloperQuote = {
+	text: string;
+	author: string;
+	company: string;
+	logo?: string;
+	logoHeight?: number;
+	logoSize?: string;
+};
+
+export const warpQuote: DeveloperQuote = {
+	// https://x.com/rankintweets/status/2130992145355931802
+	text: "We're now processing >$1B/year on Effect workflows and it's 100% of our new code.",
+	author: "Adam Rankin",
+	company: "Warp",
+	logo: getAssetPath("/assets/test-logos/warp-logo-white.svg"),
+	logoHeight: 21,
+};
+
+const communityQuotes: DeveloperQuote[] = [
+	{
+		text: "The real-world impact is tangible: few production bugs, simple testing, and clear code organization.",
+		author: "Samuel Briole",
+		company: "Spiko",
+		logo: getAssetPath("/assets/quotes-logos/spiko-logo.svg"),
+		logoHeight: 18,
+	},
+	{
+		text: "Effect tracing is simply magical. Was able to fully integrate with our existing microservice observability stack fairly easily.",
+		author: "Zach Warunek",
+		company: "X",
+		logo: getAssetPath("/assets/test-logos/x-logo.svg"),
+		logoHeight: 20,
+	},
+	{
+		text: "I feel like I'm writing some of the best code in my career using Effect.",
+		author: "Matt Pocock",
+		company: "AI educator",
+	},
+	{
+		text: "Effect makes doing the hard, tedious, and error-prone tasks that require discipline, easy, natural, first-class.",
+		author: "Dillon Mulroy",
+		company: "Now at Anthropic",
+	},
+	{
+		text: "The spaghetti code really turns into something that's just very linear and clean.",
+		author: "David Golightly",
+		company: "MasterClass",
+		logo: getAssetPath("/assets/quotes-logos/masterclass-noM.svg"),
+		logoHeight: 12,
+		logoSize: "h-2.5",
+	},
+	{
+		text: "I think it's one of the most important libraries being developed today.",
+		author: "Matthew Phillips",
+		company: "Astro",
+		logo: getAssetPath("/assets/quotes-logos/Astro.svg"),
+		logoHeight: 20,
+	},
+];
+
+const quotes = [warpQuote, ...communityQuotes];
+
+export function DeveloperQuotes({ embedded = false }: { embedded?: boolean }) {
+  const carousel = (
+    <Carousel
+      id="ef-testimonials"
+      label="Developer testimonials"
+      itemName={embedded ? "testimonials" : "quote"}
+      className="ef-voices"
+      autoPlay={!embedded}
+      pageByView={embedded}
+    >
+      {(embedded ? communityQuotes : quotes).map(({ author, text, company, logo, logoHeight }) => (
+        <li key={author}>
+          <figure>
+            <blockquote>“{text}”</blockquote>
+            <figcaption>
+              <span>{author}</span>
+              {logo ? (
+                <img src={logo} alt={company} style={{ height: logoHeight }} loading="lazy" />
+              ) : (
+                <span>{company}</span>
+              )}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </Carousel>
+  );
+
+  if (embedded) return <div id="testimonials">{carousel}</div>;
+
+  return (
+    <section className="ef-quotes" id="testimonials" aria-labelledby="quotes-head">
+      <header>
+        <div className="ef-label">Community</div>
+        <h2 id="quotes-head">What developers are saying</h2>
+      </header>
+      {carousel}
+    </section>
+  );
+}
 
 function QuoteCard({
 	text,
@@ -8,13 +112,7 @@ function QuoteCard({
 	company,
 	logo,
 	logoSize = "h-4",
-}: {
-	text: string;
-	author: string;
-	company: string;
-	logo?: string;
-	logoSize?: string;
-}) {
+}: DeveloperQuote) {
 	return (
 		<div className="flex h-[18.125rem] w-[calc(73.75rem*0.5-10px)] flex-shrink-0 flex-col rounded-md border border-zinc-300 bg-zinc-100/30 p-8 dark:border-zinc-700 dark:bg-zinc-900/30">
 			<p className="text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -39,6 +137,8 @@ function QuoteCard({
 						alt={company}
 						className={`${logoSize} brightness-0 dark:brightness-100`}
 					/>
+				) : company !== "Twitter" ? (
+					<span className="text-sm">{company}</span>
 				) : (
 					<i className="ri-twitter-x-line flex items-center text-lg text-zinc-700 dark:text-zinc-300" />
 				)}
@@ -57,64 +157,12 @@ export function QuotesGridSection() {
 	const isUserScrollingRef = useRef(false);
 	const lastScrollLeftRef = useRef(0);
 
-	const quotes = [
-		{
-			text: "Effect makes doing the hard, tedious, and error-prone tasks that require discipline, easy, natural, first-class.",
-			author: "Dillon Mulroy",
-			company: "Cloudflare",
-			logo: getAssetPath("/assets/quotes-logos/Cloudflare_logo_wht 2.svg"),
-		},
-		{
-			text: "Effect tracing is simply magical. Was able to fully integrate with our existing microservice observability stack fairly easily.",
-			author: "Zach Warunek",
-			company: "Twitter",
-			logo: undefined,
-		},
-		{
-			text: "I feel like I'm writing some of the best code in my career using Effect.",
-			author: "Matt Pocock",
-			company: "Total TypeScript",
-			logo: getAssetPath("/assets/test-logos/total-typescript-logo.png"),
-		},
-		{
-			text: "Perhaps the most ergonomic and safe method of Dependency Injection I've ever seen.",
-			author: "Cor",
-			company: "Union Build",
-			logo: getAssetPath("/assets/quotes-logos/union-build.svg"),
-		},
-		{
-			text: "Effect puts you on the path to writing more performant async code by default.",
-			author: "Ethan Niser",
-			company: "Vercel",
-			logo: getAssetPath("/assets/quotes-logos/vercel-logotype-dark.svg"),
-		},
-		{
-			text: "The real-world impact is tangible: few production bugs, simple testing, and clear code organization.",
-			author: "Samuel Briole",
-			company: "Spiko",
-			logo: getAssetPath("/assets/quotes-logos/spiko-logo.svg"),
-		},
-		{
-			text: "The spaghetti code really turns into something that's just very linear and clean.",
-			author: "David Golightly",
-			company: "Masterclass",
-			logo: getAssetPath("/assets/quotes-logos/masterclass-noM.svg"),
-			logoSize: "h-2.5",
-		},
-		{
-			text: "I think it's one of the most important libraries being developed today.",
-			author: "Matthew Phillips",
-			company: "Astro",
-			logo: getAssetPath("/assets/quotes-logos/Astro.svg"),
-		},
-	];
-
 	const cardWidth = 320;
 	const gap = 16;
 
 	// Duplicate quotes for infinite scroll effect
 	const infiniteQuotes = [...quotes, ...quotes, ...quotes];
-	// Width of one set of cards (8 cards * (320px + 16px gap))
+	// Width of one set of cards including the gap after the last card
 	const singleSetWidth = quotes.length * (cardWidth + gap);
 
 	// Helper to start auto-scroll
@@ -393,6 +441,8 @@ export function QuotesGridSection() {
 										alt={quote.company}
 										className={`${quote.logoSize || "h-4"} brightness-0 dark:brightness-100`}
 									/>
+								) : quote.company !== "Twitter" ? (
+									<span className="text-sm">{quote.company}</span>
 								) : (
 									<i className="ri-twitter-x-line flex items-center text-lg text-zinc-600 dark:text-zinc-400" />
 								)}
@@ -427,26 +477,12 @@ export function QuotesSection() {
 		{
 			text: "It makes doing the hard, tedious, and error-prone tasks that require discipline, easy, natural, first-class.",
 			author: "Dillon Mulroy",
-			company: "Cloudflare",
-			logo: getAssetPath("/assets/quotes-logos/Cloudflare_logo_wht 2.svg"),
+			company: "Now at Anthropic",
 		},
 		{
 			text: "I feel like I'm writing some of the best code in my career using Effect.",
 			author: "Matt Pocock",
-			company: "Total TypeScript",
-			logo: getAssetPath("/assets/test-logos/total-typescript-logo.png"),
-		},
-		{
-			text: "Perhaps the most ergonomic and safe method of Dependency Injection I've ever seen.",
-			author: "Cor",
-			company: "Union Build",
-			logo: getAssetPath("/assets/quotes-logos/union-build.svg"),
-		},
-		{
-			text: "Effect puts you on the path to writing more performant async code by default.",
-			author: "Ethan Niser",
-			company: "Vercel",
-			logo: getAssetPath("/assets/quotes-logos/vercel-logotype-dark.svg"),
+			company: "AI educator",
 		},
 		{
 			text: "Effect tracing is simply magical. Was able to fully integrate with our existing microservice observably stack fairly easily.",

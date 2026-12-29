@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <path id="arrow" d="M5.35 8.4C4.57 6.24 6.29 4.65 8.38 5.42L24.64 11.7C26.69 12.5 26.48 15.43 24.36 15.91L18.67 17.21Q17.22 17.54 16.91 18.99L15.75 24.52C15.31 26.64 12.35 26.9 11.54 24.84Z"/>
+    <filter id="soft" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="2.55"/>
+    </filter>
+  </defs>
+  <use href="#arrow" fill="#e1e7ef" stroke="#e1e7ef" stroke-width="2.6" opacity=".48" filter="url(#soft)"/>
+  <use href="#arrow" fill="#09090b" stroke="#fff" stroke-width="1.85" stroke-linejoin="round"/>
+</svg>

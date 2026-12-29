@@ -1,0 +1,92 @@
+body[data-section] main .es-intro :is(h1, h2) {
+	font-size: clamp(36px, 3.8vw, 46px);
+	line-height: 1.1;
+	font-weight: 590;
+	letter-spacing: -0.05em;
+}
+.es-intro p {
+	margin-top: 12px;
+	font-size: clamp(16px, 1.4vw, 18px);
+	line-height: 1.52;
+	color: var(--secondary);
+	letter-spacing: -0.014em;
+}
+.es-byline,
+.es-byline a,
+.es-date {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.es-byline {
+	flex-wrap: wrap;
+	margin-top: 20px;
+	gap: 10px 18px;
+	font-size: 13px;
+	font-weight: 440;
+	color: var(--secondary);
+	line-height: 1.45;
+}
+.es-byline a {
+	position: relative;
+	z-index: 1;
+	font-size: 14px;
+	font-weight: 550;
+	color: var(--ef-ink);
+}
+.es-byline a:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.es-byline img {
+	border-radius: 50%;
+	object-fit: cover;
+}
+.es-date {
+	white-space: nowrap;
+}
+.es-date span::before {
+	content: "·";
+	margin-right: 8px;
+}
+.es-compact {
+	margin-top: 10px;
+	gap: 6px 14px;
+}
+.es-compact a {
+	font-size: 13px;
+	font-weight: 490;
+	gap: 6px;
+	color: var(--secondary);
+}
+.es-compact img {
+	width: 22px;
+	height: 22px;
+}
+@media (max-width: 760px) {
+	body[data-section] main .es-intro :is(h1, h2) {
+		font-size: clamp(28px, 7vw, 38px);
+	}
+	.es-intro p {
+		margin-top: 10px;
+	}
+	.es-intro .es-byline {
+		margin-top: 16px;
+		gap: 8px 12px;
+	}
+	.es-intro .es-byline img {
+		width: 26px;
+		height: 26px;
+	}
+	.es-intro .es-byline a {
+		font-size: 13px;
+	}
+}
+@media (max-width: 380px) {
+	.es-intro .es-date {
+		display: contents;
+	}
+	.es-intro .es-date span::before {
+		content: none;
+	}
+}

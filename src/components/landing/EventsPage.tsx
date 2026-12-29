@@ -1,11 +1,9 @@
+import { MarketingPage, Action, PageIntro } from "./MarketingPage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
-import { GridOverlay } from "../GridOverlay";
 import { EffectDaysEditions, editions } from "./EffectDaysEditions";
-import { Footer } from "./Footer";
-import { Navigation } from "./Navigation";
 
 const upcomingEvents: Array<{
 	title: string;
@@ -19,7 +17,7 @@ const upcomingEvents: Array<{
 }> = [
 	{
 		title: "Effect Office Hours 21 🔥",
-		date: "// Mar 18 · Weekly on YouTube",
+		date: "Mar 18 · Weekly on YouTube",
 		location: "",
 		flag: "🌐",
 		thumbnail: "https://i.ytimg.com/vi/8djMEkHLbEk/maxresdefault.jpg",
@@ -29,7 +27,7 @@ const upcomingEvents: Array<{
 	},
 	{
 		title: "Effect Berlin Meetup #3",
-		date: "// Mar 26 · Berlin, Germany",
+		date: "Mar 26 · Berlin, Germany",
 		location: "",
 		flag: "🇩🇪",
 		thumbnail:
@@ -634,44 +632,63 @@ function HeroPhotoStrip() {
 	const dragStartXRef = useRef(0);
 	const dragScrollLeftRef = useRef(0);
 
-	// 11 photos, each 256px + 16px gap on desktop
-	const cardWidth = 256;
-	const gap = 16;
-	const singleSetWidth = heroPhotos.length * (cardWidth + gap);
-
-	// Seamless reset: silently jump scroll position when crossing boundaries
+	// Measure the repeat interval from the actual cards, including their gap.
+	const stride = useRef(0);
 	const normalizeScroll = useCallback(() => {
 		const el = scrollRef.current;
-		if (!el) return;
-		// We have 3 copies. Keep scroll within the middle copy.
-		if (el.scrollLeft >= singleSetWidth * 2) {
-			el.scrollLeft -= singleSetWidth;
-		} else if (el.scrollLeft <= 0) {
-			el.scrollLeft += singleSetWidth;
-		}
-	}, [singleSetWidth]);
-
-	// Auto-scroll via requestAnimationFrame for buttery smoothness
-	const tick = useCallback(() => {
-		if (!isPausedRef.current && scrollRef.current) {
-			scrollRef.current.scrollLeft += 0.5;
-			normalizeScroll();
-		}
-		rafRef.current = requestAnimationFrame(tick);
-	}, [normalizeScroll]);
-
-	// Start animation loop once on mount
+		const width = stride.current;
+		if (!el || !width) return;
+		if (el.scrollLeft >= 2 * width) el.scrollLeft -= width;
+		else if (el.scrollLeft < width) el.scrollLeft += width;
+	}, []);
 	useEffect(() => {
-		// Initialize scroll to the middle copy
-		if (scrollRef.current) {
-			scrollRef.current.scrollLeft = singleSetWidth;
-		}
-		rafRef.current = requestAnimationFrame(tick);
-		return () => {
-			if (rafRef.current) cancelAnimationFrame(rafRef.current);
+		const el = scrollRef.current;
+		if (!el) return;
+		const first = el.children[0] as HTMLElement;
+		const next = el.children[heroPhotos.length] as HTMLElement;
+		const resize = new ResizeObserver(() => {
+			const position = stride.current ? el.scrollLeft / stride.current : 1;
+			stride.current = next.offsetLeft - first.offsetLeft;
+			el.scrollLeft = position * stride.current;
+		});
+		resize.observe(first);
+		const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+		let visible = false;
+		let previous = 0;
+		let fraction = 0;
+		const tick = (now: number) => {
+			if (!isPausedRef.current && previous) {
+				fraction += Math.min(now - previous, 50) * 0.02;
+				if (fraction >= 1) {
+					el.scrollLeft += Math.floor(fraction);
+					fraction %= 1;
+					normalizeScroll();
+				}
+			}
+			previous = now;
+			rafRef.current = requestAnimationFrame(tick);
 		};
-	}, [tick, singleSetWidth]);
-
+		const sync = () => {
+			if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+			previous = 0;
+			if (visible && !preference.matches && !document.hidden)
+				rafRef.current = requestAnimationFrame(tick);
+		};
+		const observer = new IntersectionObserver(([entry]) => {
+			visible = entry.isIntersecting;
+			sync();
+		});
+		observer.observe(el);
+		preference.addEventListener("change", sync);
+		document.addEventListener("visibilitychange", sync);
+		return () => {
+			observer.disconnect();
+			resize.disconnect();
+			preference.removeEventListener("change", sync);
+			document.removeEventListener("visibilitychange", sync);
+			if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+		};
+	}, [normalizeScroll]);
 	// Normalize after any user scroll (drag or touch)
 	const handleScroll = () => normalizeScroll();
 
@@ -713,7 +730,7 @@ function HeroPhotoStrip() {
 	};
 
 	return (
-		<div className="relative z-[70] overflow-hidden pb-16 md:pb-24">
+		<div className="ef-gallery relative z-[70] my-10 overflow-hidden md:my-14">
 			<div
 				ref={scrollRef}
 				onMouseEnter={handleMouseEnter}
@@ -724,6 +741,7 @@ function HeroPhotoStrip() {
 				onScroll={handleScroll}
 				onTouchStart={handleTouchStart}
 				onTouchEnd={handleTouchEnd}
+				onTouchCancel={handleTouchEnd}
 				className="scrollbar-hide flex cursor-grab gap-3 overflow-x-auto select-none active:cursor-grabbing md:gap-4"
 				style={{
 					scrollbarWidth: "none",
@@ -733,6 +751,7 @@ function HeroPhotoStrip() {
 			>
 				{[...heroPhotos, ...heroPhotos, ...heroPhotos].map((photo, i) => (
 					<div
+						aria-hidden={i < heroPhotos.length || i >= 2 * heroPhotos.length}
 						key={`photo-${i}`}
 						className="h-36 w-52 shrink-0 md:h-48 md:w-64"
 					>
@@ -740,37 +759,13 @@ function HeroPhotoStrip() {
 					</div>
 				))}
 			</div>
-
-			{/* Left fade */}
-			<div
-				className="pointer-events-none absolute top-0 bottom-0 left-0 w-24 md:w-40"
-				style={{
-					background: "linear-gradient(to right, rgb(9 9 11), transparent)",
-				}}
-			/>
-			{/* Right fade */}
-			<div
-				className="pointer-events-none absolute top-0 right-0 bottom-0 w-24 md:w-40"
-				style={{
-					background: "linear-gradient(to left, rgb(9 9 11), transparent)",
-				}}
-			/>
 		</div>
 	);
 }
 
 function TypeBadge({ type }: { type: string }) {
-	const styles: Record<string, string> = {
-		conference: "bg-violet-500/10 text-violet-400 border-violet-500/20",
-		meetup: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-		online: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-		podcast: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-		webinar: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-	};
 	return (
-		<span
-			className={`rounded-full border px-2 py-0.5 text-xs ${styles[type] || styles.meetup}`}
-		>
+		<span className="ef-label rounded border border-[var(--rule)] px-2 py-1">
 			{type.charAt(0).toUpperCase() + type.slice(1)}
 		</span>
 	);
@@ -784,14 +779,14 @@ function EventsTabSection() {
 			<div className="mx-auto w-full max-w-[73.75rem] px-4">
 				{/* Tabs */}
 				<div className="mb-8 flex justify-center">
-					<div className="inline-flex gap-2 rounded-lg border border-zinc-800 bg-zinc-900/50 p-1">
+					<div className="inline-flex gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[var(--ef-panel)] p-1">
 						<button
 							type="button"
 							onClick={() => setActiveTab("upcoming")}
 							className={`relative w-28 cursor-pointer rounded-md py-2 text-center font-mono text-sm tracking-wider uppercase transition-all duration-200 ${
 								activeTab === "upcoming"
-									? "bg-zinc-800 font-bold text-white shadow-sm shadow-black/20"
-									: "text-zinc-400 hover:text-zinc-300"
+									? "bg-white dark:bg-zinc-800 font-semibold text-zinc-900 dark:text-white shadow-sm"
+									: "text-zinc-600 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300"
 							}`}
 						>
 							Upcoming
@@ -801,8 +796,8 @@ function EventsTabSection() {
 							onClick={() => setActiveTab("past")}
 							className={`relative w-28 cursor-pointer rounded-md py-2 text-center font-mono text-sm tracking-wider uppercase transition-all duration-200 ${
 								activeTab === "past"
-									? "bg-zinc-800 font-bold text-white shadow-sm shadow-black/20"
-									: "text-zinc-400 hover:text-zinc-300"
+									? "bg-white dark:bg-zinc-800 font-semibold text-zinc-900 dark:text-white shadow-sm"
+									: "text-zinc-600 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300"
 							}`}
 						>
 							Past
@@ -814,14 +809,14 @@ function EventsTabSection() {
 				{activeTab === "upcoming" && (
 					<div className="space-y-4">
 						{upcomingEvents.length === 0 ? (
-							<div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-800 bg-zinc-900/30 px-6 py-16 text-center">
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-800/60">
+							<div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-200 dark:border-zinc-800 bg-[var(--ef-panel)] px-6 py-16 text-center">
+								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--ef-panel)]">
 									<Icon
 										name="calendar-check"
 										className="text-xl text-zinc-500 dark:text-zinc-400"
 									/>
 								</div>
-								<p className="mb-1 text-base font-medium text-zinc-300">
+								<p className="mb-1 text-base font-medium text-zinc-700 dark:text-zinc-300">
 									No upcoming events right now
 								</p>
 								<p className="mb-6 max-w-sm text-sm text-zinc-500 dark:text-zinc-400">
@@ -844,7 +839,7 @@ function EventsTabSection() {
 									href={event.href}
 									target="_blank"
 									rel="noopener noreferrer"
-									className={`group flex flex-col overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/50 transition-all hover:border-zinc-700 hover:bg-zinc-900 md:flex-row md:gap-8`}
+									className={`group flex flex-col overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[var(--ef-panel)] transition-all hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900 md:flex-row md:gap-8`}
 								>
 									{event.thumbnail && (
 										<div className="relative aspect-video w-full overflow-hidden md:aspect-auto md:w-1/2">
@@ -868,20 +863,23 @@ function EventsTabSection() {
 										</div>
 									)}
 									{!event.thumbnail && (
-										<div className="flex w-full items-center justify-center bg-zinc-800/50 py-10 md:w-1/2 md:py-0">
-											<Icon name="radio" className="text-4xl text-zinc-600" />
+										<div className="flex w-full items-center justify-center bg-[var(--ef-panel)] py-10 md:w-1/2 md:py-0">
+											<Icon
+												name="radio"
+												className="text-4xl text-zinc-400 dark:text-zinc-600"
+											/>
 										</div>
 									)}
 									<div className="flex flex-1 flex-col justify-center p-5">
 										<div className="mb-1.5 flex items-center gap-2">
-											<span className="font-mono text-sm tracking-wider text-zinc-400 uppercase">
+											<span className="font-mono text-sm tracking-wider text-zinc-600 dark:text-zinc-400 uppercase">
 												{event.date}
 											</span>
 										</div>
-										<h3 className="mt-0.5 mb-2 text-xl font-semibold text-white group-hover:text-zinc-100">
+										<h3 className="mt-0.5 mb-2 text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-zinc-900 dark:group-hover:text-zinc-100">
 											{event.title}
 										</h3>
-										<p className="max-w-[28rem] text-base text-zinc-400">
+										<p className="max-w-[28rem] text-base text-zinc-600 dark:text-zinc-400">
 											{event.description}
 										</p>
 									</div>
@@ -896,10 +894,10 @@ function EventsTabSection() {
 						{sortedPastEvents.map((yearGroup) => (
 							<div
 								key={yearGroup.year}
-								className="rounded-lg border border-zinc-800 bg-zinc-900/50"
+								className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[var(--ef-panel)]"
 							>
-								<div className="sticky top-0 z-10 rounded-t-lg border-b border-zinc-800 bg-zinc-900 px-5 py-3">
-									<span className="font-mono text-sm font-medium tracking-wider text-zinc-200 uppercase">
+								<div className="sticky top-0 z-10 rounded-t-lg border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-5 py-3">
+									<span className="font-mono text-sm font-medium tracking-wider text-zinc-800 dark:text-zinc-200 uppercase">
 										{yearGroup.year}
 									</span>
 								</div>
@@ -917,10 +915,10 @@ function EventsTabSection() {
 														event.flag
 													)}
 												</span>
-												<span className="w-24 shrink-0 font-mono text-sm tracking-wider text-zinc-400 uppercase">
+												<span className="w-24 shrink-0 font-mono text-sm tracking-wider text-zinc-600 dark:text-zinc-400 uppercase">
 													{event.date}
 												</span>
-												<span className="flex-1 text-base text-white transition-colors group-hover:text-white">
+												<span className="flex-1 text-base text-zinc-900 dark:text-white transition-colors group-hover:text-zinc-900 dark:group-hover:text-white">
 													{event.title}
 												</span>
 												<TypeBadge type={event.type} />
@@ -928,7 +926,7 @@ function EventsTabSection() {
 													{event.href && (
 														<Icon
 															name="arrow-up-right"
-															className="text-lg text-zinc-600 transition-colors group-hover:text-zinc-300"
+															className="text-lg text-zinc-400 dark:text-zinc-600 transition-colors group-hover:text-zinc-700 dark:group-hover:text-zinc-300"
 														/>
 													)}
 												</span>
@@ -941,7 +939,7 @@ function EventsTabSection() {
 												href={event.href}
 												target="_blank"
 												rel="noopener noreferrer"
-												className="group flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-zinc-800/30"
+												className="group flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-[var(--ef-highlight)]"
 											>
 												{content}
 											</a>
@@ -966,229 +964,165 @@ function EventsTabSection() {
 
 export function EventsPage() {
 	return (
-		<div className="relative min-h-screen bg-zinc-950 text-white antialiased">
-			{/* Dithered background overlay - subtle texture across entire page */}
-			<div
-				className="pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
-				style={{
-					backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='white'/%3E%3Crect x='2' y='2' width='1' height='1' fill='white'/%3E%3C/svg%3E")`,
-					backgroundSize: "4px 4px",
-				}}
-			/>
-			{/* Skip Navigation Link */}
-			<a
-				href="#main-content"
-				className="absolute -left-[9999px] z-[999] rounded-br-lg bg-zinc-800 px-6 py-4 font-semibold text-white no-underline focus:top-0 focus:left-0"
+		<MarketingPage path="/events">
+			<PageIntro
+				label="Events"
+				title="Meet the Effect community"
+				description="Find a local meetup, join a conference, or bring Effect to an event near you."
 			>
-				Skip to main content
-			</a>
+				<Action href="/community-hub">Host an event</Action>
+				<Action secondary href="/effect-days">
+					Explore Effect Days
+				</Action>
+			</PageIntro>
+			{/* Hero photo strip */}
+			<HeroPhotoStrip />
 
-			<Navigation activePath="/events" />
-			<GridOverlay />
+			{/* Events Tabbed Section */}
+			<EventsTabSection />
 
-			{/* Vertical border lines container */}
-			<div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-[60] hidden lg:block">
-				<div className="relative mx-auto h-full w-full max-w-[73.75rem]">
-					{/* Left vertical line */}
-					<div className="absolute top-0 bottom-0 left-0 w-px bg-zinc-800" />
-					{/* Right vertical line */}
-					<div className="absolute top-0 right-0 bottom-0 w-px bg-zinc-800" />
-				</div>
+			{/* Divider */}
+			<div className="mx-auto w-full max-w-[73.75rem] px-4">
+				<div className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
 			</div>
 
-			{/* Center vertical line - dashed, behind content */}
-			<div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-0 hidden px-8 lg:block">
-				<div className="relative mx-auto h-full w-full max-w-[73.75rem]">
-					<div
-						className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2"
-						style={{
-							width: "1px",
-							backgroundImage:
-								"repeating-linear-gradient(to bottom, rgb(39 39 42) 0px, rgb(39 39 42) 2px, transparent 2px, transparent 4px)",
-						}}
-					/>
+			{/* Effect Days Section */}
+			<section className="py-16 md:pb-24">
+				<div className="mx-auto w-full max-w-[73.75rem] px-4">
+					<div className="mb-12">
+						<p className="mb-2 font-mono text-sm font-medium tracking-wider text-zinc-600 dark:text-zinc-400 uppercase">
+							Effect Days
+						</p>
+						<h2 className="leading-tighter mb-3 max-w-2xl text-2xl font-semibold text-zinc-900 dark:text-white md:text-3xl">
+							A conference for TypeScript and Effect engineers worldwide
+						</h2>
+						<p className="max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+							Explore past editions of{" "}
+							<Link href={getAssetPath("/effect-days")} variant="subtle">
+								Effect Days
+							</Link>
+							, the annual gathering of the Effect community.
+						</p>
+					</div>
+					<EffectDaysEditions />
 				</div>
+			</section>
+
+			{/* Divider */}
+			<div className="mx-auto w-full max-w-[73.75rem] px-4">
+				<div className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
 			</div>
-
-			{/* Main Content */}
-			<main id="main-content" className="relative w-full">
-				{/* Hero Section */}
-				<section className="relative pt-32 pb-8 md:pt-40 md:pb-12">
-					<div className="mx-auto w-full max-w-[73.75rem] px-4 text-center">
-						<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-400 uppercase">
-							// Effect Events
-						</p>
-						<h1 className="mx-auto max-w-2xl text-4xl font-bold tracking-tight text-white md:text-5xl">
-							Effect is everywhere
-						</h1>
-						<p className="mx-auto mt-4 max-w-2xl text-lg text-zinc-400">
-							From local meetups to international conferences, the Effect
-							community keeps growing — and we'd love to see you there.
-						</p>
-					</div>
-				</section>
-
-				{/* Hero photo strip */}
-				<HeroPhotoStrip />
-
-				{/* Events Tabbed Section */}
-				<EventsTabSection />
-
-				{/* Divider */}
+			<section id="host" className="py-16 md:pb-24">
 				<div className="mx-auto w-full max-w-[73.75rem] px-4">
-					<div className="h-px w-full bg-zinc-800" />
-				</div>
-
-				{/* Effect Days Section */}
-				<section className="py-24 md:pt-40 md:pb-24">
-					<div className="mx-auto w-full max-w-[73.75rem] px-4">
-						<div className="mb-12">
-							<p className="mb-2 font-mono text-sm font-medium tracking-wider text-zinc-400 uppercase">
-								// Effect Days
-							</p>
-							<h2 className="leading-tighter mb-3 max-w-2xl text-2xl font-semibold text-white md:text-3xl">
-								A conference for TypeScript and Effect engineers worldwide
-							</h2>
-							<p className="max-w-2xl text-lg text-zinc-400">
-								Explore past editions of{" "}
-								<Link href={getAssetPath("/effect-days")} variant="subtle">
-									Effect Days
-								</Link>
-								, the annual gathering of the Effect community.
-							</p>
+					<div className="mb-20">
+						<p className="mb-2 font-mono text-sm font-medium tracking-wider text-zinc-600 dark:text-zinc-400 uppercase">
+							Host a Meetup
+						</p>
+						<h2 className="leading-tighter mb-3 text-2xl font-semibold text-zinc-900 dark:text-white md:text-3xl">
+							Bring Effect to your city
+						</h2>
+						<p className="max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+							If you're willing to organize, we'll make sure you're not doing it
+							alone. Reach out anytime on Discord or through our contact form.
+						</p>
+						<div className="mt-6 flex flex-wrap gap-3">
+							<Button
+								href="https://discord.gg/effect-ts"
+								variant="primary"
+								size="lg"
+								className="inline-flex items-center gap-2"
+							>
+								<i className="ri-discord-fill" />
+								Join #events-hub
+							</Button>
+							<Button
+								href={getAssetPath("/community-hub")}
+								variant="secondary"
+								size="lg"
+								className="inline-flex items-center gap-2"
+							>
+								<Icon name="scroll-text" />
+								Fill out the form
+							</Button>
 						</div>
-						<EffectDaysEditions />
 					</div>
-				</section>
 
-				{/* Divider */}
-				<div className="mx-auto w-full max-w-[73.75rem] px-4">
-					<div className="h-px w-full bg-zinc-800" />
-				</div>
-				<section id="host" className="py-24 md:pt-40 md:pb-24">
-					<div className="mx-auto w-full max-w-[73.75rem] px-4">
-						<div className="mb-20">
-							<p className="mb-2 font-mono text-sm font-medium tracking-wider text-zinc-400 uppercase">
-								// Host a Meetup
-							</p>
-							<h2 className="leading-tighter mb-3 text-2xl font-semibold text-white md:text-3xl">
-								Bring Effect to your city
-							</h2>
-							<p className="max-w-2xl text-lg text-zinc-400">
-								If you're willing to organize, we'll make sure you're not doing
-								it alone. Reach out anytime on Discord or through our contact
-								form.
-							</p>
-							<div className="mt-6 flex flex-wrap gap-3">
-								<Button
-									href="https://discord.gg/effect-ts"
-									variant="primary"
-									size="lg"
-									className="inline-flex items-center gap-2"
+					<div className="grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2">
+						{hostPerks.map((perk) => (
+							<div key={perk.title} className="flex gap-4">
+								<div
+									className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+									style={{
+										background:
+											"linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%)",
+									}}
 								>
-									<i className="ri-discord-fill" />
-									Join #events-hub
-								</Button>
-								<Button
-									href="#"
-									variant="secondary"
-									size="lg"
-									className="inline-flex items-center gap-2"
-								>
-									<Icon name="scroll-text" />
-									Fill out the form
-								</Button>
-							</div>
-						</div>
-
-						<div className="grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2">
-							{hostPerks.map((perk) => (
-								<div key={perk.title} className="flex gap-4">
-									<div
-										className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+									<Icon
+										name={perk.icon}
+										className="text-lg"
 										style={{
-											background:
-												"linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%)",
+											background: "linear-gradient(135deg, #34d399, #0d9488)",
+											WebkitBackgroundClip: "text",
+											WebkitTextFillColor: "transparent",
 										}}
-									>
-										<Icon
-											name={perk.icon}
-											className="text-lg"
-											style={{
-												background: "linear-gradient(135deg, #34d399, #8b5cf6)",
-												WebkitBackgroundClip: "text",
-												WebkitTextFillColor: "transparent",
-											}}
-										/>
-									</div>
-									<div>
-										<h3 className="text-base font-semibold text-white">
-											{perk.title}
-										</h3>
-										<p className="mt-1 text-base text-zinc-400">
-											{perk.description}
-										</p>
-										{perk.href && (
-											<Link
-												href={perk.href}
-												variant="subtle"
-												className="group/link mt-2 inline-flex items-center gap-1.5 text-sm font-medium"
-											>
-												<span className="underline decoration-zinc-600 underline-offset-4 transition-colors group-hover/link:decoration-white">
-													{perk.linkLabel}
-												</span>
-												<Icon name="arrow-up-right" className="text-xs" />
-											</Link>
-										)}
-									</div>
+									/>
 								</div>
-							))}
-						</div>
-					</div>
-				</section>
-				<div className="mx-auto w-full max-w-[73.75rem] px-4">
-					<div className="h-px w-full bg-zinc-800" />
-				</div>
-				<section className="py-24 md:pb-24">
-					<div className="mx-auto w-full max-w-[73.75rem] px-4">
-						<div className="relative overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/50 px-8 py-12 md:px-14 md:py-16">
-							{/* Background gradient */}
-							<div
-								className="pointer-events-none absolute inset-0 opacity-60"
-								style={{
-									background:
-										"radial-gradient(ellipse 70% 60% at 50% 0%, rgba(16, 185, 129, 0.15) 0%, transparent 60%)",
-								}}
-							/>
-
-							<div className="relative text-center">
-								<p className="mb-4 font-mono text-sm font-medium tracking-wider text-zinc-400 uppercase">
-									// Effect Community
-								</p>
-								<h2 className="leading-tighter mb-2.5 text-2xl font-semibold text-white md:text-3xl">
-									Can't find an event near you?
-								</h2>
-								<p className="mx-auto mb-6 max-w-xl text-base text-zinc-400">
-									Join 6,000+ developers on Discord building production systems
-									with Effect.
-								</p>
-
-								<Button
-									href="https://discord.gg/effect-ts"
-									variant="primary"
-									size="lg"
-									className="inline-flex items-center gap-2"
-								>
-									<i className="ri-discord-fill" />
-									Join Discord
-								</Button>
+								<div>
+									<h3 className="text-base font-semibold text-zinc-900 dark:text-white">
+										{perk.title}
+									</h3>
+									<p className="mt-1 text-base text-zinc-600 dark:text-zinc-400">
+										{perk.description}
+									</p>
+									{perk.href && (
+										<Link
+											href={perk.href}
+											variant="subtle"
+											className="group/link mt-2 inline-flex items-center gap-1.5 text-sm font-medium"
+										>
+											<span className="underline decoration-zinc-400 dark:decoration-zinc-600 underline-offset-4 transition-colors group-hover/link:decoration-white">
+												{perk.linkLabel}
+											</span>
+											<Icon name="arrow-up-right" className="text-xs" />
+										</Link>
+									)}
+								</div>
 							</div>
+						))}
+					</div>
+				</div>
+			</section>
+			<div className="mx-auto w-full max-w-[73.75rem] px-4">
+				<div className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
+			</div>
+			<section className="py-16 md:pb-24">
+				<div className="mx-auto w-full max-w-[73.75rem] px-4">
+					<div className="relative overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[var(--ef-panel)] px-8 py-12 md:px-14 md:py-16">
+						<div className="relative text-center">
+							<p className="mb-4 font-mono text-sm font-medium tracking-wider text-zinc-600 dark:text-zinc-400 uppercase">
+								Effect Community
+							</p>
+							<h2 className="leading-tighter mb-2.5 text-2xl font-semibold text-zinc-900 dark:text-white md:text-3xl">
+								Can't find an event near you?
+							</h2>
+							<p className="mx-auto mb-6 max-w-xl text-base text-zinc-600 dark:text-zinc-400">
+								Join 6,000+ developers on Discord building production systems
+								with Effect.
+							</p>
+
+							<Button
+								href="https://discord.gg/effect-ts"
+								variant="primary"
+								size="lg"
+								className="inline-flex items-center gap-2"
+							>
+								<i className="ri-discord-fill" />
+								Join Discord
+							</Button>
 						</div>
 					</div>
-				</section>
-			</main>
-
-			<Footer activePath="/events" hideCommunityBorder />
-		</div>
+				</div>
+			</section>
+		</MarketingPage>
 	);
 }

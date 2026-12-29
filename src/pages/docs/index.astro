@@ -1,4 +1,5 @@
 ---
-// Redirect /docs/ to /docs/introduction
-return Astro.redirect("/docs/introduction");
+import { getAssetPath } from "@/utils/assetPath";
+
+return Astro.redirect(getAssetPath("/docs/v4/onboarding"));
 ---

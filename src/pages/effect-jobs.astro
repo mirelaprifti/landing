@@ -7,7 +7,7 @@ import { fetchJobs } from "../data/job-feed";
 const initialJobs = import.meta.env.PROD ? await fetchJobs() : undefined;
 ---
 
-<BaseLayout
+<BaseLayout themeable
   title="Effect Jobs — Companies Hiring Effect Engineers"
   description="A community-powered directory of open roles where Effect is part of the stack."
 >

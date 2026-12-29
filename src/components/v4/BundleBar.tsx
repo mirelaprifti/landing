@@ -39,7 +39,7 @@ export function BundleBar({
 		<div className="flex items-center gap-4 md:gap-6">
 			{/* Version label */}
 			<motion.span
-				className="w-8 shrink-0 font-mono text-sm font-medium uppercase tracking-wider text-zinc-400"
+				className="w-8 shrink-0 font-mono text-sm font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
 				initial={{ opacity: 0 }}
 				animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
 				transition={{ duration: 0.3, delay: staggerDelay }}
@@ -48,7 +48,7 @@ export function BundleBar({
 			</motion.span>
 
 			{/* Bar track */}
-			<div className="relative h-12 flex-1 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/30 md:h-14">
+			<div className="relative h-12 flex-1 overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/30 md:h-14">
 				<div className="flex h-full" style={{ width: `${barWidthPercent}%` }}>
 					{modules.map((mod, i) => {
 						const segmentPercent = (mod.size / total) * 100;
@@ -80,13 +80,13 @@ export function BundleBar({
 			<AnimatedCounter
 				target={total}
 				isActive={isVisible}
-				className="w-24 shrink-0 text-right text-xl font-bold text-white md:text-2xl"
+				className="w-24 shrink-0 text-right text-xl font-bold text-zinc-900 dark:text-white md:text-2xl"
 			/>
 
 			{/* Badge */}
 			{badge ? (
 				<motion.span
-					className="w-16 shrink-0 font-mono text-sm font-medium text-emerald-400"
+					className="w-16 shrink-0 font-mono text-sm font-medium text-zinc-900 dark:text-white"
 					initial={{ opacity: 0 }}
 					animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
 					transition={{ duration: 0.4, delay: staggerDelay + 0.6 }}

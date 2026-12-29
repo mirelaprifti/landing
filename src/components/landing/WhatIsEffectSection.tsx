@@ -92,7 +92,7 @@ export function WhatIsEffectSection() {
 								</span>
 								<span className="text-zinc-600 dark:text-zinc-400">, </span>
 								<span
-									className={`cursor-pointer transition-opacity text-violet-600 dark:text-violet-400 ${hoveredType && hoveredType !== "requirements" ? "opacity-50" : "opacity-100"}`}
+									className={`cursor-pointer transition-opacity text-sky-600 dark:text-sky-400 ${hoveredType && hoveredType !== "requirements" ? "opacity-50" : "opacity-100"}`}
 									onMouseEnter={() => setHoveredType("requirements")}
 									onMouseLeave={() => setHoveredType(null)}
 								>
@@ -178,7 +178,7 @@ export function WhatIsEffectSection() {
 									<span className="text-zinc-600 dark:text-zinc-400">.</span>
 									<span className="text-zinc-700 dark:text-zinc-300">gen</span>
 									<span className="text-zinc-600 dark:text-zinc-400">(</span>
-									<span className="text-violet-600 dark:text-violet-400">
+									<span className="text-sky-600 dark:text-sky-400">
 										function*
 									</span>
 									<span className="text-zinc-600 dark:text-zinc-400">
@@ -186,14 +186,14 @@ export function WhatIsEffectSection() {
 									</span>
 								</div>
 								<div className="pl-4 mt-1">
-									<span className="text-violet-600 dark:text-violet-400">
+									<span className="text-sky-600 dark:text-sky-400">
 										const{" "}
 									</span>
 									<span className="text-zinc-700 dark:text-zinc-300">
 										example
 									</span>
 									<span className="text-zinc-600 dark:text-zinc-400"> = </span>
-									<span className="text-violet-600 dark:text-violet-400">
+									<span className="text-sky-600 dark:text-sky-400">
 										yield*{" "}
 									</span>
 									<span className="text-zinc-700 dark:text-zinc-300">
@@ -208,7 +208,7 @@ export function WhatIsEffectSection() {
 								<div className="mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
 									<p>
 										→{" "}
-										<span className="text-violet-600 dark:text-violet-400">
+										<span className="text-sky-600 dark:text-sky-400">
 											yield*
 										</span>{" "}
 										gives you the{" "}

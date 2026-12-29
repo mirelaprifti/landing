@@ -1,18 +1,11 @@
-import { generateOgImage, generateHomepageOgImage } from "../src/og/og-image";
-import fs from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { cards } from "../src/og/cards";
+import { generateOgImage } from "../src/og/og-image";
 
-const variant = process.argv[2];
+const slug = process.argv[2] ?? "home";
+const card = cards.get(slug === "home" ? "index" : slug);
+if (!card) throw new Error(`No social preview for ${slug}`);
 
-if (variant === "home") {
-	const png = await generateHomepageOgImage();
-	fs.writeFileSync("dist/og-preview.png", png);
-} else {
-	const png = await generateOgImage({
-		title: "Effect - Build production-grade software in TypeScript",
-		description:
-			"The TypeScript library for building production-grade software. One package, everything you need.",
-	});
-	fs.writeFileSync("dist/og-preview.png", png);
-}
-
+mkdirSync("dist", { recursive: true });
+writeFileSync("dist/og-preview.png", generateOgImage(card));
 console.log("Written to dist/og-preview.png");

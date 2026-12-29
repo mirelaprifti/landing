@@ -42,7 +42,7 @@ export function EffectDaysEditions() {
 					<a
 						key={year}
 						href={href}
-						className="group flex flex-col border border-zinc-200 bg-white transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600"
+						className="group flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600"
 					>
 						<div className="relative aspect-video overflow-hidden">
 							{/* The 2024 photo already has the hero's blue tint. */}

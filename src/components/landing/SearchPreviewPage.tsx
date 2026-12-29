@@ -311,7 +311,7 @@ function SourceChip({
 	// accent color, Docs and Blog stay neutral zinc.
 	if (source === "api") {
 		return (
-			<span className="inline-flex items-center gap-1.5 rounded-md bg-indigo-100 px-2 py-0.5 font-mono text-xs font-medium text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300">
+			<span className="inline-flex items-center gap-1.5 rounded-md bg-sky-100 px-2 py-0.5 font-mono text-xs font-medium text-sky-800 dark:bg-sky-500/15 dark:text-sky-300">
 				<Icon
 					name="braces"
 					className="-translate-y-[0.5px] text-[11px]"
@@ -322,7 +322,7 @@ function SourceChip({
 					<>
 						<span
 							aria-hidden="true"
-							className="text-indigo-400 dark:text-indigo-400/60"
+							className="text-sky-400 dark:text-sky-400/60"
 						>
 							·
 						</span>

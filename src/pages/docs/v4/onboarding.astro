@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { DocsOnboardingPage } from "@/components/landing/DocsOnboardingPage";
+---
+
+<BaseLayout
+  themeable
+  title="Welcome to Effect — Effect Docs"
+  description="Learn the Effect type, set up a TypeScript project, and run your first program with Effect."
+>
+  <DocsOnboardingPage client:load />
+</BaseLayout>

@@ -235,7 +235,7 @@ export function FeaturesSection() {
 										const metadata = getExampleMeta(currentActiveSubTab);
 										const Component = EXAMPLE_COMPONENTS[currentActiveSubTab];
 										return metadata && Component ? (
-											<div className="w-full text-sm">
+											<div className="w-full text-sm invert dark:invert-0">
 												<Component
 													metadata={metadata}
 													exampleId={currentActiveSubTab}
@@ -253,7 +253,7 @@ export function FeaturesSection() {
 									const metadata = getExampleMeta(exampleId);
 									const Component = EXAMPLE_COMPONENTS[exampleId];
 									return (
-										<div key={exampleId} className="h-full w-full text-sm">
+										<div key={exampleId} className="h-full w-full text-sm invert dark:invert-0">
 											{metadata && Component && (
 												<Component
 													metadata={metadata}

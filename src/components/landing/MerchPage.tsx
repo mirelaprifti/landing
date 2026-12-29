@@ -1,10 +1,8 @@
+import { MarketingPage, Action, PageIntro } from "./MarketingPage";
 import { useRef, useState } from "react";
 import { Button, Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
-import { GridOverlay } from "../GridOverlay";
-import { Footer } from "./Footer";
-import { Navigation } from "./Navigation";
 
 interface Product {
 	id: string;
@@ -207,7 +205,7 @@ function ProductCard({ product }: { product: Product }) {
 		<div className="flex h-full flex-col">
 			{/* Image carousel */}
 			<div
-				className="group relative flex aspect-square items-center justify-center bg-zinc-100 select-none"
+				className="group relative flex overflow-hidden rounded-lg aspect-square items-center justify-center bg-zinc-100 select-none"
 				onTouchStart={handleTouchStart}
 				onTouchEnd={handleTouchEnd}
 			>
@@ -313,7 +311,7 @@ function ProductCard({ product }: { product: Product }) {
 			<Button
 				href={product.buyUrl}
 				variant="secondary"
-				className="mt-2 block w-full bg-zinc-900 py-4 text-center text-base font-medium text-white transition-colors hover:bg-zinc-800"
+				className="mt-3 w-full py-3"
 			>
 				Buy from {product.price}
 			</Button>
@@ -323,227 +321,112 @@ function ProductCard({ product }: { product: Product }) {
 
 export function MerchPage() {
 	return (
-		<div className="relative min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-white">
-			{/* Dithered background overlay - subtle texture across entire page */}
-			<div
-				className="pointer-events-none fixed inset-0 z-0 hidden opacity-[0.03] dark:block"
-				style={{
-					backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='white'/%3E%3Crect x='2' y='2' width='1' height='1' fill='white'/%3E%3C/svg%3E")`,
-					backgroundSize: "4px 4px",
-				}}
-			/>
-			{/* Skip Navigation Link */}
-			<a
-				href="#main-content"
-				className="text-whiteno-underline absolute -left-[9999px] z-[999] rounded-br-lg bg-zinc-200 px-6 py-4 font-semibold focus:top-0 focus:left-0 dark:bg-zinc-800"
+		<MarketingPage path="/merch">
+			<PageIntro
+				label="Effect merch"
+				title="Wear Effect"
+				description="Hoodies, hats, and everyday gear from the Effect store."
+				visual={
+					<div className="ef-goods">
+						<img
+							src={getAssetPath("/assets/merch/hoodie-1.avif")}
+							alt="Effect hoodie"
+						/>
+						<img
+							src={getAssetPath("/assets/merch/cap-1.avif")}
+							alt="Effect cap"
+						/>
+					</div>
+				}
 			>
-				Skip to main content
-			</a>
-
-			<Navigation activePath="/merch" />
-			<GridOverlay />
-
-			{/* Vertical border lines container */}
-			<div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-[60] hidden lg:block">
-				<div className="relative mx-auto h-full w-full max-w-[73.75rem]">
-					{/* Left vertical line */}
-					<div className="absolute top-0 bottom-0 left-0 w-px bg-zinc-200 dark:bg-zinc-800" />
-					{/* Right vertical line */}
-					<div className="absolute top-0 right-0 bottom-0 w-px bg-zinc-200 dark:bg-zinc-800" />
-				</div>
-			</div>
-
-			{/* Center vertical line - dashed, behind content */}
-			<div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-0 hidden px-8 lg:block">
-				<div className="relative mx-auto h-full w-full max-w-[73.75rem]">
-					<div
-						className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 text-zinc-200 dark:text-zinc-800"
-						style={{
-							width: "1px",
-							backgroundImage:
-								"repeating-linear-gradient(to bottom, currentColor 0px, currentColor 2px, transparent 2px, transparent 4px)",
-						}}
-					/>
-				</div>
-			</div>
-
-			{/* Main Content */}
-			<main id="main-content" className="relative w-full pt-16">
-				{/* Hero Section */}
-				<section className="relative w-full bg-white pt-16 pb-16 dark:bg-zinc-950">
-					<div className="mx-auto max-w-[73.75rem] px-4">
-						<div className="grid grid-cols-1 items-center lg:grid-cols-2">
-							{/* Left: Text content */}
-							<div className="flex flex-col gap-6 lg:pr-8">
-								<h1 className="text-4xl font-bold tracking-tight text-zinc-900 md:text-5xl lg:text-5xl dark:text-white">
-									Show off your{" "}
-									<span className="relative inline-block px-4 py-1.5 font-mono dark:bg-[linear-gradient(to_top_right,rgba(40,25,0,0.2)_0%,rgba(251,191,36,0.1)_100%)] dark:shadow-[0_0_20px_rgba(251,191,36,0.08),inset_0_1px_0_rgba(255,255,255,0.03)]">
-										{/* Corner brackets */}
-										<span className="absolute top-0 left-0 h-3 w-3 border-t border-l border-amber-600 dark:border-amber-400/50" />
-										<span className="absolute top-0 right-0 h-3 w-3 border-t border-r border-amber-600 dark:border-amber-400/50" />
-										<span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-amber-600 dark:border-amber-400/50" />
-										<span className="absolute right-0 bottom-0 h-3 w-3 border-r border-b border-amber-600 dark:border-amber-400/50" />
-										Effect
-									</span>{" "}
-									style
-								</h1>
-								<p className="max-w-md text-lg text-zinc-600 dark:text-zinc-400">
-									Explore a selection of Effect-branded items – designed for the
-									community.
-								</p>
-								<div>
-									<Button
-										href="#products"
-										variant="primary"
-										size="lg"
-										className="group"
-									>
-										View all items
-										<Icon name="corner-right-down" />
-									</Button>
-								</div>
-							</div>
-
-							{/* Right: Product preview grid - bento layout */}
-							<div className="mt-8 grid grid-cols-2 grid-rows-2 gap-3 lg:mt-0">
-								{/* Featured: Hoodie - spans full height on left */}
-								<div className="relative row-span-2 flex items-center justify-center overflow-hidden border border-zinc-200 bg-zinc-100/40 p-6 dark:border-zinc-800 dark:bg-zinc-900/40">
-									<img
-										src={getAssetPath("/assets/merch/hoodie-1.avif")}
-										alt="Effect hoodie"
-										className="max-h-full max-w-full object-contain"
-									/>
-								</div>
-								{/* Cap - top right */}
-								<div className="relative flex aspect-square items-center justify-center overflow-hidden p-4 transition-all duration-200 hover:shadow-lg hover:shadow-black/20">
-									{/* Corner brackets */}
-									<span className="absolute top-0 left-0 h-3 w-3 border-t border-l border-zinc-300/80 dark:border-zinc-700/80" />
-									<span className="absolute top-0 right-0 h-3 w-3 border-t border-r border-zinc-300/80 dark:border-zinc-700/80" />
-									<span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-zinc-300/80 dark:border-zinc-700/80" />
-									<span className="absolute right-0 bottom-0 h-3 w-3 border-r border-b border-zinc-300/80 dark:border-zinc-700/80" />
-									<img
-										src={getAssetPath("/assets/merch/cap-1.avif")}
-										alt="Effect.orDie cap"
-										className="max-h-full max-w-full object-contain"
-									/>
-								</div>
-								{/* Tote - bottom right */}
-								<div className="relative flex aspect-square items-center justify-center overflow-hidden p-4 transition-all duration-200 hover:shadow-lg hover:shadow-black/20">
-									{/* Corner brackets */}
-									<span className="absolute top-0 left-0 h-3 w-3 border-t border-l border-zinc-300/80 dark:border-zinc-700/80" />
-									<span className="absolute top-0 right-0 h-3 w-3 border-t border-r border-zinc-300/80 dark:border-zinc-700/80" />
-									<span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-zinc-300/80 dark:border-zinc-700/80" />
-									<span className="absolute right-0 bottom-0 h-3 w-3 border-r border-b border-zinc-300/80 dark:border-zinc-700/80" />
-									<img
-										src={getAssetPath("/assets/merch/tote-1.avif")}
-										alt="Effect tote bag"
-										className="max-h-full max-w-full object-contain"
-									/>
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
-
-				{/* Products Section */}
-				<section
-					id="products"
-					className="relative z-[70] w-full bg-zinc-100 pt-28 pb-32"
-				>
-					<div className="pointer-events-none absolute inset-0 hidden lg:block">
-						<div className="relative mx-auto h-full w-full max-w-[73.75rem]">
-							<div className="absolute top-0 bottom-0 left-0 w-px bg-zinc-200" />
-							<div className="absolute top-0 right-0 bottom-0 w-px bg-zinc-200" />
-						</div>
+				<Action href="#products">Browse the collection</Action>
+			</PageIntro>
+			<section id="products" className="relative py-14">
+				{" "}
+				<div className="mx-auto max-w-[73.75rem] px-4">
+					<div className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+						{PRODUCTS.map((product) => (
+							<ProductCard key={product.id} product={product} />
+						))}
 					</div>
 
-					<div className="mx-auto max-w-[73.75rem] px-4">
-						<div className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
-							{PRODUCTS.map((product) => (
-								<ProductCard key={product.id} product={product} />
-							))}
-						</div>
+					{/* Printful Notice */}
+					<div className="mt-16 border-t border-zinc-200 pt-4 text-center">
+						<p className="text-sm text-zinc-600 dark:text-zinc-400">
+							All orders are processed and fulfilled by{" "}
+							<Link
+								href="https://www.printful.com"
+								variant="inline"
+								className="text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+							>
+								Printful
+							</Link>
+							. Payments and profits go directly to Printful.
+						</p>
+					</div>
+				</div>
+			</section>
 
-						{/* Printful Notice */}
-						<div className="mt-16 border-t border-zinc-200 pt-4 text-center">
-							<p className="text-sm text-zinc-700">
-								All orders are processed and fulfilled by{" "}
-								<Link
-									href="https://www.printful.com"
-									variant="inline"
-									className="text-zinc-700 hover:text-zinc-900"
-								>
-									Printful
-								</Link>
-								. Payments and profits go directly to Printful.
+			{/* Effect in the Wild Section */}
+			<section className="relative w-full border-t border-zinc-200 py-14 dark:border-zinc-800">
+				<div className="mx-auto max-w-[73.75rem] px-4">
+					<div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-8">
+						{/* Content */}
+						<div className="flex flex-col items-start">
+							<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
+								Effect in the wild
 							</p>
-						</div>
-					</div>
-				</section>
-
-				{/* Effect in the Wild Section */}
-				<section className="relative w-full bg-white py-4 dark:bg-zinc-950">
-					<div className="mx-auto max-w-[73.75rem] px-4">
-						<div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-8">
-							{/* Content */}
-							<div className="flex flex-col items-start pt-16 md:pt-0">
-								<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
-									// Effect in the wild
-								</p>
-								<h2 className="leading-tighter text-[2.75rem] font-bold text-zinc-800 dark:text-zinc-200">
-									Got your Effect merch?
-								</h2>
-								<p className="mt-4 mb-6 max-w-lg text-lg text-zinc-600 dark:text-zinc-400">
-									Share it with the community!
-								</p>
-								<div className="flex items-center gap-4">
-									<Link
-										href="https://discord.gg/effect-ts"
-										variant="icon"
-										aria-label="Discord"
-									>
-										<i className="ri-discord-fill text-2xl" />
-									</Link>
-									<Link
-										href="https://x.com/EffectTS_"
-										variant="icon"
-										aria-label="X (Twitter)"
-									>
-										<i className="ri-twitter-x-fill text-2xl" />
-									</Link>
-									<Link
-										href="https://www.linkedin.com/company/effectful-technologies"
-										variant="icon"
-										aria-label="LinkedIn"
-									>
-										<i className="ri-linkedin-box-fill text-2xl" />
-									</Link>
-									<Link
-										href="https://bsky.app/profile/effect-ts.bsky.social"
-										variant="icon"
-										aria-label="Bluesky"
-									>
-										<i className="ri-bluesky-fill text-2xl" />
-									</Link>
-								</div>
+							<h2 className="leading-tighter text-3xl md:text-4xl font-bold text-zinc-800 dark:text-zinc-200">
+								Got your Effect merch?
+							</h2>
+							<p className="mt-4 mb-6 max-w-lg text-lg text-zinc-600 dark:text-zinc-400">
+								Share it with the community!
+							</p>
+							<div className="flex items-center gap-4">
+								<Link
+									href="https://discord.gg/effect-ts"
+									variant="icon"
+									aria-label="Discord"
+								>
+									<i className="ri-discord-fill text-2xl" />
+								</Link>
+								<Link
+									href="https://x.com/EffectTS_"
+									variant="icon"
+									aria-label="X (Twitter)"
+								>
+									<i className="ri-twitter-x-fill text-2xl" />
+								</Link>
+								<Link
+									href="https://www.linkedin.com/company/effectful-technologies"
+									variant="icon"
+									aria-label="LinkedIn"
+								>
+									<i className="ri-linkedin-box-fill text-2xl" />
+								</Link>
+								<Link
+									href="https://bsky.app/profile/effect-ts.bsky.social"
+									variant="icon"
+									aria-label="Bluesky"
+								>
+									<i className="ri-bluesky-fill text-2xl" />
+								</Link>
 							</div>
+						</div>
 
-							{/* Image */}
-							<div className="relative">
-								<div className="relative h-[300px] overflow-hidden md:h-[480px] lg:h-[640px]">
-									<img
-										src={getAssetPath("/assets/merch/wild-desert.avif")}
-										alt="Effect cap in the Sahara desert"
-										className="h-full w-full object-cover object-bottom brightness-110"
-									/>
-								</div>
+						{/* Image */}
+						<div className="relative">
+							<div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+								<img
+									src={getAssetPath("/assets/merch/wild-desert.avif")}
+									alt="Effect cap in the Sahara desert"
+									className="h-full w-full object-cover object-bottom brightness-110"
+								/>
 							</div>
 						</div>
 					</div>
-				</section>
-			</main>
-
-			<Footer activePath="/merch" hideCommunityBorder />
-		</div>
+				</div>
+			</section>
+		</MarketingPage>
 	);
 }

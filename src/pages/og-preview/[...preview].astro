@@ -1,0 +1,98 @@
+---
+import { cards, previewFor, blogSlug } from "../../og/cards";
+import { BLOG_POSTS } from "../../data/blog";
+import { EPISODES } from "../../data/episodes";
+
+// Contact sheet for the editor. Only the PNGs ship to the public site.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{params:{preview:undefined}}] : [];
+}
+
+const blog = [...BLOG_POSTS].sort((a,b) => Date.parse(b.date)-Date.parse(a.date)).map(blogSlug);
+const latest = (art: string) => blog.find(key => cards.get(key)?.art === art);
+const featured = [
+  "index",latest("number"),latest("module"),latest("layers"),
+  "enterprise", "blog", latest("orbit"), `podcast/episodes/${EPISODES[0]?.slug}`,
+];
+const slugs = [...new Set([...featured,...cards.keys()])].filter((key): key is string => !!key && cards.has(key));
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Social previews · Effect</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/assets/editorial/effect.svg" width="100" height="28" alt="Effect" />
+        <h1>Social previews</h1>
+        <input type="search" aria-label="Find a preview" placeholder="Search title or URL" />
+      </header>
+      <section aria-label="Generated previews">
+        {slugs.map((slug, index) => {
+          const { path, alt } = previewFor(slug);
+          const label = slug === "index" ? "/" : "/" + slug;
+          return (
+            <article hidden={index >= 12} data-key={`${label} ${alt}`.toLowerCase()}>
+              <a class="image" href={path} target="_blank" rel="noopener">
+                <img src={path} alt={alt} loading="lazy" width="1200" height="630" />
+              </a>
+              <footer>
+                <span title={label}>{label}</span>
+                <a href={path} download={`effect-${slug.replaceAll("/", "-")}.png`}>Download PNG ↓</a>
+              </footer>
+            </article>
+          );
+        })}
+      </section>
+      <p hidden>No matching previews.</p>
+      <button type="button">Show more</button>
+    </main>
+    <script>
+      const input = document.querySelector("input")!;
+      const cards = [...document.querySelectorAll("article")];
+      const button = document.querySelector("button")!;
+      const empty = document.querySelector("p")!;
+      let limit = 12;
+      function filter() {
+        const words = input.value.toLowerCase().trim().split(/\s+/);
+        let matches = 0;
+        for (const card of cards) {
+          const matched = words.every(word => card.dataset.key!.includes(word));
+          if (matched) matches++;
+          card.hidden = !matched || matches > limit;
+        }
+        button.hidden = matches <= limit;
+        empty.hidden = matches > 0;
+      }
+      input.addEventListener("input", () => {limit = 12; filter()});
+      button.addEventListener("click", () => {limit += 12; filter()});
+      filter();
+    </script>
+    <style>
+      :global(*) { box-sizing:border-box; }
+      body {margin:0; color:#f4f4f4; background:#141416; font:16px/1.5 system-ui,sans-serif; color-scheme:dark;}
+      main {margin:0 auto; max-width:1420px; padding:clamp(20px,4vw,60px);}
+      header,footer {display:flex;align-items:center;gap:18px;}
+      header {margin-bottom:36px;flex-wrap:wrap;}
+      h1 {margin:0; font-size:20px; font-weight:450; letter-spacing:-.03em; padding-left:18px; border-left:1px solid #474749; color:#c7c7cb;}
+      input,button {border:1px solid #414145; background:transparent; color:inherit; border-radius:7px; padding:11px 15px; font:inherit; font-size:14px;}
+      input {margin-left:auto; width:270px;}
+      button:not([hidden]) {display:block;cursor:pointer;margin:36px auto;}
+      section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 24px;}
+      .image {display:block; border:1px solid #323235; border-radius:8px; overflow:hidden; background:#0b0b0d;}
+      .image:hover,button:hover {border-color:#818186;}
+      .image img {display:block; width:100%;height:auto;}
+      footer {justify-content:space-between;font-size:13px;margin:12px 0;}
+      span {font:13px ui-monospace,monospace; color:#a5a5aa; overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      footer a {text-decoration:none;color:#d4d4d8;white-space:nowrap;}
+      footer a:hover {color:white;text-decoration:underline;}
+      @media(max-width:760px){section{grid-template-columns:minmax(0,1fr);gap:14px;}input{width:100%;}header{margin-bottom:22px;}}
+    </style>
+  </body>
+</html>

@@ -183,11 +183,11 @@ export function ModuleRequestsSection({
 		>
 			{/* Section header as the site's canonical section (styleguide
 			    text styles; header in the left half, up to the page's centre
-			    line; py-24 md:pt-40 rhythm; mt-12 to the content) */}
-			<div className="mx-auto w-full max-w-[73.75rem] px-4 py-24 md:pt-40">
+			    line; py-14 rhythm; mt-12 to the content) */}
+			<div className="mx-auto w-full max-w-[73.75rem] px-4 py-14">
 				<div className="lg:w-1/2 lg:pr-4">
 					<p className="mb-3 font-mono text-sm font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
-						{"// Vote for the next module"}
+						Vote for the next module
 					</p>
 					<h2
 						id="requests-title"
