@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="-11 -11 44 44">
+  <defs>
+    <filter id="shadow" filterUnits="userSpaceOnUse" x="-11" y="-11" width="44" height="44" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#09090b" flood-opacity=".35"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="5.3" flood-color="#b4c6de" flood-opacity=".56"/>
+    </filter>
+  </defs>
+  <path d="M2 2 19 11.5 10 13 5 20Z" fill="white" stroke="#09090b" stroke-width="1.6" stroke-linejoin="round" filter="url(#shadow)"/>
+</svg>

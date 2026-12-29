@@ -152,7 +152,9 @@ function StoryCard({ story }: { story: (typeof PRODUCTION)[number] }) {
 		>
 			<span className="flex items-start justify-between gap-4">
 				<span className="flex h-8 items-center">
-					{"logoOnLight" in story && story.logoOnLight ? (
+					{!story.logo ? (
+						<span className="text-xl font-semibold">{story.company}</span>
+					) : "logoOnLight" in story && story.logoOnLight ? (
 						<ThemedLogo
 							light={story.logo}
 							dark={story.logoOnLight}
@@ -407,8 +409,6 @@ const talk = (alt: string) => featuredCases.find((c) => c.alt === alt);
 const PRODUCTION = [
 	{
 		company: "OpenCode",
-		logo: getAssetPath("/assets/effect-jobs-logos/opencode-wordmark-dark.svg"),
-		logoClass: "max-h-6",
 		useCase: "Migrating a large TypeScript codebase to Effect",
 		talk: talk("opencode"),
 		href: talk("opencode")?.href ?? "#",

@@ -1,12 +1,14 @@
 export type Job = {
+	id: string;
 	company: string;
 	role: string;
 	location?: string;
 	type?: string;
 	url: string;
 	note?: string;
-	/** Path under /public/ (e.g. "/assets/effect-jobs-logos/acemate.svg") */
+	/** Local asset path or a logo from the Effect website repository. */
 	logo?: string;
+	logoMono?: boolean;
 	/** Set the logo on a white tile — for wordmarks that need a backing to read. */
 	logoBg?: boolean;
 	/** Free-form pay range, e.g. "$150K – $200K" or "€80K – €120K" */
@@ -27,44 +29,37 @@ export type LogoCompany = {
 
 export const SUBMIT_URLS = {
 	postJob:
-		"https://github.com/mirelaprifti/effect-jobs/issues/new?template=post-a-job.yaml",
+		"https://github.com/effect-ts/website/issues/new?template=post-a-job.yml",
 	addDeveloper:
 		"https://github.com/mirelaprifti/effect-jobs/issues/new?template=add-yourself.yaml",
 	discord: "https://discord.gg/effect-ts",
 	repo: "https://github.com/mirelaprifti/effect-jobs",
 };
 
+/** Offline snapshot. Matching listings also use the local artwork and summaries. */
 export const JOBS: Job[] = [
 	{
-		company: "Bitfocus",
-		role: "Senior Fullstack Engineer",
-		location: "Oslo, Norway · Remote",
-		type: "Full-time",
-		url: "https://bitfocus.io/careers/senior-fullstack-engineer-typescript-react",
-		logo: "/assets/effect-jobs-logos/bitfocus-icon.svg",
+		id: "lamatic",
+		company: "Lamatic",
+		role: "Senior Platform Engineer - Runtime & Infrastructure",
+		location: "Remote",
+		url: "https://lamatic.ai/company/career#role-senior-platform-engineer",
+		logo: "/assets/effect-jobs-logos/lamatic.svg",
 		description:
-			"Software that controls physical hardware in live broadcast and AV production.",
+			"Build the edge runtime, container platform, and data layer for Lamatic workflows.",
 	},
 	{
-		company: "Datapizza",
-		role: "Software Engineer",
-		location: "Milan, Italy",
-		url: "https://discord.com/channels/795981131316985866/796153351372275743/1529802533521064062",
+		id: "aware",
+		company: "Aware",
+		role: "Effect Engineer",
+		location: "Brussels, Belgium · Hybrid",
+		type: "Freelance",
+		url: "https://discord.com/channels/795981131316985866/796153351372275743/1568638533328044186",
 		note: "Posted on Discord #job-board",
-		logo: "/assets/effect-jobs-logos/datapizza-favicon.svg",
-		description: "Join the first AI Deployment company in Italy.",
+		logo: "/assets/effect-jobs-logos/aware.png",
 	},
 	{
-		company: "Evalucar",
-		role: "Tech Lead",
-		location: "Remote · France-based preferred",
-		type: "Full-time",
-		url: "https://discord.com/channels/795981131316985866/796153351372275743/1541849283391787109",
-		note: "Posted on Discord #job-board",
-		logo: "/assets/effect-jobs-logos/evalucar.svg",
-		description: "Be the one bringing Effect into production.",
-	},
-	{
+		id: "freckle-io",
 		company: "Freckle.io",
 		role: "Platform Engineer",
 		location: "San Francisco · Relocation required",
@@ -75,66 +70,67 @@ export const JOBS: Job[] = [
 			"Platform engineering on a workflow and orchestration engine around GTM.",
 	},
 	{
-		company: "Gen",
-		role: "Lead Frontend Engineer",
-		location: "New York, USA · Hybrid",
-		type: "Full-time",
-		url: "https://jobs.ashbyhq.com/gen-digital/8a534cf5-e9dd-4ae6-bcf9-2b023f62282c?utm_source=1qpZVxYEr2",
-		logo: "/assets/effect-jobs-logos/gen.svg",
-		logoBg: true,
-		payRange: "$218K – $239K + bonus",
-		description:
-			"A marketplace matching consumers with personalized financial product offers.",
+		id: "warp",
+		company: "Warp",
+		logoMono: true,
+		role: "Effect Engineers",
+		location: "NYC",
+		url: "https://x.com/wyatt_sg/status/2109865876514324939",
+		note: "Posted on X",
+		logo: "/assets/effect-jobs-logos/warp-icon.svg",
+		description: "Help build out a platform for other engineers to build with.",
 	},
 	{
-		company: "HumanLayer",
-		role: "Founding Product Engineer",
-		location: "San Francisco",
-		url: "https://www.ycombinator.com/companies/humanlayer/jobs/oBCZzc7-founding-product-engineer",
-		logo: "/assets/effect-jobs-logos/humanlayer.png",
-		payRange: "$180K – $250K",
-		description:
-			"Help CTOs and VPEs drive the transition to 99% AI-written code in their engineering orgs.",
-	},
-	{
-		company: "Joymore",
-		role: "Backend and Full Stack Engineers",
-		location: "Remote · prefer SF / Sacramento area",
-		url: "https://discord.com/channels/795981131316985866/796153351372275743/1506377610073215118",
+		id: "evalucar",
+		company: "Evalucar",
+		role: "Hands-on Tech Lead",
+		location: "Remote · France preferred",
+		url: "https://discord.com/channels/795981131316985866/796153351372275743/1541849283391787109",
 		note: "Posted on Discord #job-board",
-		logo: "/assets/effect-jobs-logos/joymore-icon.svg",
-		description:
-			"High-growth startup, small team — building agents/copilots with heavy pipeline and task orchestration.",
+		logo: "/assets/effect-jobs-logos/evalucar.svg",
+		description: "Be the one bringing Effect into production.",
 	},
 	{
-		company: "LEAP Legal Software",
-		role: "Full-stack Engineer",
-		location: "Sydney · Hybrid",
-		url: "https://discord.com/channels/795981131316985866/796153351372275743/1512445948662386889",
+		id: "springbird",
+		company: "Springbird",
+		role: "Software Engineer",
+		location: "Remote · US preferred",
+		url: "https://discord.com/channels/795981131316985866/796153351372275743/1542265726218403861",
 		note: "Posted on Discord #job-board",
-		logo: "/assets/effect-jobs-logos/leap.svg",
+		logo: "/assets/effect-jobs-logos/springbird.svg",
 		description:
-			"Join the LEAP CRM team to work on a greenfield project, still in its early stages.",
+			"Own real pieces of the early-career and employee experience space.",
 	},
 	{
-		company: "ManageSpace",
-		role: "Full Stack Engineer (mid-level)",
-		location: "UK · US · Europe",
-		url: "https://discord.com/channels/795981131316985866/796153351372275743/1509855152184627340",
-		note: "Posted on Discord #job-board",
-		logo: "/assets/effect-jobs-logos/managespace-icon 1.png",
-		description: "AI-native platform for commercial real estate operators.",
+		id: "superwall",
+		company: "Superwall",
+		role: "Support Engineer",
+		location: "Remote · US timezone preferred",
+		url: "https://x.com/Superwall/status/2086887014146982143",
+		note: "Posted on X",
+		logo: "/assets/effect-jobs-logos/sw-icon.png",
+		payRange: "$130K/Yr",
 	},
 	{
+		id: "medblocks",
 		company: "Medblocks",
-		role: "Senior Software Engineer",
-		location: "Bangalore, India",
+		role: "Full Stack Developer",
+		location: "Arekere Gate, Bangalore, India",
 		url: "https://medblocks.com/jobs/full-stack-developer",
 		logo: "/assets/effect-jobs-logos/medblocks_logo.jpeg",
-		description:
-			"Help grow our developer community, enhance education and learning resources, and maintain core open-source codebases for a Healthcare IT company.",
 	},
 	{
+		id: "datapizza",
+		company: "Datapizza",
+		role: "Software Engineer",
+		location: "Milan, Italy",
+		url: "https://discord.com/channels/795981131316985866/796153351372275743/1529802533521064062",
+		note: "Posted on Discord #job-board",
+		logo: "/assets/effect-jobs-logos/datapizza-favicon.svg",
+		description: "Join the first AI Deployment company in Italy.",
+	},
+	{
+		id: "openrouter",
 		company: "OpenRouter",
 		role: "Effect Engineers",
 		location: "New York, USA",
@@ -145,67 +141,7 @@ export const JOBS: Job[] = [
 			"Help build the unified interface for LLMs, processing trillions of tokens weekly.",
 	},
 	{
-		company: "PhosPhor",
-		role: "Engineers with Effect experience",
-		location: "Remote · NYC",
-		url: "https://phosphor.co/",
-		logo: "/assets/effect-jobs-logos/phosphor-icon.png",
-		description:
-			"Building non-dilutive growth engines for industrial and climate technology companies.",
-	},
-	{
-		company: "Reap",
-		role: "Backend / Cloud Engineer",
-		location: "HK · Remote-friendly",
-		url: "https://discord.com/channels/795981131316985866/796153351372275743/1494185541233541270",
-		note: "Posted on Discord #job-board",
-		logo: "/assets/effect-jobs-logos/reap.png",
-		description:
-			"Fintech using Effect as part of the stack — looking for strong engineers with a solid functional-programming background.",
-	},
-	{
-		company: "Solid",
-		role: "Early engineering team",
-		location: "Bay Area",
-		url: "https://discord.com/channels/795981131316985866/796153351372275743/1455623052636459209",
-		note: "Posted on Discord #job-board",
-		logo: "/assets/effect-jobs-logos/solid.png",
-		payRange: "$150K – $250K + equity",
-		description:
-			"Building a code-first framework — all focused on enabling non-technical users to ship production-quality code.",
-	},
-	{
-		company: "Springbird",
-		role: "Software Engineer",
-		location: "US-based preferred",
-		type: "Full-time",
-		url: "https://discord.com/channels/795981131316985866/796153351372275743/1542265726218403861",
-		note: "Posted on Discord #job-board",
-		logo: "/assets/effect-jobs-logos/springbird.svg",
-		description:
-			"Own real pieces of the early-career and employee experience space.",
-	},
-	{
-		company: "Supermemory",
-		role: "Founding Backend / Infrastructure Engineer",
-		location: "San Francisco, CA · Hybrid",
-		url: "https://x.com/i/jobs/1928194391946186862",
-		logo: "/assets/effect-jobs-logos/supermemory-icon.png",
-		payRange: "$90K – $250K",
-		description:
-			"The leading context and memory engine in the world, serving tens of thousands of customers.",
-	},
-	{
-		company: "Superwall",
-		role: "Full-stack Mobile Developer",
-		location: "Remote · Europe preferred",
-		url: "https://x.com/jakemor/status/1972770955500876070",
-		logo: "/assets/effect-jobs-logos/sw-icon.png",
-		payRange: "$130K Yr 1 → $175K Yr 2",
-		description:
-			"If you're passionate about mobile apps and monetization, we'd love to chat.",
-	},
-	{
+		id: "syntwin",
 		company: "SynTwin",
 		role: "Product Engineer",
 		location: "Munich, Germany",
@@ -216,6 +152,17 @@ export const JOBS: Job[] = [
 			"Build digital twins of top performers that run personalised 1:1 conversations at scale.",
 	},
 	{
+		id: "phosphor",
+		company: "PhosPhor",
+		role: "Engineers with Effect experience",
+		location: "Remote · NYC",
+		url: "https://phosphor.co/",
+		logo: "/assets/effect-jobs-logos/phosphor-icon.png",
+		description:
+			"Building non-dilutive growth engines for industrial and climate technology companies.",
+	},
+	{
+		id: "tranched",
 		company: "Tranched",
 		role: "Full-stack Engineer — Web3",
 		location: "Paris · London · Amsterdam",
@@ -223,14 +170,6 @@ export const JOBS: Job[] = [
 		logo: "/assets/effect-jobs-logos/tranched.png",
 		description:
 			"Automating the structuring and management of complex securitisation transactions.",
-	},
-	{
-		company: "Warp",
-		role: "Effect Engineers",
-		url: "https://x.com/wyatt_sg/status/2109865876514324939",
-		note: "Posted on X",
-		logo: "/assets/effect-jobs-logos/warp-icon.svg",
-		description: "Help build out a platform for other engineers to build with.",
 	},
 ];
 
@@ -253,8 +192,9 @@ export const LOGO_COMPANIES: LogoCompany[] = [
 		logo: "/assets/quotes-logos/spiko-logo.svg",
 	},
 	{
-		name: "opencode",
-		logo: "/assets/effect-jobs-logos/opencode-wordmark-dark.svg",
+		name: "Rogo",
+		logo: "/assets/effect-jobs-logos/rogo-wordmark.svg",
+		url: "https://rogo.com/",
 	},
 	{
 		name: "Embedded Insurance",

@@ -1,0 +1,12 @@
+/* The SVG's 11px glow margin places the tip at (13, 13). */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
+	body {
+		cursor: url("./effect-cursor.svg") 13 13, auto;
+	}
+
+	/* Keep native editing and selection cues. Text inside controls inherits their cursor. */
+	:where(input, textarea, select, [contenteditable], iframe, video, canvas, :disabled, [aria-disabled="true"], dialog, [role="dialog"]),
+	:where(pre, code, p, li, blockquote):not(:where(a, button, [role="button"], summary, .cursor-pointer, .cursor-grab, .quotes-scroll-animation) *) {
+		cursor: auto;
+	}
+}

@@ -7,7 +7,7 @@ import { Navigation } from "./Navigation";
 export function CodeOfConductPage() {
 	return (
 		<div className="min-h-screen bg-zinc-950 text-white">
-			<Navigation activePath="/events" />
+			<Navigation activePath="/effect-days/code-of-conduct" />
 
 			{/* Hero Section */}
 			<section className="relative pt-32 pb-16 md:pt-40 md:pb-20">

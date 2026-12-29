@@ -2,9 +2,9 @@ import { Button, Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
 import { GridOverlay } from "../GridOverlay";
-import { EffectDaysNavigation } from "./EffectDaysNavigation";
 import { EnjoyEffectDaysCTA } from "./EnjoyEffectDaysCTA";
 import { Footer } from "./Footer";
+import { Navigation } from "./Navigation";
 
 /* Canonical text styles copied verbatim from TypographyStyleguidePage (/styleguide). */
 const text = {
@@ -242,7 +242,7 @@ export function AboutLivornoPage() {
 				Skip to main content
 			</a>
 
-			<EffectDaysNavigation activePath="/effect-days/about-livorno" />
+			<Navigation activePath="/effect-days/about-livorno" />
 			<GridOverlay />
 
 			{/* Vertical border lines container — behind content, so full-bleed images cover them */}

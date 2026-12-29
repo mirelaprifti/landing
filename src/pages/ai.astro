@@ -1,0 +1,154 @@
+---
+import { Code } from "astro:components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Navigation } from "@/components/landing/Navigation";
+import { Footer } from "@/components/landing/Footer";
+import { featuredCases } from "@/components/landing/TestimonialsSection";
+
+const docs = "https://effect.website/docs/v4/api/effect/ai/LanguageModel";
+const examples = [
+  {
+    title: "Validate the model’s answer",
+    detail: "A customer reports a duplicate charge. Turn their message into a typed ticket before it reaches your billing tools.",
+    code: `import { Schema } from "effect"
+import { LanguageModel } from "effect/ai"
+
+const ticket = LanguageModel.generateObject({
+  prompt: "I was charged twice for order #142.",
+  objectName: "ticket",
+  schema: Schema.Struct({
+    orderId: Schema.String,
+    issue: Schema.String
+  })
+})`,
+  },
+  {
+    title: "Set a deadline for retries",
+    detail: "Give the model two more attempts if the request fails. Cap the entire operation at ten seconds so the customer isn’t left waiting.",
+    code: `import { Effect } from "effect"
+
+const classify = ticket.pipe(
+  Effect.retry({ times: 2 }),
+  Effect.timeout("10 seconds"),
+  Effect.withSpan("support.classify")
+)`,
+  },
+  {
+    title: "Run independent checks together",
+    detail: "Once the ticket is valid, fetch the order and payment history in parallel. Trace both lookups to see where the agent spends time.",
+    code: `const investigate = Effect.gen(function* () {
+  const { value } = yield* classify
+
+  return yield* Effect.all({
+    order: getOrder(value.orderId),
+    charges: listCharges(value.orderId)
+  }, { concurrency: 2 })
+}).pipe(Effect.withSpan("support.investigate"))`,
+  },
+];
+const stories = ["Migrating a coding agent to Effect", "Building a real-time voice assistant", "Building tools for AI infrastructure"];
+---
+
+<BaseLayout title="Build reliable AI agents in TypeScript | Effect" canonical="https://effect.website/ai"
+  description="Build AI agents in TypeScript with Effect. Validate model outputs, set retry policies, run tools concurrently and trace each step of an agent workflow.">
+  <Navigation client:load />
+  <main id="main-content" class="bg-zinc-950 text-white antialiased pt-16">
+    <section class="hero relative isolate overflow-hidden border-b border-zinc-800 text-center">
+      <svg class="absolute inset-x-0 bottom-0 -z-10 w-full h-[230px] md:h-[370px]" viewBox="0 0 1440 370" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tide">
+            <stop stop-color="#22c985" />
+            <stop offset=".23" stop-color="#92ffcf" />
+            <stop offset=".55" stop-color="#15986a" />
+            <stop offset=".82" stop-color="#abffdc" />
+            <stop offset="1" stop-color="#12ab78" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#tide)" stroke-linecap="round" stroke-dasharray=".1 5">
+          {Array.from({ length: 88 }, (_, i) => {
+            const t = i / 87;
+            return <path stroke-width={1.2 + t} opacity={0.75 * (1 - t*t)}
+              d={`M-20 ${90 + t*260} C220 ${-100 + t*770} 340 ${385 - t*360} 720 ${255 + t*88} S1190 ${-115 + t*820} 1460 ${130 + t*120}`} />;
+          })}
+        </g>
+      </svg>
+      <p class="label">// Effect for AI</p>
+      <h1 class="mt-6 font-semibold leading-[1.04] tracking-[-.065em]">Build reliable AI agents<br/>in TypeScript.</h1>
+      <p class="mx-auto mt-6 max-w-[36rem] text-balance text-lg leading-relaxed text-zinc-400 md:text-xl">
+        Effect gives you typed model responses, retries, and tracing for every step from prompt to tool call.
+      </p>
+      <div class="mt-8 flex justify-center flex-wrap gap-3">
+        <a class="action bg-white text-black hover:bg-zinc-200" href="#example">See the code <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+        <a class="action border border-zinc-700 bg-zinc-950 hover:bg-zinc-900" href={docs}>Read the docs <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+      </div>
+    </section>
+    <section id="example" class="wrap scroll-mt-20">
+      <p class="label">// TypeScript example</p>
+      <h2>Inside a support agent</h2>
+      <div class="grid lg:grid-cols-[2fr_3fr] gap-8 lg:gap-16 mt-10">
+        <div>
+          {examples.map(({title,detail}, i) => (
+            <button type="button" class="step" aria-pressed={i===0} aria-controls={`code-${i}`}>
+              <span class="font-mono text-sm">0{i+1}</span>
+              <span>{title}<small>{detail}</small></span>
+            </button>
+          ))}
+        </div>
+        <div class="min-w-0 overflow-hidden rounded-xl border border-zinc-800 bg-[#101113]">
+          <div class="flex justify-between border-b border-zinc-800 px-5 py-4 font-mono text-xs text-zinc-400">
+            <span>support.ts</span><span>Effect v4</span>
+          </div>
+          {examples.map(({code}, i) => (
+            <div class="snippet" id={`code-${i}`} hidden={i!==0}>
+              <Code code={code} lang="ts" theme="github-dark" />
+            </div>
+          ))}
+          <p class="px-5 pb-5 text-sm text-zinc-400">These snippets share scope. Supply your model provider and your own order and payment services.</p>
+        </div>
+      </div>
+    </section>
+    <section class="border-y border-zinc-800">
+      <div class="wrap">
+        <p class="label">// Production stories</p>
+        <h2>How teams use Effect for AI</h2>
+        <div class="mt-10 grid gap-8 md:grid-cols-3">
+          {featuredCases.slice(0,3).map(({href,thumbnail,alt},i) => (
+            <a href={href} class="group">
+              <img src={thumbnail} alt="" loading="lazy" class="aspect-video w-full rounded-lg object-cover border border-zinc-800 group-hover:opacity-80" />
+              <p class="mt-5 text-sm text-zinc-400">{alt === "opencode" ? "OpenCode" : alt}</p>
+              <h3 class="mt-2 text-xl font-medium tracking-tight group-hover:text-emerald-300">{stories[i]} ↗</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer activePath="/ai" />
+</BaseLayout>
+
+<script>
+  const steps = document.querySelectorAll<HTMLButtonElement>(".step");
+  for (const step of steps) {
+    step.addEventListener("click", () => {
+      for (const button of steps) {
+        button.setAttribute("aria-pressed", String(button === step));
+        const panel = document.getElementById(button.getAttribute("aria-controls")!);
+        if (panel) panel.hidden = button !== step;
+      }
+    });
+  }
+</script>
+
+<style>
+  .hero { padding: clamp(5rem,8vw,8rem) 1rem clamp(11rem,17vw,17rem); background: radial-gradient(ellipse 75% 30% at 50% 103%,#0a392a,transparent); }
+  h1 { font-size: clamp(1.95rem,7.9vw,5.75rem); }
+  .label { font: 500 .8rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #6ee7b7; }
+  .action { display:inline-flex; align-items:center; gap:.6rem; padding:.78rem 1.15rem; border-radius:.5rem; font-size:.94rem; font-weight:550; }
+  .wrap { max-width:73.75rem; margin:auto; padding:clamp(4rem,7vw,7rem) 1.5rem; }
+  h2 { font-size:clamp(2rem,4vw,3rem); font-weight:550; letter-spacing:-.05em; line-height:1.15; margin-top:1rem; }
+  .step { display:flex; text-align:left; width:100%; align-items:baseline; gap:1rem; padding:1.3rem 0; border-top:1px solid #303034; font-size:1.1rem; font-weight:550; cursor:pointer; color:#b5b5bc; }
+  .step[aria-pressed=true], .step:hover { color:white; border-color:#6ee7b7; }
+  .step[aria-pressed=true] > span:first-child { color:#6ee7b7; }
+  small { display:block; font-size:.95rem; line-height:1.55; margin-top:.4rem; color:#a1a1aa; font-weight:400; }
+  .snippet :global(pre) { background:transparent!important; padding:1.25rem; font-size:.875rem; line-height:1.8; overflow-x:auto; }
+</style>

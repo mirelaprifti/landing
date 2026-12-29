@@ -1,5 +1,12 @@
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { JOBS, LOGO_COMPANIES, SUBMIT_URLS } from "../../data/effect-jobs";
+import {
+	JOBS,
+	type Job,
+	LOGO_COMPANIES,
+	SUBMIT_URLS,
+} from "../../data/effect-jobs";
+import { fetchJobs } from "../../data/job-feed";
 import { getAssetPath } from "../../utils/assetPath";
 import { GridOverlay } from "../GridOverlay";
 import { Button } from "../ui/Button";
@@ -21,11 +28,64 @@ function linkDisplay(url: string): string {
 	}
 }
 
-export function EffectJobsPage() {
+function JobLogo({ job }: { job: Job }) {
+	const [failed, setFailed] = useState<string>();
+	const { logo } = job;
+	if (!logo || failed === logo) {
+		return (
+			<span className="flex h-9 w-9 items-center justify-center rounded-sm border border-zinc-300 font-mono dark:border-zinc-700">
+				{job.company.charAt(0)}
+			</span>
+		);
+	}
+	return (
+		<img
+			src={logo.startsWith("/") ? getAssetPath(logo) : logo}
+			alt=""
+			referrerPolicy="no-referrer"
+			className={`max-h-12 max-w-full object-contain ${job.logoMono ? "brightness-0 dark:invert" : ""}`}
+			onError={() => setFailed(logo)}
+		/>
+	);
+}
+
+const REFRESH_MS = 10 * 60 * 1000;
+
+export function EffectJobsPage({
+	initialJobs = JOBS,
+}: {
+	initialJobs?: Job[];
+}) {
+	const [jobs, setJobs] = useState(initialJobs);
+	useEffect(() => {
+		let timer: number | undefined;
+		let pending = false;
+		let disposed = false;
+
+		async function refresh() {
+			window.clearTimeout(timer);
+			if (document.hidden || pending) return;
+			pending = true;
+			const latest = await fetchJobs();
+			pending = false;
+			if (disposed) return;
+			if (latest) setJobs(latest);
+			timer = window.setTimeout(refresh, REFRESH_MS);
+		}
+
+		void refresh();
+		document.addEventListener("visibilitychange", refresh);
+		return () => {
+			disposed = true;
+			window.clearTimeout(timer);
+			document.removeEventListener("visibilitychange", refresh);
+		};
+	}, []);
+
 	// CTA card fills whatever remains of the last grid row (1, 2, or 3 slots on lg; 1 or 2 on sm)
-	const lgRemainder = JOBS.length % 3;
+	const lgRemainder = jobs.length % 3;
 	const ctaSpan = [
-		JOBS.length % 2 === 0 ? "sm:col-span-2" : "sm:col-span-1",
+		jobs.length % 2 === 0 ? "sm:col-span-2" : "sm:col-span-1",
 		lgRemainder === 0
 			? "lg:col-span-3"
 			: lgRemainder === 1
@@ -85,7 +145,7 @@ export function EffectJobsPage() {
 
 					<div className="relative z-10 mx-auto w-full max-w-[73.75rem] px-4">
 						<p className="pt-16 font-mono text-sm font-medium tracking-wider text-zinc-400 uppercase md:pt-20">
-							// Effect Jobs
+							{"// Effect Jobs"}
 						</p>
 
 						<h1 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-zinc-900 md:text-4xl dark:text-white">
@@ -115,11 +175,8 @@ export function EffectJobsPage() {
 					<div className="mx-auto w-full max-w-[73.75rem] px-4">
 						<div className="pt-4">
 							<ul className="grid grid-cols-1 gap-px bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3 dark:bg-zinc-800">
-								{JOBS.map((job) => (
-									<li
-										key={`${job.company}-${job.role}`}
-										className="bg-zinc-50 dark:bg-zinc-950"
-									>
+								{jobs.map((job) => (
+									<li key={job.id} className="bg-zinc-50 dark:bg-zinc-950">
 										<a
 											href={job.url}
 											target="_blank"
@@ -133,15 +190,7 @@ export function EffectJobsPage() {
 														aria-hidden="true"
 														className={`flex h-12 w-12 shrink-0 items-center justify-center ${job.logoBg ? "bg-white p-1.5" : ""}`}
 													>
-														{job.logo ? (
-															<img
-																src={getAssetPath(job.logo)}
-																alt=""
-																className="max-h-12 max-w-full object-contain"
-															/>
-														) : (
-															<span className="h-9 w-9 rounded-sm border border-dashed border-zinc-300 dark:border-zinc-700" />
-														)}
+														<JobLogo job={job} />
 													</span>
 													<p className="truncate text-base font-semibold text-zinc-900 dark:text-white">
 														<span className="sr-only">Company: </span>
@@ -223,7 +272,7 @@ export function EffectJobsPage() {
 													<Icon name="plus" />
 												</span>
 												<p className="truncate font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-													// Post a job
+													{"// Post a job"}
 												</p>
 											</div>
 											<Icon
@@ -260,7 +309,7 @@ export function EffectJobsPage() {
 						<div className="grid grid-cols-1 gap-4 py-10 md:grid-cols-12">
 							<div className="md:col-span-12">
 								<p className="font-mono text-sm font-medium tracking-wider text-zinc-700 uppercase dark:text-zinc-400">
-									// Disclaimer
+									{"// Disclaimer"}
 								</p>
 								<p className="mt-3 text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
 									Please note that these job postings are shared for
@@ -279,7 +328,7 @@ export function EffectJobsPage() {
 						<div className="mx-auto w-full max-w-[73.75rem] px-4">
 							<div className="pt-16 pb-8 md:pt-20 md:pb-10">
 								<p className="mb-8 font-mono text-sm font-medium tracking-wider text-zinc-400 uppercase">
-									// Teams running Effect in production
+									{"// Teams running Effect in production"}
 								</p>
 
 								<ul className="grid grid-cols-2 gap-px bg-zinc-200 sm:grid-cols-3 md:grid-cols-6 dark:bg-zinc-800">

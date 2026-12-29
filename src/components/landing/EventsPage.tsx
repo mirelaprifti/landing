@@ -3,6 +3,7 @@ import { Button, Link } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
 import { GridOverlay } from "../GridOverlay";
+import { EffectDaysEditions, editions } from "./EffectDaysEditions";
 import { Footer } from "./Footer";
 import { Navigation } from "./Navigation";
 
@@ -355,7 +356,7 @@ const pastEvents = [
 				date: "Mar 19-21",
 				title: "Effect Days Livorno",
 				type: "conference",
-				href: "https://www.youtube.com/playlist?list=PLDf3uQLaK2B9bEBZbwMv04e_zSbRNPKH6",
+				href: editions.find((edition) => edition.year === 2025)?.href ?? "",
 			},
 			{
 				flag: "🇫🇷",
@@ -437,7 +438,7 @@ const pastEvents = [
 				date: "Feb 21",
 				title: "Effect Days Vienna",
 				type: "conference",
-				href: "https://www.youtube.com/playlist?list=PLDf3uQLaK2B9a4tbMgGd9wFeEnMA50z4w",
+				href: editions.find((edition) => edition.year === 2024)?.href ?? "",
 			},
 			{
 				flag: "🇵🇱",
@@ -1049,108 +1050,14 @@ export function EventsPage() {
 								A conference for TypeScript and Effect engineers worldwide
 							</h2>
 							<p className="max-w-2xl text-lg text-zinc-400">
-								Two editions, 34 talks, real production stories, and a community
-								that shows up from around the world. Catch up on everything you
-								missed.
+								Explore past editions of{" "}
+								<Link href={getAssetPath("/effect-days")} variant="subtle">
+									Effect Days
+								</Link>
+								, the annual gathering of the Effect community.
 							</p>
 						</div>
-
-						{/* Past Editions */}
-						<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-							{/* Effect Days 2024 */}
-							<a
-								href="https://www.youtube.com/playlist?list=PLDf3uQLaK2B9a4tbMgGd9wFeEnMA50z4w"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="group flex flex-col overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/50 transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900"
-							>
-								<div className="relative aspect-video overflow-hidden">
-									<img
-										src={getAssetPath("/assets/effect-days/ed-24-2.png")}
-										alt="Effect Days 2024 — Vienna"
-										className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-									/>
-									{/* Base gradient overlay */}
-									<div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-zinc-950/5" />
-									{/* Permanent violet tint */}
-									<div className="absolute inset-0 bg-violet-500/10 transition-colors duration-300 group-hover:bg-violet-500/15" />
-									<div className="absolute right-4 bottom-3 left-4 flex items-center justify-between">
-										<span className="font-mono text-xs font-medium tracking-wider text-white/80 uppercase">
-											Inaugural Edition
-										</span>
-										<span className="flex items-center gap-1.5 text-xs text-white/60 transition-colors duration-300 group-hover:text-white/90">
-											<i className="ri-youtube-fill text-sm" />
-											Watch playlist
-										</span>
-									</div>
-								</div>
-								<div className="flex flex-1 flex-col p-5">
-									<h3 className="text-lg font-semibold text-white">
-										Effect Days 2024
-									</h3>
-									<div className="mt-1.5 flex items-center gap-3 text-sm text-zinc-400">
-										<span className="flex items-center gap-1">
-											<Icon name="map-pin" />
-											Vienna, Austria 🇦🇹
-										</span>
-										<span>·</span>
-										<span>Feb 22–24</span>
-									</div>
-									<p className="mt-3 text-sm text-zinc-400">
-										Where the Effect community gathered for the first time. 15
-										talks and 2 workshops, from early experiments to production
-										systems.
-									</p>
-								</div>
-							</a>
-
-							{/* Effect Days 2025 */}
-							<a
-								href="https://www.youtube.com/playlist?list=PLDf3uQLaK2B9bEBZbwMv04e_zSbRNPKH6"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="group flex flex-col overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/50 transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900"
-							>
-								<div className="relative aspect-video overflow-hidden">
-									<img
-										src={getAssetPath("/assets/effect-days/ed-25-2.png")}
-										alt="Effect Days 2025 — Livorno"
-										className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-									/>
-									{/* Base gradient overlay */}
-									<div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-zinc-950/5" />
-									{/* Permanent violet tint */}
-									<div className="absolute inset-0 bg-violet-500/10 transition-colors duration-300 group-hover:bg-violet-500/15" />
-									<div className="absolute right-4 bottom-3 left-4 flex items-center justify-between">
-										<span className="font-mono text-xs font-medium tracking-wider text-white/80 uppercase">
-											2nd Edition
-										</span>
-										<span className="flex items-center gap-1.5 text-xs text-white/60 transition-colors duration-300 group-hover:text-white/90">
-											<i className="ri-youtube-fill text-sm" />
-											Watch playlist
-										</span>
-									</div>
-								</div>
-								<div className="flex flex-1 flex-col p-5">
-									<h3 className="text-lg font-semibold text-white">
-										Effect Days 2025
-									</h3>
-									<div className="mt-1.5 flex items-center gap-3 text-sm text-zinc-400">
-										<span className="flex items-center gap-1">
-											<Icon name="map-pin" />
-											Livorno, Italy 🇮🇹
-										</span>
-										<span>·</span>
-										<span>Mar 19–21</span>
-									</div>
-									<p className="mt-3 text-sm text-zinc-400">
-										Advanced use cases and real production stories. 19 talks and
-										2 workshops showing the evolution of Effect in the real
-										world.
-									</p>
-								</div>
-							</a>
-						</div>
+						<EffectDaysEditions />
 					</div>
 				</section>
 

@@ -1,11 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { EffectJobsPage } from "@/components/landing/EffectJobsPage";
+import { fetchJobs } from "../data/job-feed";
+
+// Keep static HTML useful before hydration and for visitors without JavaScript.
+const initialJobs = import.meta.env.PROD ? await fetchJobs() : undefined;
 ---
 
 <BaseLayout
   title="Effect Jobs — Companies Hiring Effect Engineers"
   description="A community-powered directory of open roles where Effect is part of the stack."
 >
-  <EffectJobsPage client:load />
+  <EffectJobsPage client:load initialJobs={initialJobs} />
 </BaseLayout>

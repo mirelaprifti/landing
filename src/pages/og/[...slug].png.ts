@@ -17,6 +17,11 @@ const ogPages: OgPageDefinition[] = [
 			"The TypeScript library for building production-grade software. One package, everything you need.",
 	},
 	{
+		slug: "ai",
+		title: "Build reliable AI agents in TypeScript",
+		description: "Typed model responses, retries, and tracing with Effect.",
+	},
+	{
 		slug: "podcast",
 		title: "Cause & Effect Podcast",
 		description:
