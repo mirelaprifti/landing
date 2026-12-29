@@ -87,6 +87,12 @@ export function getPostUrl(post: BlogPost): string {
 }
 
 export const AUTHORS: Record<string, BlogAuthor> = {
+	devin: {
+		name: "Devin Jameson",
+		title: "Core Maintainer",
+		avatar: "/authors/devin_jameson.png",
+		url: "https://x.com/devinjameson",
+	},
 	michael: {
 		name: "Michael Arnaldi",
 		title: "BDFL",
@@ -175,13 +181,15 @@ export const BLOG_POSTS: BlogPost[] = [
 	},
 	{
 		slug: "effect-ui",
+		featured: true,
+		hasLocalContent: true,
 		title: "Effect UI: Bringing Effect to the Frontend",
 		excerpt:
 			"Build web, terminal, and native interfaces with one component model.",
 		date: "Nov 27, 2026",
-		readingTime: "",
+		readingTime: "5 min read",
 		tags: ["Effect"],
-		authors: [],
+		authors: [AUTHORS.devin],
 		headline: "Introducing Effect UI",
 		logo: "/assets/effect-ui/effect-ui-symbol-white.svg",
 		// From This Week in Effect #146, Community Highlights
@@ -284,7 +292,6 @@ Glob.match(sources, "src/.cache/index.ts") // => false`,
 	},
 	{
 		slug: "astra-vs-the-boys",
-		featured: true,
 		card: {
 			title: "One bug, 207 pull requests",
 			description:

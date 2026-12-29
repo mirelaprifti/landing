@@ -722,7 +722,7 @@ body[data-section] main .ef-story:focus-visible { outline-offset: -2px; }
 
 /* Keep the community monochrome except for the sponsorship heart. */
 body:has(.ef-home) :is([data-site-nav], footer),
-.ef-home > section:not(.ef-ai, .ef-modules, .ef-faq),
+.ef-home > section:not(.ef-ai, .ef-modules, .ef-faq, .ef-why),
 .ef-sponsorship > :not(.ef-sponsor-heart) {
   filter: grayscale(1);
 }

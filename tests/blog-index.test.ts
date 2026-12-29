@@ -26,24 +26,26 @@ const byDate = BLOG_POSTS.filter(
 
 function allPages(filters = defaults, list = results) {
 	const { pages } = list(filters);
-	return Array.from(
-		{ length: pages },
-		(_, i) => list({ ...filters, page: i + 1 }).posts,
-	).flat();
+	return list({ ...filters, page: pages }).posts;
 }
 
-it("shows only the newest weekly issue across all pages in either direction", () => {
+it("separates both series and the lead story from the article archive", () => {
 	const articles = allPages();
 	const issues = byDate.filter((post) => post.tags.includes(WEEKLY));
-	expect(articles.filter((post) => post.tags.includes(WEEKLY))).toEqual([
-		issues[0],
-	]);
+	expect(articles.some((post) => post.tags.includes(WEEKLY))).toBe(false);
+	const index = createBlogIndex(BLOG_POSTS, asOf);
+	expect(index.weekly).toEqual(issues);
+	const modules = byDate.filter((post) => post.tags.includes(MODULE));
+	expect(index.modules).toEqual(modules);
+	expect(allPages({ ...defaults, tag: MODULE })).toEqual(modules);
+	expect(index.results(defaults).options[0].total).toBe(articles.length + 1);
 	expect(allPages({ ...defaults, oldest: true })).toEqual(
 		[...articles].reverse(),
 	);
 	expect(picks).toHaveLength(3);
 	expect(picks.every((post) => !post.tags.includes(WEEKLY))).toBe(true);
-	const combined = [...picks, ...articles, ...issues.slice(1)];
+	expect(articles).toContain(picks[1]);
+	const combined = [picks[0], ...articles, ...issues, ...modules];
 	expect(combined).toHaveLength(byDate.length);
 	expect(new Set(combined.map(getPostUrl)).size).toBe(byDate.length);
 });
@@ -125,8 +127,9 @@ it("swaps the artwork and links with each automatic slot as posts are published"
 	expect(artwork(picks[1])).toContain(picks[1].logo);
 	expect(getPostUrl(picks[2])).toContain("/module-of-the-week/event-log/");
 	expect(artwork(picks[2])).not.toContain("HttpApi");
-	expect(allPages(defaults, december.results)).toEqual(
-		expect.arrayContaining(old.picks.slice(1)),
+	expect(allPages(defaults, december.results)).toContain(old.picks[1]);
+	expect(allPages({ ...defaults, tag: MODULE }, december.results)).toContain(
+		old.picks[2],
 	);
 });
 
@@ -167,8 +170,9 @@ it("keeps the pin, skips prereleases, minor updates, future posts and weekly iss
 	expect(current.picks).toEqual([picks[0], release, module]);
 	expect(artwork(release)).toContain("v5.0");
 	expect(artwork(module)).toContain("RateLimiter");
-	expect(allPages(defaults, current.results)).toEqual(
-		expect.arrayContaining(picks.slice(1)),
+	expect(allPages(defaults, current.results)).toContain(picks[1]);
+	expect(allPages({ ...defaults, tag: MODULE }, current.results)).toContain(
+		picks[2],
 	);
 	const next = createBlogIndex(posts, Date.parse("2026-12-28T15:00:00Z"));
 	expect(next.picks).toEqual([picks[0], product, module]);
@@ -191,4 +195,20 @@ it("lets an editor change the pin without reusing the old artwork or duplicating
 	expect(allPages(defaults, next.results).map((post) => post.slug)).toContain(
 		"astra-vs-the-boys",
 	);
+});
+
+it("appends ten more stories without moving the first ten", () => {
+	const first = results(defaults).posts;
+	const next = results({ ...defaults, page: 2 }).posts;
+	expect(first).toHaveLength(10);
+	expect(next).toHaveLength(20);
+	expect(next.slice(0, 10)).toEqual(first);
+	expect(new Set(next).size).toBe(20);
+});
+
+it("opens the Effect UI announcement locally with its original byline", () => {
+	const post = BLOG_POSTS.find((item) => item.slug === "effect-ui");
+	if (!post) throw new Error("Missing Effect UI post");
+	expect(getPostUrl(post)).toBe("/blog/effect-ui");
+	expect(post.authors.map((author) => author.name)).toEqual(["Devin Jameson"]);
 });

@@ -28,7 +28,7 @@ const TOKEN_PATTERN =
 /** Minimal TS highlighter emitting the GitHub color scheme via the tok-*
  *  classes (globals.css), so docs snippets match the Shiki github-light/dark
  *  rendering used on the API pages. */
-function highlightTs(code: string): React.ReactNode[] {
+export function highlightTs(code: string): React.ReactNode[] {
 	const out: React.ReactNode[] = [];
 	let last = 0;
 	let key = 0;

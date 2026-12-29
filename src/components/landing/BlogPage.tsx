@@ -1,23 +1,13 @@
 import {
 	ArrowDownUp,
-	ArrowLeft,
 	ArrowRight,
-	ArrowUpRight,
-	Check,
 	ChevronDown,
 	CirclePlay,
 	Rss,
 	Search,
 	X,
 } from "lucide-react";
-import {
-	useEffect,
-	useId,
-	useLayoutEffect,
-	useMemo,
-	useRef,
-	useState,
-} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
 	BLOG_POSTS,
 	type BlogPost,
@@ -26,14 +16,13 @@ import {
 } from "../../data/blog";
 import { getAssetPath } from "../../utils/assetPath";
 import { BlogArtwork } from "./BlogArtwork";
+import { Byline, StoryIntro } from "./BlogStory";
 import {
-	type BlogIndex,
-	cardLabel,
 	createBlogIndex,
 	defaults,
 	type Filters,
 	MODULE,
-	primaryTopics,
+	pageSize,
 	readFilters,
 	storyTitle,
 	topicName,
@@ -50,258 +39,97 @@ function href(post: BlogPost) {
 	return url.startsWith("/") ? getAssetPath(url) : url;
 }
 
-function EditorPicks({ picks }: { picks: BlogPost[] }) {
+function Watch({ post }: { post: BlogPost }) {
+	if (!post.video) return null;
+	const title = storyTitle(post);
 	return (
-		<section className="eb-cards" aria-labelledby="picks-title">
-			<h2 id="picks-title" className="sr-only">
-				Editor’s picks
-			</h2>
-			{picks.map((post) => {
-				const title = post.card?.title ?? storyTitle(post);
-				const description = post.card?.description ?? post.excerpt;
-				const label = cardLabel(post);
-				return (
-					<article key={post.slug} className="eb-card">
-						<div className="eb-art">
-							<BlogArtwork post={post} />
-						</div>
-						<div className="eb-card-copy">
-							<div className="eb-byline">
-								{label === MODULE ? (
-									<a href={getAssetPath(MOTW_URL)}>{label}</a>
-								) : (
-									<span>{label}</span>
-								)}
-								<span>{post.date}</span>
-							</div>
-							<h3>
-								<a className="eb-card-link" href={href(post)}>
-									{title}
-									<ArrowUpRight size={18} aria-hidden="true" />
-								</a>
-							</h3>
-							<p>{description}</p>
-							{post.video && (
-								<VideoButton
-									className="eb-watch"
-									title={title}
-									videoId={post.video.youtubeId}
-									label={`Watch ${title}, ${post.video.duration}`}
-								>
-									<CirclePlay size={16} aria-hidden="true" /> Watch{" "}
-									{post.video.duration}
-								</VideoButton>
-							)}
-						</div>
-					</article>
-				);
-			})}
+		<VideoButton
+			className="eb-watch"
+			title={title}
+			videoId={post.video.youtubeId}
+			label={`Watch ${title}, ${post.video.duration}`}
+		>
+			<CirclePlay size={16} aria-hidden="true" /> Watch {post.video.duration}
+		</VideoButton>
+	);
+}
+
+function FeaturedStory({ post }: { post: BlogPost }) {
+	return (
+		<article className="eb-card">
+			<StoryIntro post={post} href={href(post)}>
+				<Watch post={post} />
+			</StoryIntro>
+			<div className="eb-art">
+				<BlogArtwork post={post} />
+			</div>
+		</article>
+	);
+}
+
+function Series({
+	name,
+	post,
+	children,
+}: {
+	name: string;
+	post: BlogPost;
+	children: React.ReactNode;
+}) {
+	return (
+		<section className="eb-series" aria-label={name}>
+			<div className="eb-series-heading">
+				<h2>
+					{name}
+					{post.tags.includes(WEEKLY) &&
+						post.headline &&
+						post.title.match(/ #\d+/)?.[0]}
+				</h2>
+				{children}
+			</div>
+			<h3>
+				<a href={href(post)}>{post.headline ?? storyTitle(post)}</a>
+			</h3>
+			<Byline post={post} compact>
+				<Watch post={post} />
+			</Byline>
 		</section>
 	);
 }
 
-type TopicProps = {
-	index: BlogIndex;
-	tag: BlogTag;
-	query: string;
-	choose: (tag: BlogTag) => void;
-};
-
-function focusOption(panel: HTMLDivElement | null, index: number) {
-	if (!panel) return;
-	const length = panel.children.length;
-	if (!length) return;
-	const item = panel.children[(index + length) % length] as HTMLButtonElement;
-	item.focus({ preventScroll: true });
-	// Scroll only the popup, even when the filter strip is near a viewport edge.
-	if (item.offsetTop < panel.scrollTop) panel.scrollTop = item.offsetTop;
-	else if (
-		item.offsetTop + item.offsetHeight >
-		panel.scrollTop + panel.clientHeight
-	)
-		panel.scrollTop = item.offsetTop + item.offsetHeight - panel.clientHeight;
-}
-
-function MoreTopics({
-	tag,
-	query,
-	choose,
-	index: { otherTopics, results },
-}: TopicProps) {
-	const [open, setOpen] = useState(false);
-	const trigger = useRef<HTMLButtonElement>(null);
-	const menu = useRef<HTMLDivElement>(null);
-	const menuId = useId();
-	const openAtEnd = useRef(false);
-	const selected = otherTopics.includes(tag);
-
-	function dismiss() {
-		setOpen(false);
-		trigger.current?.focus({ preventScroll: true });
-	}
-
-	useLayoutEffect(() => {
-		const button = trigger.current;
-		const panel = menu.current;
-		if (!open || !button || !panel) return;
-		const position = () => {
-			const rect = button.getBoundingClientRect();
-			const below = window.innerHeight - rect.bottom - 16;
-			const above = rect.top - 80; // Leave room for the fixed navbar.
-			const up = below < panel.scrollHeight + 2 && above > below;
-			panel.toggleAttribute("data-above", up);
-			panel.style.maxHeight = `${Math.max(0, up ? above : below)}px`;
-			const rightEdge = document.documentElement.clientWidth - 12;
-			panel.style.left = `${Math.max(12 - rect.left, Math.min(-12, rightEdge - rect.left - panel.offsetWidth))}px`;
-		};
-		const outside = (event: Event) => {
-			const target = event.target as Node;
-			if (!button.contains(target) && !panel.contains(target)) setOpen(false);
-		};
-		position();
-		focusOption(
-			panel,
-			openAtEnd.current ? -1 : Math.max(0, otherTopics.indexOf(tag)),
-		);
-		window.addEventListener("resize", position);
-		document.addEventListener("pointerdown", outside);
-		document.addEventListener("focusin", outside);
-		return () => {
-			window.removeEventListener("resize", position);
-			document.removeEventListener("pointerdown", outside);
-			document.removeEventListener("focusin", outside);
-		};
-	}, [open, tag, otherTopics]);
-
-	return (
-		<div className="eb-picker">
-			<button
-				ref={trigger}
-				className="eb-topic eb-more"
-				type="button"
-				data-selected={selected || undefined}
-				aria-label={selected ? `More topics, ${topicName(tag)}` : "More topics"}
-				aria-haspopup="menu"
-				aria-expanded={open}
-				aria-controls={open ? menuId : undefined}
-				onClick={() => {
-					openAtEnd.current = false;
-					setOpen(!open);
-				}}
-				onKeyDown={(event) => {
-					if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-						event.preventDefault();
-						openAtEnd.current = event.key === "ArrowUp";
-						setOpen(true);
-					}
-				}}
-			>
-				{selected ? topicName(tag) : "More topics"}
-				<ChevronDown size={14} aria-hidden="true" />
-			</button>
-			{open && (
-				<div
-					ref={menu}
-					className="eb-topic-menu"
-					id={menuId}
-					role="menu"
-					aria-label="More topics"
-				>
-					{otherTopics.map((topic, index) => (
-						<button
-							type="button"
-							key={topic}
-							role="menuitemradio"
-							aria-checked={tag === topic}
-							tabIndex={-1}
-							onClick={() => {
-								dismiss();
-								choose(topic);
-							}}
-							onKeyDown={(event) => {
-								if (event.key === "Tab") {
-									setOpen(false);
-									return;
-								}
-								switch (event.key) {
-									case "Escape":
-										dismiss();
-										break;
-									case "ArrowDown":
-										focusOption(menu.current, index + 1);
-										break;
-									case "ArrowUp":
-										focusOption(menu.current, index - 1);
-										break;
-									case "Home":
-										focusOption(menu.current, 0);
-										break;
-									case "End":
-										focusOption(menu.current, -1);
-										break;
-									default:
-										return;
-								}
-								event.preventDefault();
-							}}
-						>
-							{topicName(topic)}
-							{tag === topic && <Check size={14} aria-hidden="true" />}
-							<span aria-hidden="true">
-								{results({ ...defaults, query, tag: topic }).count}
-							</span>
-						</button>
-					))}
-				</div>
-			)}
-		</div>
-	);
-}
-
-function ArticleRow({
-	post,
-	issueCount,
-	showSeries,
-}: {
-	post: BlogPost;
-	issueCount: number;
-	showSeries?: () => void;
-}) {
-	const weekly = post.tags.includes(WEEKLY);
+function ArticleRow({ post }: { post: BlogPost }) {
 	return (
 		<article className="eb-row">
-			<span className="eb-date">{post.date}</span>
-			<div className="eb-row-copy">
-				<h3>
-					<a href={href(post)}>{storyTitle(post)}</a>
-				</h3>
-				<p>{post.excerpt}</p>
-			</div>
-			<span className="eb-meta">
-				{weekly && showSeries ? (
-					<button type="button" onClick={showSeries}>
-						All {issueCount} issues <ArrowRight size={14} aria-hidden="true" />
-					</button>
-				) : (
-					<span>{weekly ? "Weekly roundup" : post.tags[0]}</span>
-				)}
-				{post.readingTime && <span>{post.readingTime}</span>}
-			</span>
-			<ArrowUpRight className="eb-arrow" size={18} aria-hidden="true" />
+			<h3>
+				<a href={href(post)}>{post.card?.title ?? storyTitle(post)}</a>
+			</h3>
+			<p>{post.card?.description ?? post.excerpt}</p>
+			<Byline post={post} compact>
+				<Watch post={post} />
+			</Byline>
 		</article>
 	);
 }
 
 export function BlogPage({ asOf }: { asOf: number }) {
 	const index = useMemo(() => createBlogIndex(BLOG_POSTS, asOf), [asOf]);
-	const { picks, results, issueCount } = index;
+	const { picks, results, weekly, modules } = index;
+	const latestModule = modules.find(
+		(post) => post.slug !== "module-of-the-week" && post !== picks[0],
+	);
 	const [filters, setFilters] = useState(defaults);
 	const { tag, query, oldest } = filters;
 	const search = useRef<HTMLInputElement>(null);
 	const archive = useRef<HTMLElement>(null);
-	const { posts, page, pages, count, isMainList } = results(filters);
-	const highlights = !query.trim() && picks.length > 0;
-
+	const { posts, page, pages, count, options } = results(filters);
+	const highlights = !query.trim();
+	const years = new Map<string, BlogPost[]>();
+	for (const post of posts) {
+		const year = post.date.slice(-4);
+		const group = years.get(year);
+		if (group) group.push(post);
+		else years.set(year, [post]);
+	}
 	useEffect(() => {
 		function restore() {
 			setFilters(readFilters(new URL(location.href)));
@@ -315,11 +143,8 @@ export function BlogPage({ asOf }: { asOf: number }) {
 	}, []);
 
 	function change(patch: Partial<Filters>) {
-		const switchingTopics =
-			patch.tag !== undefined && patch.query === undefined;
-		const next = { ...filters, page: switchingTopics ? page : 1, ...patch };
-		if (switchingTopics && next.page > 1 && next.page > results(next).pages)
-			next.page = 1;
+		const switchingTopics = patch.tag !== undefined;
+		const next = { ...filters, page: 1, ...patch };
 		setFilters(next);
 		const url = updateUrl(new URL(location.href), next);
 		if (url.href !== location.href) {
@@ -327,7 +152,7 @@ export function BlogPage({ asOf }: { asOf: number }) {
 				history.replaceState(null, "", url);
 			else history.pushState(null, "", url);
 		}
-		if (patch.page && patch.page !== page) {
+		if (switchingTopics || patch.oldest !== undefined) {
 			requestAnimationFrame(() => {
 				archive.current?.focus({ preventScroll: true });
 				archive.current?.scrollIntoView();
@@ -352,7 +177,7 @@ export function BlogPage({ asOf }: { asOf: number }) {
 							type="search"
 							value={query}
 							aria-label="Search articles"
-							placeholder="Search articles"
+							placeholder="Search posts"
 							onChange={(event) => change({ query: event.target.value })}
 						/>
 						{query && (
@@ -375,103 +200,118 @@ export function BlogPage({ asOf }: { asOf: number }) {
 					</a>
 				</div>
 
-				{highlights && <EditorPicks picks={picks} />}
-
+				{highlights && picks.length > 0 && <FeaturedStory post={picks[0]} />}
+				{highlights && (weekly.length > 0 || latestModule) && (
+					<div className="eb-series-pair">
+						{latestModule && (
+							<Series name={MODULE} post={latestModule}>
+								<a href={getAssetPath(MOTW_URL)}>
+									All modules <ArrowRight size={14} aria-hidden="true" />
+								</a>
+							</Series>
+						)}
+						{weekly.length > 0 && (
+							<Series name={topicName(WEEKLY)} post={weekly[0]}>
+								<button type="button" onClick={() => change({ tag: WEEKLY })}>
+									All {weekly.length} issues{" "}
+									<ArrowRight size={14} aria-hidden="true" />
+								</button>
+							</Series>
+						)}
+					</div>
+				)}
 				<section
-					className={`eb-archive${highlights ? " eb-below" : ""}`}
+					className="eb-archive"
 					ref={archive}
 					id="blog-grid"
 					aria-labelledby="blog-list-title"
 					tabIndex={-1}
 				>
-					<h2
-						id="blog-list-title"
-						className={query.trim() ? "eb-result-title" : "sr-only"}
-						aria-live="polite"
-						aria-atomic="true"
-					>
-						{query.trim()
-							? `${count} ${count === 1 ? "result" : "results"}`
-							: `${topicName(tag)} (${count})`}
-					</h2>
 					<fieldset className="eb-topics" aria-label="Filter by topic">
-						{primaryTopics.map((topic) => (
+						{options.map(({ topic, label, total }) => (
 							<button
-								className="eb-topic"
 								key={topic}
 								type="button"
 								aria-pressed={tag === topic}
 								onClick={() => change({ tag: topic })}
 							>
-								{topicName(topic)}
+								{label}
+								<span>{total}</span>
 							</button>
 						))}
-						<MoreTopics
-							index={index}
-							tag={tag}
-							query={query}
-							choose={(next) => change({ tag: next })}
-						/>
-						<button
-							type="button"
-							className="eb-sort"
-							disabled={count < 2}
-							onClick={() => change({ oldest: !oldest })}
-							aria-label={
-								oldest ? "Sort by newest first" : "Sort by oldest first"
-							}
-						>
-							{oldest ? "Oldest first" : "Newest first"}
-							<ArrowDownUp size={15} aria-hidden="true" />
-						</button>
 					</fieldset>
-					{posts.map((post) => (
-						<ArticleRow
-							issueCount={issueCount}
-							post={post}
-							key={post.slug}
-							showSeries={
-								isMainList ? () => change({ tag: WEEKLY }) : undefined
-							}
-						/>
-					))}
-					{!count && (
-						<div className="eb-empty">
-							<p>No articles match your search.</p>
+					<select
+						aria-label="Filter by topic"
+						className="eb-select"
+						value={tag}
+						onChange={(event) => change({ tag: event.target.value as BlogTag })}
+					>
+						{options.map(({ topic, label, total }) => (
+							<option key={topic} value={topic}>
+								{label} ({total})
+							</option>
+						))}
+					</select>
+					<div className="eb-list">
+						<div className="eb-heading">
+							<h2 id="blog-list-title" aria-live="polite" aria-atomic="true">
+								{query.trim()
+									? `${count} ${count === 1 ? "result" : "results"}`
+									: tag === "All"
+										? "All articles"
+										: topicName(tag)}
+							</h2>
 							<button
 								type="button"
-								onClick={() => {
-									change(defaults);
-									search.current?.focus();
-								}}
+								disabled={count < 2}
+								onClick={() => change({ oldest: !oldest })}
+								aria-label={
+									oldest ? "Sort by newest first" : "Sort by oldest first"
+								}
 							>
-								Clear filters <X size={15} aria-hidden="true" />
+								{oldest ? "Oldest first" : "Newest first"}{" "}
+								<ArrowDownUp size={15} aria-hidden="true" />
 							</button>
 						</div>
-					)}
-					{pages > 1 && (
-						<nav className="ef-carousel-controls" aria-label="Archive pages">
-							<button
-								type="button"
-								disabled={page === 1}
-								onClick={() => change({ page: page - 1 })}
-								aria-label="Previous page"
-							>
-								<ArrowLeft size={17} />
-							</button>
-							<span aria-live="polite">
-								{page} of {pages}
-							</span>
-							<button
-								type="button"
-								disabled={page === pages}
-								onClick={() => change({ page: page + 1 })}
-								aria-label="Next page"
-							>
-								<ArrowRight size={17} />
-							</button>
-						</nav>
-					)}
+						{[...years].map(([year, group], index) => (
+							<div key={year} className="eb-year">
+								{index > 0 && <h3>{year}</h3>}
+								{group.map((post) => (
+									<ArticleRow key={post.slug} post={post} />
+								))}
+							</div>
+						))}
+						{!count && (
+							<div className="eb-empty">
+								<p>No articles match your search.</p>
+								<button
+									type="button"
+									onClick={() => {
+										change(defaults);
+										search.current?.focus();
+									}}
+								>
+									Clear filters <X size={15} aria-hidden="true" />
+								</button>
+							</div>
+						)}
+						{pages > 1 && (
+							<div className="eb-load">
+								{page < pages && (
+									<button
+										type="button"
+										onClick={() => change({ page: page + 1 })}
+									>
+										Show {Math.min(pageSize, count - posts.length)} more{" "}
+										<ChevronDown size={15} aria-hidden="true" />
+									</button>
+								)}
+								<span aria-live="polite">
+									{posts.length} of {count}
+								</span>
+							</div>
+						)}
+					</div>
 				</section>
 			</div>
 		</MarketingPage>

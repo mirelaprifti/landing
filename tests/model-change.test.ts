@@ -1,68 +1,94 @@
-import * as Context from "effect/Context";
-import * as Data from "effect/Data";
+import { resolve } from "node:path";
 import * as Effect from "effect/Effect";
-import { expect, expectTypeOf, it } from "vitest";
+import ts from "typescript";
+import { expect, it } from "vitest";
+import * as fixed from "../src/lib/model-change/fixed";
+import { chatPrompt } from "../src/lib/model-change/models";
+import { runExample } from "../src/lib/model-change/run";
+import { programs, snippets } from "../src/lib/model-change/source";
 
-// The Why Effect diagram models a shared function with two callers.
-// Keep the type check here so the homepage never has to ship the compiler.
-class ApiKey extends Context.Tag("Model/ApiKey")<ApiKey, string>() {}
-class RateLimited extends Data.TaggedError("RateLimited") {}
-
-const local = Effect.succeed("local response");
-const hosted = (atLimit: boolean) =>
-	Effect.gen(function* () {
-		yield* ApiKey;
-		if (atLimit) return yield* Effect.fail(new RateLimited());
-		return "hosted response";
-	});
-
-function app<E, R>(model: Effect.Effect<string, E, R>) {
-	const generateText = model.pipe(Effect.map((response) => response.trim()));
-
-	// The endpoint already supplies credentials. The job already has a fallback.
-	const chat = generateText.pipe(
-		Effect.provideService(ApiKey, "test"),
-		Effect.map((body) => ({ status: 200, body })),
-	);
-	const summary = generateText.pipe(
-		Effect.orElseSucceed(() => "cached summary"),
-	);
-	return { chat, summary };
-}
-
-type Response = { status: number; body: string };
-
-it("the local model leaves both callers ready to run", () => {
-	const { chat, summary } = app(local);
-	expectTypeOf(chat).toEqualTypeOf<Effect.Effect<Response>>();
-	expectTypeOf(summary).toEqualTypeOf<Effect.Effect<string>>();
-});
-
-it("switching models exposes a different unresolved type in each caller", () => {
-	const { chat, summary } = app(hosted(false));
-	expectTypeOf(chat).toEqualTypeOf<Effect.Effect<Response, RateLimited>>();
-	expectTypeOf(summary).toEqualTypeOf<Effect.Effect<string, never, ApiKey>>();
-});
-
-it("mapping rate limits to HTTP 429 and supplying the job key satisfies both boundaries", async () => {
-	const fix = (atLimit: boolean) => {
-		const { chat, summary } = app(hosted(atLimit));
-		const endpoint: Effect.Effect<Response> = chat.pipe(
-			Effect.catchTag("RateLimited", () =>
-				Effect.succeed({ status: 429, body: "Try again later" }),
-			),
-		);
-		const job: Effect.Effect<string> = summary.pipe(
-			Effect.provideService(ApiKey, "test"),
-		);
-		return Effect.runPromise(Effect.all({ endpoint, job }));
+it("reports exactly the two illustrated errors in the unchanged callers", () => {
+	// Compile the actual snippets together, keeping the compiler out of the browser.
+	const options: ts.CompilerOptions = {
+		strict: true,
+		skipLibCheck: true,
+		noEmit: true,
+		types: [],
+		target: ts.ScriptTarget.ES2022,
+		module: ts.ModuleKind.ESNext,
+		moduleResolution: ts.ModuleResolutionKind.Bundler,
 	};
-	expect(await fix(true)).toEqual({
-		endpoint: { status: 429, body: "Try again later" },
-		job: "cached summary",
+	const files = Object.entries(programs).map(([name, text]) => ({
+		path: resolve(`src/lib/model-change/${name}.ts`),
+		text,
+	}));
+	const host = ts.createCompilerHost(options);
+	const read = host.readFile;
+	host.readFile = (name) =>
+		files.find((f) => f.path === name)?.text ?? read(name);
+	const program = ts.createProgram(
+		files.map((file) => file.path),
+		options,
+		host,
+	);
+	const diagnostics = ts
+		.getPreEmitDiagnostics(program)
+		.map(({ file, messageText, start }) => ({
+			file: file?.fileName.split("/").pop(),
+			line:
+				file && start !== undefined
+					? file.text.slice(start).split("\n")[0]
+					: undefined,
+			message: ts.flattenDiagnosticMessageText(messageText, "\n"),
+		}));
+	expect(diagnostics).toEqual([
+		{
+			file: "hosted.ts",
+			line: expect.stringContaining("generate(prompt)"),
+			message: expect.stringContaining(
+				"Type 'RateLimited' is not assignable to type 'never'",
+			),
+		},
+		{
+			file: "hosted.ts",
+			line: expect.stringContaining("generate(text)"),
+			message: expect.stringContaining(
+				"Type 'ApiKey' is not assignable to type 'never'",
+			),
+		},
+	]);
+});
+
+it("changes only the shared model before fixing the two callers", () => {
+	expect(snippets.local.model).toContain("localModel");
+	for (const snippet of Object.values(snippets)) {
+		for (const line of [...snippet.chat, ...snippet.summary]) {
+			expect(line.length).toBeLessThanOrEqual(41);
+		}
+	}
+	expect(snippets.hosted.model).toContain("hostedModel");
+	expect(snippets.hosted.model).toEqual(snippets.fixed.model);
+	for (const caller of ["chat", "summary"] as const) {
+		expect(snippets.hosted[caller]).toEqual(snippets.local[caller]);
+		const added = snippets.fixed[caller].filter(
+			(line) => !snippets.local[caller].includes(line),
+		);
+		expect(added).toHaveLength(1);
+		expect(added[0]).toContain(
+			caller === "chat" ? "catchTag" : "provideService",
+		);
+	}
+});
+
+it("runs the local program, catches a real typed failure and supplies the job key", () => {
+	expect(runExample("local")).toEqual({
+		chat: { status: 200, body: "Hello" },
+		summary: "Launch confirmed",
 	});
-	expect(await fix(false)).toEqual({
-		endpoint: { status: 200, body: "hosted response" },
-		job: "hosted response",
+	expect(runExample("fixed")).toEqual({
+		chat: { status: 429, body: "Try again later" },
+		summary: "Launch confirmed",
 	});
+	expect(Effect.runSync(fixed.chat("Write a summary")).status).toBe(200);
+	expect(Effect.runSync(fixed.summary(chatPrompt))).toBe("None");
 });

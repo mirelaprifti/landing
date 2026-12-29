@@ -8,6 +8,7 @@ import { previewFor } from "../og/cards";
 
 interface Props {
 	title?: string;
+	canonical?: string;
 	description?: string;
 	ogImage?: string;
 	/** Pages with a theme switch (blog, playground, docs) resolve light/dark from
@@ -41,7 +42,7 @@ const announcementSchedule = ANNOUNCEMENTS.filter((a) => a.href).map(
 const announcementCss = announcementSchedule
   .map(({ id }) => `:root[data-active-announcement="${id}"] [data-announcement="${id}"]{display:flex}`)
   .join("");
-const canonicalUrl = `${siteUrl}${pagePathname}`;
+const canonicalUrl = Astro.props.canonical ?? `${siteUrl}${pagePathname}`;
 ---
 
 <!doctype html>

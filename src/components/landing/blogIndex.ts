@@ -4,7 +4,7 @@ import { moduleTitle } from "./moduleOfTheWeek";
 export const WEEKLY = "This Week In Effect";
 export const MODULE = "Module of the Week";
 export const pageSize = 10;
-export const primaryTopics: BlogTag[] = ["All", WEEKLY, MODULE, "Release"];
+const primaryTopics: BlogTag[] = ["All", WEEKLY, MODULE, "Release"];
 export function topicName(tag: string) {
 	if (tag === "All") return "Articles";
 	if (tag === WEEKLY) return "This Week in Effect";
@@ -123,12 +123,6 @@ export function createBlogIndex(posts: readonly BlogPost[], asOf: number) {
 		.filter((post) => publishedAt(post) <= asOf)
 		.sort((a, b) => publishedAt(b) - publishedAt(a));
 	const picks = selectPicks(byDate);
-	const otherTopics = BLOG_TAGS.filter(
-		(tag) =>
-			!primaryTopics.includes(tag) &&
-			byDate.some((post) => post.tags.includes(tag)),
-	);
-
 	const index = byDate.map((post) => ({
 		post,
 		text: normalize(
@@ -148,38 +142,63 @@ export function createBlogIndex(posts: readonly BlogPost[], asOf: number) {
 	}));
 
 	const weekly = byDate.filter((post) => post.tags.includes(WEEKLY));
-	// The main list follows the three picks. Include a single entry for the weekly
-	// series, even when the reader reverses the sort or moves to another page.
-	const mainList = index.filter(
-		({ post }) =>
-			!picks.includes(post) &&
-			(!post.tags.includes(WEEKLY) || post === weekly[0]),
+	const modules = byDate.filter((post) => post.tags.includes(MODULE));
+	// Both series remain searchable and available through their topic filters.
+	const articles = index.filter(
+		({ post }) => !post.tags.includes(WEEKLY) && !post.tags.includes(MODULE),
 	);
+	const mainList = articles.filter(({ post }) => post !== picks[0]);
+	function countsFor(entries: typeof index) {
+		const totals = new Map<string, number>();
+		for (const { post } of entries) {
+			for (const topic of post.tags)
+				totals.set(topic, (totals.get(topic) ?? 0) + 1);
+		}
+		return (topic: string) => totals.get(topic) ?? 0;
+	}
+	const totalFor = countsFor(index);
+	const topics = [
+		...primaryTopics,
+		...BLOG_TAGS.filter(
+			(tag) => !primaryTopics.includes(tag) && totalFor(tag) > 0,
+		).sort((a, b) => totalFor(b) - totalFor(a)),
+	];
 
 	function results({ tag, query, oldest, page }: Filters) {
-		const isMainList = tag === "All" && !query.trim();
-		const terms = normalize(query.trim()).split(/\s+/);
-		const hits = isMainList
-			? mainList
-			: index.filter(
-					({ post, text }) =>
-						(tag === "All" || post.tags.includes(tag)) &&
-						terms.every((term) => text.includes(term)),
-				);
+		const search = normalize(query.trim());
+		const terms = search.split(/\s+/);
+		const matches = search
+			? index.filter(({ text }) => terms.every((term) => text.includes(term)))
+			: index;
+		const countFor = search ? countsFor(matches) : totalFor;
+		const options = topics.map((topic) => ({
+			topic,
+			label: topicName(topic),
+			total:
+				topic === "All"
+					? search
+						? matches.length
+						: articles.length
+					: countFor(topic),
+		}));
+		const hits =
+			tag === "All"
+				? search
+					? matches
+					: mainList
+				: matches.filter(({ post }) => post.tags.includes(tag));
 		const ordered = oldest ? [...hits].reverse() : hits;
 		const pages = Math.max(1, Math.ceil(hits.length / pageSize));
 		const current = Math.min(page, pages);
-		const start = (current - 1) * pageSize;
+
 		return {
-			isMainList,
-			posts: ordered.slice(start, start + pageSize).map(({ post }) => post),
+			options,
+			posts: ordered.slice(0, current * pageSize).map(({ post }) => post),
 			count: hits.length,
 			page: current,
 			pages,
 		};
 	}
 
-	return { picks, results, issueCount: weekly.length, otherTopics };
+	return { picks, results, weekly, modules };
 }
-
-export type BlogIndex = ReturnType<typeof createBlogIndex>;
