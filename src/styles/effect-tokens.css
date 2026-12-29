@@ -1,0 +1,90 @@
+/* Effect website • semantic values only. See DESIGN.md for use and scope. */
+:root {
+	--typeface: "Inter", system-ui, sans-serif;
+	--ef-mono: "JetBrains Mono", monospace;
+	--ef-title-size: clamp(38px, 4.65vw, 60px);
+	--ef-section-size: clamp(26px, 4vw, 39px);
+	--ef-story-size: clamp(36px, 3.8vw, 46px);
+	--ef-prose-size: clamp(17px, 1.45vw, 18px);
+	--ef-frame: 73.75rem;
+	--ef-measure: 720px;
+	--ef-radius: 8px;
+	--ef-feature-radius: 12px;
+	--ef-focus-width: 2px;
+	--ef-focus-offset: 3px;
+	--page-fade: #ffffff;
+	--accent-ink: #25282b;
+	--surface: #f6f6f9;
+	--rule: #dedee6;
+	--secondary: #52525b;
+}
+
+html.dark {
+	--page-fade: #09090b;
+	--accent-ink: #f5f5f5;
+	--surface: #141418;
+	--rule: #2c2c33;
+	--secondary: #b1b1be;
+}
+
+.ef-home,
+.ef-market,
+.ef-footer {
+	--page-gutter: clamp(18px, 3vw, 40px);
+}
+
+.ef-home,
+.ef-market {
+	--ef-ink: #141414;
+	--ef-panel: #fafafa;
+	--ef-hover: #333333;
+	--ef-highlight: #0000000a;
+	--section-space: clamp(36px, 5vw, 64px);
+	--content-gap: clamp(24px, 3vw, 36px);
+}
+
+.dark .ef-home,
+.dark .ef-market {
+	--ef-ink: #fafafa;
+	--ef-panel: #111114;
+	--ef-hover: #e3e5e7;
+	--ef-highlight: #ffffff0d;
+}
+
+.ef-home {
+	--section-space: clamp(40px, 5vw, 64px);
+	--content-gap: clamp(28px, 3.2vw, 40px);
+}
+
+@media (max-width: 760px) {
+	:root {
+		--ef-story-size: clamp(28px, 7vw, 38px);
+	}
+}
+@media (max-width: 740px) {
+	:root {
+		--ef-title-size: clamp(34px, 8.7vw, 46px);
+	}
+}
+
+/* GitHub code color scheme — the one palette for every snippet on the site.
+   Token values are copied from Shiki's github-light / github-dark themes,
+   which the API reference renders with; hand-authored snippets using these
+   tok-* classes are indistinguishable from real Shiki output. If the scheme
+   ever changes, change it here AND the shikiThemes in the API pages. */
+:root {
+	--tok-keyword: #cf222e;
+	--tok-string: #0a3069;
+	--tok-entity: #006b75;
+	--tok-constant: #0550ae;
+	--tok-comment: #6e7781;
+	--tok-fg: #1f2328;
+}
+.dark {
+	--tok-keyword: #ff7b72;
+	--tok-string: #a5d6ff;
+	--tok-entity: #87dfe1;
+	--tok-constant: #79c0ff;
+	--tok-comment: #8b949e;
+	--tok-fg: #e6edf3;
+}

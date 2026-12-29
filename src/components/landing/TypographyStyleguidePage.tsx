@@ -5,19 +5,7 @@ import { getAssetPath } from "../../utils/assetPath";
 import { BLOG_ARTICLE_CLASS } from "./BlogPostPage";
 import { DOCS_ARTICLE_CLASS } from "./DocsLayout";
 
-/**
- * Internal styleguide for the entire website: canonical text elements and
- * spacing, plus the blog article styles (BLOG_ARTICLE_CLASS) rendered with the
- * exact class lists real pages use. Visit with the theme toggle to check
- * both modes. When a style needs to change, change it here first, then
- * roll it out to the pages that drift from it.
- */
-
-/**
- * Canonical text styles. Copy these class strings verbatim.
- * All colors are themeable pairs — on dark-only pages the dark: variant
- * applies automatically, and the page stays ready for a light mode.
- */
+// Historical examples for migration. Current guidance lives in DESIGN.md and /styleguide.
 const text = {
 	/** Hero page title (h1) — landing/marketing heroes. */
 	pageTitle:
@@ -299,8 +287,9 @@ export function TypographyStyleguidePage() {
 			<main className="relative w-full">
 				<div className="mx-auto w-full max-w-[73.75rem] px-4">
 					<header className="pt-12 pb-12 md:pt-16 md:pb-16">
-						<p className={text.eyebrow}>// Styleguide</p>
-						<h1 className={text.pageTitleSub}>Website styleguide</h1>
+						<p className={text.eyebrow}>// Migration reference</p>
+						<h1 className={text.pageTitleSub}>Legacy styles</h1>
+						<p className="mt-4">For current and new pages, use the <a className="underline" href={getAssetPath("/styleguide")}>Effect design system</a>.</p>
 					</header>
 				</div>
 

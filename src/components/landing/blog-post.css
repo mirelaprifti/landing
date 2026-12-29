@@ -118,7 +118,7 @@
 }
 .ep-reading {
 	display: grid;
-	grid-template-columns: minmax(0, 720px) 236px;
+	grid-template-columns: minmax(0, var(--ef-measure)) 236px;
 	justify-content: space-between;
 	gap: clamp(40px, 6vw, 80px);
 	align-items: start;
@@ -183,7 +183,7 @@ body[data-section] .ep-contents a:focus-visible {
 	min-width: 0;
 	overflow-wrap: anywhere;
 	line-height: 1.72;
-	font-size: clamp(17px, 1.45vw, 18px);
+	font-size: var(--ef-prose-size);
 	letter-spacing: -0.012em;
 	color: color-mix(in srgb, var(--ef-ink) 83%, var(--page-fade));
 }
