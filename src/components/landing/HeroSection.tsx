@@ -2,42 +2,15 @@ import { GetStartedLink } from "./GetStartedLink";
 import { getAssetPath } from "@/utils/assetPath"
 import { HeroCommandPanel } from "./HeroCommandPanel"
 
-const HERO_LOGOS: {
-  name: string
-  src: string
-  h: string
-  invert?: boolean
-  /** Optical nudge in px — positive = down. Compensates for wordmarks that sit visually higher than their bounding box. */
-  nudgeY?: number
-}[] = [
-  {
-    name: "Cloudflare",
-    src: "/assets/test-logos/Cloudflare_logo_horizontal_wht 1.png",
-    h: "22px"
-  },
-  { name: "X", src: "/assets/test-logos/x-logo.svg", h: "20px", nudgeY: 2 },
-  // Order: widest-recognized names first, Replit in the center slot; wide/
-  // narrow pairs mirror around it, and on phones the first line wraps to
-  // Cloudflare · X · Replit.
-  {
-    name: "Replit",
-    src: "/assets/test-logos/replit - darkmode.svg",
-    // The artboard includes the "p" descender: baseline sits ~5px above
-    // the image bottom, so drop it onto the row's shared baseline.
-    h: "20px",
-    nudgeY: 4.7
-  },
-  {
-    name: "T3 Chat",
-    src: "/assets/test-logos/T3.svg",
-    h: "16px"
-  },
-  // Wide icon+wordmark bookends the row, matching Cloudflare's weight.
-  {
-    name: "Atlassian",
-    src: "/assets/test-logos/atlassian.svg",
-    h: "15px"
-  }
+// Heights balance the wordmarks by weight. Lower the two descenders slightly.
+const HERO_LOGOS = [
+  { name: "Cloudflare", src: "/assets/test-logos/Cloudflare_logo_horizontal_wht 1.png", height: 20 },
+  { name: "X", src: "/assets/test-logos/x-logo.svg", height: 20 },
+  { name: "Replit", src: "/assets/test-logos/replit - darkmode.svg", height: 21, offset: 2 },
+  { name: "Warp", src: "/assets/effect-days/warp.svg", height: 21, offset: 1 },
+  { name: "MasterClass", src: "/assets/test-logos/masterclass-noM.svg", height: 15 },
+  { name: "T3 Chat", src: "/assets/test-logos/T3.svg", height: 18 },
+  { name: "Atlassian", src: "/assets/test-logos/atlassian.svg", height: 15 }
 ]
 
 // The film's outer curves end at x = ±482 on a 1080 × 900 stage.
@@ -225,10 +198,8 @@ export function HeroSection() {
                 src={getAssetPath(logo.src)}
                 alt={logo.name}
                 style={{
-                  height: logo.h,
-                  transform: logo.nudgeY
-                    ? "translateY(" + logo.nudgeY + "px)"
-                    : undefined
+                  height: `calc(${logo.height}px * var(--logo-scale, 1))`,
+                  transform: logo.offset ? `translateY(${logo.offset}px)` : undefined
                 }}
               />
             </li>
