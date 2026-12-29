@@ -45,7 +45,12 @@ export function Illustration({ art }: { art: Motif }) {
 	const uid = useId();
 	const contours = Array.from({ length: 37 }, (_, i) => i);
 	return (
-		<svg className="ef-print" viewBox="-250 -136 500 272" aria-hidden="true">
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			className="ef-print"
+			viewBox="-250 -136 500 272"
+			aria-hidden="true"
+		>
 			<defs>
 				<pattern
 					id={`${uid}-paper`}
@@ -63,9 +68,11 @@ export function Illustration({ art }: { art: Motif }) {
 				>
 					<circle cx="2" cy="2" r="1.52" fill="currentColor" />
 				</pattern>
-				<mask id={`${uid}-emblem`} style={{ maskType: "alpha" }}>
-					<image href={mark} x="-90" y="-90" width="180" height="180" />
-				</mask>
+				{art === "mark" && (
+					<mask id={`${uid}-emblem`} style={{ maskType: "alpha" }}>
+						<image href={mark} x="-90" y="-90" width="180" height="180" />
+					</mask>
+				)}
 			</defs>
 			<rect
 				x="-250"
@@ -116,7 +123,7 @@ export function Illustration({ art }: { art: Motif }) {
 					<g key={offset} transform={`translate(0 ${offset})`}>
 						<path
 							d="M-126 0 0 -66 126 0 0 66Z"
-							fill="var(--page-fade)"
+							fill="var(--page-fade, white)"
 							stroke="currentColor"
 							strokeOpacity=".58"
 						/>

@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request retries · Effect website starter</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="src/styles/effect-tokens.css">
 <style>
 * { box-sizing: border-box }
 body { margin: 0; background: var(--page-fade); color: var(--ef-ink); font: 1rem/1.6 var(--typeface) }
 .dark { color-scheme: dark }
+.dark header img { filter: invert(1) }
 main { max-width: var(--ef-frame); margin: auto; padding: 0 var(--page-gutter); border-inline: 1px solid var(--rule) }
 header, section { display: flex; align-items: center; justify-content: space-between; gap: var(--content-gap); padding-block: var(--section-space); border-bottom: 1px solid var(--rule) }
 header { padding-block: 1rem; flex-wrap: wrap }
@@ -32,7 +34,7 @@ summary { cursor: pointer; font-weight: 600 }
 </head>
 <body class="ef-market">
 <main>
-<header><strong>Effect / Example</strong><button type="button" aria-pressed="false">Dark theme</button></header>
+<header><img src="logos/effect-logo-black.svg" alt="Effect" width="93" height="26"><button type="button" aria-pressed="false">Dark theme</button></header>
 <section>
 <div><h1>Retry a request</h1><p>A temporary network failure can interrupt a request. Set a limit on how many times your application tries again.</p><a href="#policy">Choose a retry policy</a></div>
 <figure><figcaption>Example request log</figcaption><ol><li>Initial request timed out</li><li>Waited one second</li><li>Second request succeeded</li></ol></figure>

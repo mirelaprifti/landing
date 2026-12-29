@@ -21,7 +21,7 @@ export const catalog = {
 	Icon: [
 		"Actions",
 		"Hide decorative icons. Label icon buttons.",
-		"14px metadata / 16px controls / 20px navigation · currentColor",
+		"Lucide · 14px metadata / 16px controls / 20px navigation · stroke 2",
 		'<Icon name="arrow-right" className="text-base" aria-hidden="true" />',
 	],
 	VersionSwitch: [

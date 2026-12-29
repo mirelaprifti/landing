@@ -1,4 +1,4 @@
-import { Check, Copy, Download } from "lucide-react";
+import { Check, Copy, Download, Search } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { getAssetPath } from "@/utils/assetPath";
@@ -22,7 +22,7 @@ const colors = [
 const sections = {
 	color: "Color",
 	type: "Typography",
-	layout: "Spacing",
+	layout: "Spacing & shape",
 	components: "Components",
 };
 function Section({
@@ -128,15 +128,18 @@ export function DesignSystemPage({ story }: { story: BlogPost }) {
 			<div className="ef-width ds-shell">
 				<header className="ds-intro">
 					<h1>Design system</h1>
-					<Button
-						href={getAssetPath("/styleguide/effect-design-system.zip")}
-						download
-						variant="secondary"
-						size="sm"
-					>
-						<Download size={15} aria-hidden="true" />
-						Download kit
-					</Button>
+					<div className="ds-links">
+						<a href={getAssetPath("/brand-assets")}>Brand assets</a>
+						<Button
+							href={getAssetPath("/styleguide/effect-design-system.zip")}
+							download
+							variant="secondary"
+							size="sm"
+						>
+							<Download size={15} aria-hidden="true" />
+							Download kit
+						</Button>
+					</div>
 				</header>
 				<Section id="color">
 					<Palette />
@@ -179,9 +182,46 @@ export function DesignSystemPage({ story }: { story: BlogPost }) {
 								</dd>
 							</div>
 						))}
+						<div>
+							<dt>Divider</dt>
+							<dd>
+								<code>--rule</code>
+								<i className="ds-divider" aria-hidden="true" />
+								<code>1px</code>
+							</dd>
+						</div>
+						<div>
+							<dt>Corner radius</dt>
+							<dd>
+								<code>Control · Feature</code>
+								<span className="ds-corners" aria-hidden="true">
+									<i />
+									<i />
+								</span>
+								<code>8px · 12px</code>
+							</dd>
+						</div>
+						<div>
+							<dt>Focus ring</dt>
+							<dd>
+								<code>Width · Offset</code>
+								<i className="ds-focus" aria-hidden="true" />
+								<code>2px · 3px</code>
+							</dd>
+						</div>
 					</dl>
 				</Section>
 				<Section id="components">
+					<div className="ds-icon-spec">
+						<span>Lucide</span>
+						{[14, 16, 20].map((size) => (
+							<span key={size}>
+								<Search size={size} aria-hidden="true" />
+								<code>{size}px</code>
+							</span>
+						))}
+						<code>Stroke 2</code>
+					</div>
 					<Explorer story={story} />
 				</Section>
 			</div>
