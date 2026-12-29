@@ -218,14 +218,14 @@ function ProductCard({ product }: { product: Product }) {
 				{/* Navigation arrows - hidden by default, visible on hover (desktop only) */}
 				<button
 					onClick={prevImage}
-					className="absolute top-1/2 left-0 hidden h-16 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-zinc-400 opacity-0 transition-all group-hover:opacity-100 hover:text-zinc-600 md:flex"
+					className="absolute top-1/2 left-0 hidden h-16 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-zinc-400 opacity-0 transition-all group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-900 hover:text-zinc-600 md:flex"
 					aria-label="Previous image"
 				>
 					<Icon name="chevron-left" className="text-4xl" />
 				</button>
 				<button
 					onClick={nextImage}
-					className="absolute top-1/2 right-0 hidden h-16 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-zinc-400 opacity-0 transition-all group-hover:opacity-100 hover:text-zinc-600 md:flex"
+					className="absolute top-1/2 right-0 hidden h-16 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-zinc-400 opacity-0 transition-all group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-900 hover:text-zinc-600 md:flex"
 					aria-label="Next image"
 				>
 					<Icon name="chevron-right" className="text-4xl" />
@@ -291,18 +291,20 @@ function ProductCard({ product }: { product: Product }) {
 				</div>
 
 				{/* Image indicators (dots) */}
-				<div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+				<div className="absolute bottom-0 left-1/2 flex -translate-x-1/2">
 					{product.images.map((_, index) => (
 						<button
 							key={index}
 							onClick={() => setCurrentImageIndex(index)}
-							className={`h-1.5 w-1.5 cursor-pointer rounded-full transition-colors ${
-								index === currentImageIndex
-									? "bg-zinc-900"
-									: "bg-zinc-400 hover:bg-zinc-600"
-							}`}
-							aria-label={`Go to image ${index + 1}`}
-						/>
+							type="button"
+							aria-label={`Go to image ${index + 1} of ${product.images.length} for ${product.name}`}
+							aria-pressed={index === currentImageIndex}
+							className="grid size-8 cursor-pointer place-items-center rounded-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-900"
+						>
+							<span
+								className={`size-1.5 rounded-full transition-colors ${index === currentImageIndex ? "bg-zinc-900" : "bg-zinc-500"}`}
+							/>
+						</button>
 					))}
 				</div>
 			</div>

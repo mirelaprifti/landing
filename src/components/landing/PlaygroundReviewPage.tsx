@@ -1,3 +1,4 @@
+import { getAssetPath } from "@/utils/assetPath";
 import { Icon } from "../ui/Icon";
 import { Navigation } from "./Navigation";
 
@@ -24,7 +25,7 @@ const text = {
 		"font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400",
 };
 
-const IMG = "/assets/play-review";
+const IMG = getAssetPath("/assets/play-review");
 const PREVIEW_URL =
 	"https://effectwebsite-websiteworker-pr-1702-drurjucqf5han4fi.matechs.workers.dev/scratchpad";
 
@@ -203,7 +204,7 @@ const FINDINGS: {
 				fix: "Render the chrome straight away with placeholder bars where the tree, code and output will be, and report progress in the status bar. Nothing moves when the real content arrives.",
 				after: [shot("after-loading", "Revision loading state")],
 				link: {
-					href: "/play-revision?state=loading",
+					href: getAssetPath("/play-revision?state=loading"),
 					label: "Open the loading state",
 				},
 			},
@@ -330,7 +331,7 @@ export function PlaygroundReviewPage() {
 					</p>
 					<div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
 						<a
-							href="/play-revision"
+							href={getAssetPath("/play-revision")}
 							className="inline-flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100"
 						>
 							Open the revision

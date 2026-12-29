@@ -35,38 +35,6 @@ const destinations = [
 	{ title: "Playground", href: "/play", icon: SquareTerminal },
 ];
 
-// Both halves use the same curved page profile, mirrored about the spine.
-function OpenBook() {
-	return (
-		<svg
-			className="ed-book"
-			viewBox="0 0 256 176"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="1.15"
-			strokeLinejoin="round"
-			aria-hidden="true"
-		>
-			{[1, -1].map((side) => (
-				<g key={side} transform={`translate(128 0) scale(${side} 1)`}>
-					{Array.from({ length: 15 }, (_, i) => {
-						const t = i / 14;
-						const x = 120 - 60 * t * t;
-						const y = 60 - 54 * t;
-						return (
-							<path
-								key={i}
-								opacity={0.45 + t * 0.5}
-								d={`M0 74 Q${42 - t * 18} ${49 - t * 34} ${x} ${y} v94 Q${42 - t * 18} ${143 - t * 34} 0 168 Z`}
-							/>
-						);
-					})}
-				</g>
-			))}
-		</svg>
-	);
-}
-
 export function DocsOnboardingPage() {
 	return (
 		<DocsLayout
@@ -91,7 +59,6 @@ export function DocsOnboardingPage() {
 							Installation <ArrowUpRight size={15} aria-hidden="true" />
 						</a>
 					</div>
-					<OpenBook />
 				</header>
 
 				<section id="why-effect">

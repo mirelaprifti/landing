@@ -37,7 +37,7 @@ export function ModuleThumbnail({
 			href={url}
 			target="_blank"
 			rel="noopener noreferrer"
-			aria-label={`Watch ${moduleTitle(post)} on YouTube`}
+			aria-label={`Watch ${moduleTitle(post)} on YouTube, ${post.video.duration}`}
 			className={`group relative block aspect-video overflow-hidden ${flush ? "h-full w-full" : "border border-zinc-200 dark:border-zinc-800"}`}
 		>
 			<img

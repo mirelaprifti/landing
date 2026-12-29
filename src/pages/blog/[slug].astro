@@ -1,4 +1,5 @@
 ---
+import { getAssetPath } from "@/utils/assetPath";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { BlogPostPage } from "@/components/landing/BlogPostPage";
 import { BLOG_POSTS } from "../../data/blog";
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 
 if (!post) {
-	return Astro.redirect("/blog");
+	return Astro.redirect(getAssetPath("/blog"));
 }
 ---
 

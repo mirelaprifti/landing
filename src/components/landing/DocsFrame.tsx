@@ -229,10 +229,8 @@ export function DocsFrame({
 
 	return (
 		<div className="ed-docs antialiased" ref={root} data-panel={panel}>
-			<a href="#main-content" className="ed-skip">
-				Skip to main content
-			</a>
 			<Navigation
+				skipToMain
 				activePath="/docs"
 				wide
 				versionMenu={<DocsVersionMenu value={version} hrefs={versionHrefs} />}
@@ -261,7 +259,7 @@ export function DocsFrame({
 					<DocsSectionSwitch section={section} version={version} />
 					{sidebar}
 				</nav>
-				<main id="main-content" className="ed-main">
+				<main id="main-content" className="ed-main" tabIndex={-1}>
 					{version === "v3" && (
 						<DocsLegacyNotice v4Href={versionHrefs.v4} className="ed-archive" />
 					)}
