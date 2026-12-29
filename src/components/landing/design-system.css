@@ -75,10 +75,8 @@
 	max-width: 100%;
 	padding: 7px 10px;
 }
-.ds-row,
 .ds-picker,
 .ds-copy,
-.ds-settings label,
 .ds-intro {
 	display: flex;
 	align-items: center;
@@ -181,22 +179,73 @@
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 }
+.ds-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
 .ds-settings {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	margin-bottom: 20px;
-	gap: 16px;
 }
-.ds-settings label {
-	gap: 8px;
-}
-.ds-settings select {
-	min-width: 84px;
+.ds-settings > div {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+	color: var(--secondary);
+	font-size: 14px;
 }
 .ds-picker {
 	justify-content: space-between;
-	margin-bottom: 12px;
+	margin-bottom: 16px;
 }
-.ds-picker select {
-	min-width: min(100%, 220px);
+
+.ds-select {
+	position: relative;
+	display: block;
+	min-width: 0;
+}
+.ds-picker .ds-select {
+	width: min(100%, 240px);
+}
+.ds-select select {
+	appearance: none;
+	width: 100%;
+	padding: 8px 36px 8px 12px;
+	min-height: 40px;
+	line-height: 1.4;
+	border-color: color-mix(in srgb, var(--secondary) 34%, var(--page-fade));
+	color-scheme: light;
+}
+.dark .ds-select select {
+	color-scheme: dark;
+}
+.ds-select svg {
+	position: absolute;
+	inset-inline-end: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	pointer-events: none;
+	color: var(--secondary);
+}
+.ds-select select:hover {
+	border-color: var(--secondary);
+}
+.ds-select select:focus-visible {
+	outline: var(--ef-focus-width) solid var(--accent-ink);
+	outline-offset: var(--ef-focus-offset);
+}
+@media (forced-colors: active) {
+	.ds-select select {
+		appearance: auto;
+		padding-inline-end: 8px;
+		border-color: ButtonText;
+	}
+	.ds-select svg {
+		display: none;
+	}
 }
 .ds-box {
 	padding: clamp(16px, 2.3vw, 28px);
@@ -352,7 +401,22 @@
 		max-width: none;
 	}
 }
-@media (max-width: 540px) {
+@media (max-width: 560px) {
+	.ds-settings {
+		grid-template-columns: 1fr;
+	}
+	.ds-settings > div {
+		grid-template-columns: 4rem minmax(0, 1fr);
+		align-items: center;
+	}
+	.ds-select select {
+		min-height: 44px;
+		font-size: 16px;
+	}
+	.ds-picker {
+		gap: 6px;
+	}
+
 	.ds-palette {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -360,7 +424,7 @@
 		grid-template-columns: 1fr;
 		gap: 6px;
 	}
-	.ds-picker select {
+	.ds-picker .ds-select {
 		width: 100%;
 	}
 	.ds-stage {

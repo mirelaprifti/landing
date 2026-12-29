@@ -1,5 +1,17 @@
-import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
-import { lazy, type ReactNode, Suspense, useEffect, useState } from "react";
+import {
+	ArrowRight,
+	ChevronDown,
+	CircleCheck,
+	LoaderCircle,
+} from "lucide-react";
+import {
+	type ComponentProps,
+	lazy,
+	type ReactNode,
+	Suspense,
+	useEffect,
+	useState,
+} from "react";
 import { Button } from "@/components/ui/Button";
 import { DancingStack } from "@/components/ui/DancingStack";
 import { Icon, type IconName, iconNames } from "@/components/ui/Icon";
@@ -51,7 +63,22 @@ export function Snippet({
 		</details>
 	);
 }
+function Select(props: ComponentProps<"select">) {
+	return (
+		<span className="ds-select">
+			<select {...props} />
+			<ChevronDown size={16} aria-hidden="true" />
+		</span>
+	);
+}
+
 const sizes = ["sm", "md", "lg", "xl"] as const;
+const sizeLabels = {
+	sm: "Small",
+	md: "Medium",
+	lg: "Large",
+	xl: "Extra large",
+} as const;
 const variants = ["primary", "secondary", "ghost"] as const;
 const steps = ["Local", "Relay", "Synced"] as const;
 
@@ -65,33 +92,46 @@ function Buttons({ soldOut }: { soldOut: boolean }) {
 		<>
 			<div className="ds-row ds-settings">
 				{!soldOut && (
-					<label>
-						Variant{" "}
-						<select
+					<div>
+						<label htmlFor="ds-variant">Variant</label>
+						<Select
+							id="ds-variant"
 							value={variant}
-							onChange={(e) => setVariant(e.target.value as typeof variant)}
+							onChange={(e) => {
+								setVariant(e.target.value as typeof variant);
+								setSaved(false);
+							}}
 						>
 							{variants.map((v) => (
-								<option key={v}>{v}</option>
+								<option key={v} value={v}>
+									{v[0].toUpperCase() + v.slice(1)}
+								</option>
 							))}
-						</select>
-					</label>
+						</Select>
+					</div>
 				)}
-				<label>
-					Size{" "}
-					<select
+				<div>
+					<label htmlFor="ds-size">Size</label>
+					<Select
+						id="ds-size"
 						value={size}
-						onChange={(e) => setSize(e.target.value as typeof size)}
+						onChange={(e) => {
+							setSize(e.target.value as typeof size);
+							setSaved(false);
+						}}
 					>
 						{sizes.map((s) => (
-							<option key={s}>{s}</option>
+							<option key={s} value={s}>
+								{sizeLabels[s]}
+							</option>
 						))}
-					</select>
-				</label>
+					</Select>
+				</div>
 				{!soldOut && (
-					<label>
-						State{" "}
-						<select
+					<div>
+						<label htmlFor="ds-state">State</label>
+						<Select
+							id="ds-state"
 							value={state}
 							onChange={(e) => {
 								setState(e.target.value);
@@ -101,8 +141,8 @@ function Buttons({ soldOut }: { soldOut: boolean }) {
 							{["Ready", "Loading", "Disabled"].map((s) => (
 								<option key={s}>{s}</option>
 							))}
-						</select>
-					</label>
+						</Select>
+					</div>
 				)}
 			</div>
 			<div className="ds-stage">
@@ -267,7 +307,8 @@ function Demo({
 							},
 							{
 								question: "Where do I find the tokens?",
-								answer: "Download the CSS file at the top of this guide.",
+								answer:
+									"Download the kit at the top of this guide. It includes the CSS tokens.",
 							},
 						]}
 					/>
@@ -420,7 +461,7 @@ export function Explorer({ story }: { story: BlogPost }) {
 		<>
 			<div className="ds-picker">
 				<label htmlFor="ds-component">Choose a component</label>
-				<select
+				<Select
 					id="ds-component"
 					value={name}
 					onChange={(e) => {
@@ -429,7 +470,7 @@ export function Explorer({ story }: { story: BlogPost }) {
 						const url = new URL(location.href);
 						url.searchParams.set("component", next);
 						url.hash = "components";
-						history.replaceState(null, "", url);
+						history.replaceState(history.state, "", url);
 					}}
 				>
 					{groups.map((group) => (
@@ -437,17 +478,21 @@ export function Explorer({ story }: { story: BlogPost }) {
 							{names
 								.filter((key) => catalog[key][0] === group)
 								.map((n) => (
-									<option key={n}>{n}</option>
+									<option key={n} value={n}>
+										{n}
+									</option>
 								))}
 						</optgroup>
 					))}
-				</select>
+				</Select>
 			</div>
 			<div className="ds-box">
 				<div className="ds-info" aria-live="polite">
 					<h3>{name}</h3>
 					<p>{description}</p>
-					<small>{states}</small>
+					{name !== "Button" && name !== "SoldOutButton" && (
+						<small>{states}</small>
+					)}
 				</div>
 				<Demo key={name} name={name} story={story} />
 			</div>
