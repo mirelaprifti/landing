@@ -18,7 +18,7 @@ export function VideoButton({ videoId, title, label, className, children }: Prop
       <button
         type="button"
         className={className}
-        aria-label={label ?? `Play ${title}`}
+        aria-label={label}
         aria-haspopup="dialog"
         onClick={() => {
           player.current?.showModal();

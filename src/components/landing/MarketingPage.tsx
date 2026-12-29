@@ -16,12 +16,9 @@ export function MarketingPage({
 }) {
 	return (
 		<div className="ef-market relative min-h-screen antialiased">
-			<a className="ef-skip" href="#main-content">
-				Skip to main content
-			</a>
-			<Navigation themeable activePath={path} />
+			<Navigation skipToMain themeable activePath={path} />
 			<GridOverlay />
-			<main id="main-content" className="relative pt-16">
+			<main id="main-content" tabIndex={-1} className="relative pt-16">
 				{children}
 			</main>
 			<Footer activePath={path} />

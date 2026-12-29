@@ -47,7 +47,7 @@ function Watch({ post }: { post: BlogPost }) {
 			className="eb-watch"
 			title={title}
 			videoId={post.video.youtubeId}
-			label={`Watch ${title}, ${post.video.duration}`}
+			label={`Watch ${post.video.duration} — ${title}`}
 		>
 			<CirclePlay size={16} aria-hidden="true" /> Watch {post.video.duration}
 		</VideoButton>
@@ -276,7 +276,9 @@ export function BlogPage({ asOf }: { asOf: number }) {
 								disabled={count < 2}
 								onClick={() => change({ oldest: !oldest })}
 								aria-label={
-									oldest ? "Sort by newest first" : "Sort by oldest first"
+									oldest
+										? "Oldest first, switch to newest first"
+										: "Newest first, switch to oldest first"
 								}
 							>
 								{oldest ? "Oldest first" : "Newest first"}{" "}

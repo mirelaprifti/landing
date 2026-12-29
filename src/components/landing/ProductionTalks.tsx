@@ -60,12 +60,12 @@ export function ProductionTalks() {
               className="ef-talk"
               videoId={videoId}
               title={`${title} by ${speaker}`}
-              label={`Watch talk by ${speaker} from ${company} — ${takeaway} · ${duration}${quote ? ` — “${quote}”` : ""}`}
             >
               <span className="ef-talk-brand" aria-hidden="true">
                 <img src={getAssetPath(logo)} alt="" style={{ height: logoHeight }} />
                 {company === "T3 Code" && "Code"}
               </span>
+              <span className="sr-only">{company} </span>
               <span className="ef-talk-takeaway">{takeaway}</span>
               {quote && <span className="ef-talk-quote">“{quote}”</span>}
               <span className="ef-talk-byline">

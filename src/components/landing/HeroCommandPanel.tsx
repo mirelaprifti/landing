@@ -66,8 +66,9 @@ export function HeroCommandPanel({
 	// "Prompt for AI agents" tab comes back.
 	const mode: Mode = "install";
 	const [activePM, setActivePM] = useState<string>("bun");
-	const [copied, setCopied] = useState(false);
+	const [feedback, setFeedback] = useState("");
 	const [pmOpen, setPmOpen] = useState(false);
+	const trigger = useRef<HTMLButtonElement>(null);
 	const pmRef = useRef<HTMLDivElement>(null);
 
 	// Close popover on outside click or Escape
@@ -79,7 +80,10 @@ export function HeroCommandPanel({
 			}
 		};
 		const handleKey = (e: KeyboardEvent) => {
-			if (e.key === "Escape") setPmOpen(false);
+			if (e.key === "Escape") {
+				setPmOpen(false);
+				trigger.current?.focus();
+			}
 		};
 		document.addEventListener("mousedown", handlePointer);
 		document.addEventListener("keydown", handleKey);
@@ -92,11 +96,14 @@ export function HeroCommandPanel({
 	const copyValue =
 		mode === "install" ? INSTALL_COMMANDS[activePM] : agentPrompt;
 
-	const copy = () => {
-		navigator.clipboard.writeText(copyValue).then(() => {
-			setCopied(true);
-			setTimeout(() => setCopied(false), 1500);
-		});
+	const copy = async () => {
+		try {
+			await navigator.clipboard.writeText(copyValue);
+			setFeedback("Copied");
+		} catch {
+			setFeedback("Copy failed");
+		}
+		setTimeout(() => setFeedback(""), 2000);
 	};
 
 	return (
@@ -112,7 +119,7 @@ export function HeroCommandPanel({
 						<button
 							type="button"
 							onClick={() => setPmOpen((open) => !open)}
-							aria-haspopup="listbox"
+							ref={trigger}
 							aria-expanded={pmOpen}
 							aria-label={`Package manager: ${activePM}`}
 							className="flex items-center gap-1.5 rounded-sm border-r border-zinc-200 py-0.5 pr-3 pl-1 text-xs text-zinc-700 transition-colors hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-white"
@@ -134,15 +141,17 @@ export function HeroCommandPanel({
 						{/* Popover list — anchored to the chip's left edge */}
 						{pmOpen && (
 							<ul
-								role="listbox"
+								aria-label="Package managers"
 								className="absolute top-full left-0 z-20 mt-2 w-36 overflow-hidden rounded-md border border-zinc-200 bg-zinc-100 shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
 							>
 								{PM_OPTIONS.map((pm) => (
-									<li key={pm} role="option" aria-selected={activePM === pm}>
+									<li key={pm}>
 										<button
 											type="button"
+											aria-pressed={activePM === pm}
 											onClick={() => {
 												setActivePM(pm);
+												trigger.current?.focus();
 												setPmOpen(false);
 											}}
 											className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800 ${
@@ -179,15 +188,15 @@ export function HeroCommandPanel({
 					className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-sm text-left text-zinc-700 transition-colors hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
 					aria-label={
 						mode === "install"
-							? "Copy install command"
-							: "Copy prompt for AI agents"
+							? `Copy install command: ${INSTALL_COMMANDS[activePM]}`
+							: `Copy prompt for AI agents: ${AGENT_PREVIEW}`
 					}
 				>
 					<span className="flex-1 truncate">
 						{mode === "install" ? INSTALL_COMMANDS[activePM] : AGENT_PREVIEW}
 					</span>
 
-					{copied ? (
+					{feedback === "Copied" ? (
 						<Icon
 							name="check"
 							className="shrink-0 text-base text-zinc-800 dark:text-zinc-200"
@@ -199,6 +208,7 @@ export function HeroCommandPanel({
 						/>
 					)}
 				</button>
+				<output className="sr-only">{feedback}</output>
 			</div>
 		</div>
 	);

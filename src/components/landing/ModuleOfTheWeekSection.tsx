@@ -23,14 +23,14 @@ export function ModuleOfTheWeekSection() {
           <div className="ef-module-actions">
             <a href={getPostUrl(latest)}>Read the guide <ArrowUpRight size={16} aria-hidden="true" /></a>
             {latest.video && (
-              <VideoButton className="ef-module-watch" videoId={latest.video.youtubeId} title={title}>
+              <VideoButton className="ef-module-watch" label={`Watch ${latest.video.duration} — ${title}`} videoId={latest.video.youtubeId} title={title}>
                 <CirclePlay size={17} aria-hidden="true" /> Watch {latest.video.duration}
               </VideoButton>
             )}
           </div>
         </div>
         {eventLog ? <EventLogSyncDemo /> : latest.video ? (
-          <VideoButton className="ef-module-preview" videoId={latest.video.youtubeId} title={title}>
+          <VideoButton className="ef-module-preview" label={`Play ${title}`} videoId={latest.video.youtubeId} title={title}>
             <img src={`https://i.ytimg.com/vi/${latest.video.youtubeId}/hqdefault.jpg`}
               alt="" width="480" height="360" loading="lazy" />
             <Play size={42} fill="currentColor" aria-hidden="true" />
@@ -47,7 +47,7 @@ export function ModuleOfTheWeekSection() {
             return (
               <li key={post.slug}>
                 {post.video && (
-                  <VideoButton className="ef-module-cover" videoId={post.video.youtubeId} title={name}>
+                  <VideoButton className="ef-module-cover" label={`Play ${name}`} videoId={post.video.youtubeId} title={name}>
                     <img src={`https://i.ytimg.com/vi/${post.video.youtubeId}/mqdefault.jpg`}
                       alt="" width="320" height="180" loading="lazy" />
                     <Play size={16} fill="currentColor" aria-hidden="true" />

@@ -17,6 +17,7 @@ import {
 	X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { scrollableCode } from "../../utils/scrollableCode";
 import { Button } from "../ui/Button";
 import { type EffectVersion, VersionSwitch } from "../ui/VersionSwitch";
 import { Navigation } from "./Navigation";
@@ -180,7 +181,9 @@ export function PlaygroundMockPage() {
 	const [expanded, setExpanded] = useState(true);
 	const [sidebar, setSidebar] = useState(true);
 	const [tab, setTab] = useState<"Terminal" | "Traces" | null>("Terminal");
-	const [copied, setCopied] = useState<"code" | "link" | null>(null);
+	const [copied, setCopied] = useState<
+		"code" | "link" | "code-error" | "link-error" | null
+	>(null);
 	const [shareUrl, setShareUrl] = useState("");
 	const share = useRef<HTMLDialogElement>(null);
 	const reset = useRef<HTMLDialogElement>(null);
@@ -199,8 +202,12 @@ export function PlaygroundMockPage() {
 	}, [copied]);
 
 	async function copy(kind: "code" | "link") {
-		await navigator.clipboard.writeText(kind === "code" ? source : shareUrl);
-		setCopied(kind);
+		try {
+			await navigator.clipboard.writeText(kind === "code" ? source : shareUrl);
+			setCopied(kind);
+		} catch {
+			setCopied(kind === "code" ? "code-error" : "link-error");
+		}
 	}
 	function fileRow(file: FileName) {
 		const Icon = file.endsWith(".ts") ? FileCode2 : FileJson;
@@ -230,8 +237,12 @@ export function PlaygroundMockPage() {
 		<div
 			className={`h-dvh in-[.has-announcement]:h-[calc(100dvh-2.5rem)] ${surface} text-zinc-900 dark:text-white`}
 		>
-			<Navigation activePath="/play" />
-			<main className="mx-auto flex h-full max-w-[77.75rem] flex-col pt-16 md:px-8 md:pb-6">
+			<Navigation skipToMain activePath="/play" />
+			<main
+				id="main-content"
+				tabIndex={-1}
+				className="mx-auto flex h-full max-w-[77.75rem] flex-col pt-16 md:px-8 md:pb-6"
+			>
 				<header className="flex shrink-0 items-center gap-2 px-3 py-4 max-[370px]:px-2 md:gap-4 md:px-0 md:py-5">
 					<h1 className="text-lg font-semibold tracking-tight max-[370px]:text-base sm:text-3xl">
 						Playground
@@ -352,10 +363,19 @@ export function PlaygroundMockPage() {
 							>
 								{copied === "code" ? <Check size={15} /> : <Copy size={15} />}
 							</Button>
+							<output className="sr-only">
+								{copied === "code"
+									? "Code copied"
+									: copied === "code-error"
+										? "Copy failed"
+										: ""}
+							</output>
 						</div>
 						<pre
+							ref={scrollableCode}
+							title={`Source code for ${active}`}
 							key={active}
-							className="tok-fg min-h-0 flex-1 overflow-auto py-4 font-mono text-[13px] leading-6 lg:text-sm lg:leading-6 [@media(max-height:760px)]:leading-[21px]"
+							className="tok-fg focus-visible:outline-offset-[-3px] min-h-0 flex-1 overflow-auto py-4 font-mono text-[13px] leading-6 lg:text-sm lg:leading-6 [@media(max-height:760px)]:leading-[21px]"
 						>
 							<code>
 								{source.split("\n").map((line, i) => (
@@ -365,7 +385,7 @@ export function PlaygroundMockPage() {
 										className="block w-max min-w-full pr-4 max-sm:w-full max-sm:whitespace-pre-wrap max-sm:wrap-anywhere max-sm:pl-9 max-sm:pr-2 hover:bg-zinc-100/60 dark:hover:bg-zinc-800/40"
 									>
 										<span
-											className="inline-block w-11 pr-4 max-sm:-ml-9 max-sm:w-9 max-sm:pr-3 text-right text-zinc-400 select-none md:w-16 md:pr-6 dark:text-zinc-500"
+											className="inline-block w-11 pr-4 max-sm:-ml-9 max-sm:w-9 max-sm:pr-3 text-right text-zinc-600 select-none md:w-16 md:pr-6 dark:text-zinc-400"
 											aria-hidden="true"
 										>
 											{i + 1}
@@ -455,7 +475,13 @@ export function PlaygroundMockPage() {
 						className={`min-w-0 flex-1 rounded-md border px-2 font-mono text-xs ${rule} ${surface}`}
 					/>
 					<Button size="sm" variant="primary" onClick={() => copy("link")}>
-						{copied === "link" ? "Copied" : "Copy link"}
+						<span aria-live="polite">
+							{copied === "link"
+								? "Copied"
+								: copied === "link-error"
+									? "Copy failed"
+									: "Copy link"}
+						</span>
 					</Button>
 				</div>
 				<a
