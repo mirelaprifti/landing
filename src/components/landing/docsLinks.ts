@@ -1,4 +1,4 @@
-import { getAssetPath } from "@/utils/assetPath";
+import { getAssetPath } from "../../utils/assetPath";
 
 // The preview includes three local articles. Other chapters live on the
 // published site, whose v4 paths differ from the original flat slugs.
@@ -24,6 +24,7 @@ const groups = {
 		"sandboxing",
 		"error-accumulation",
 	],
+	"requirements-management": ["services", "layers"],
 	concurrency: ["basic-concurrency", "fibers", "deferred", "queue", "pubsub"],
 };
 
@@ -89,4 +90,39 @@ export const coreConcepts = [
 	{ slug: "using-generators", label: "Using Generators" },
 	{ slug: "building-pipelines", label: "Building Pipelines" },
 	{ slug: "devtools", label: "Devtools" },
+];
+
+// Keep the searchable guides and the Docs sidebar in sync.
+export const guideSections = [
+	{
+		title: "Error management",
+		items: [
+			{ slug: "two-types-of-errors", label: "Two Types of Errors" },
+			{ slug: "expected-errors", label: "Expected Errors" },
+			{ slug: "unexpected-errors", label: "Unexpected Errors" },
+			{ slug: "fallback", label: "Fallback" },
+			{ slug: "matching", label: "Matching" },
+			{ slug: "retrying", label: "Retrying" },
+			{ slug: "timing-out", label: "Timing Out" },
+			{ slug: "sandboxing", label: "Sandboxing" },
+			{ slug: "error-accumulation", label: "Error Accumulation" },
+		],
+	},
+	{
+		title: "Requirements management",
+		items: [
+			{ slug: "services", label: "Managing Services" },
+			{ slug: "layers", label: "Managing Layers" },
+		],
+	},
+	{
+		title: "Concurrency",
+		items: [
+			{ slug: "basic-concurrency", label: "Basic Concurrency" },
+			{ slug: "fibers", label: "Fibers" },
+			{ slug: "deferred", label: "Deferred" },
+			{ slug: "queue", label: "Queue" },
+			{ slug: "pubsub", label: "PubSub" },
+		],
+	},
 ];

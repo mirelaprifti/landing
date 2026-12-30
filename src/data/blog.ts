@@ -526,6 +526,17 @@ const joke = yield* Activity.make({
 		authors: [AUTHORS.maxwell],
 	},
 	{
+		slug: "this-week-in-effect-150",
+		headline: "Spy and MCP Apps in Effect 4.2.2",
+		title: "This Week in Effect #150",
+		excerpt:
+			"Effect 4.2.2 adds Spy and MCP Apps. Plus, how to test AI-generated code.",
+		date: "Dec 28, 2026",
+		readingTime: "",
+		tags: ["This Week In Effect"],
+		authors: [AUTHORS.davide, AUTHORS.mirela],
+	},
+	{
 		slug: "this-week-in-effect-149",
 		headline: "How Warp scales with Effect",
 		title: "This Week in Effect #149",

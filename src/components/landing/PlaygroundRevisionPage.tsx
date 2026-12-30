@@ -20,6 +20,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { type EffectVersion, VersionSwitch } from "../ui/VersionSwitch";
 import { Navigation } from "./Navigation";
+import { defaultVersion, playgroundPackages } from "./playgroundVersions";
 
 /**
  * Playground — revision of the PR 1702 build.
@@ -56,11 +57,6 @@ const ROOT_FILES: FileName[] = [
 	"pnpm-lock.yaml",
 	"tsconfig.json",
 ];
-
-const VERSION_PKG: Record<EffectVersion, string> = {
-	v4: "4.0.0-rc.5",
-	v3: "3.19.0",
-};
 
 const SOURCE = `import * as NodeRuntime from "@effect/platform-node/NodeRuntime"
 import * as Effect from "effect/Effect"
@@ -290,7 +286,7 @@ export function PlaygroundRevisionPage() {
 	const [tab, setTab] = useState<PanelTab>("terminal");
 	const [mobileView, setMobileView] = useState<MobileView>("code");
 	const [panelOpen, setPanelOpen] = useState(true);
-	const [version, setVersion] = useState<EffectVersion>("v4");
+	const [version, setVersion] = useState<EffectVersion>(defaultVersion);
 	const [study, setStudy] = useState<StudyState>("ready");
 	const [shown, setShown] = useState(LOGS.length);
 	const [selectedSpan, setSelectedSpan] = useState(2);
@@ -765,22 +761,12 @@ export function PlaygroundRevisionPage() {
 
 							{/* actions */}
 							<div className="ml-auto flex items-center gap-2 px-2 md:px-3">
-								{/* R7 · the team's segmented switch, kept — with its (rc) label */}
-								<div className="hidden md:block">
-									<VersionSwitch
-										value={version}
-										onChange={setVersion}
-										aria-label="Effect version for this playground"
-									/>
-								</div>
-								<div className="md:hidden">
-									<VersionSwitch
-										value={version}
-										onChange={setVersion}
-										labels={{ v4: "v4", v3: "v3" }}
-										aria-label="Effect version for this playground"
-									/>
-								</div>
+								{/* R7 · the same version switch at every width */}
+								<VersionSwitch
+									value={version}
+									onChange={setVersion}
+									aria-label="Effect version for this playground"
+								/>
 								<span className="hidden h-4 w-px bg-zinc-200 md:block dark:bg-zinc-800" />
 								{/* R4 · "Reset code" — distinct from the output panel's "Re-run" */}
 								<button
@@ -983,7 +969,7 @@ export function PlaygroundRevisionPage() {
 					)}
 					<span className="ml-auto hidden sm:inline">Ln 1, Col 1</span>
 					<span className="hidden sm:inline">TypeScript 5.9</span>
-					<span>effect@{VERSION_PKG[version]}</span>
+					<span>effect@{playgroundPackages[version]}</span>
 				</footer>
 			</div>
 		</div>

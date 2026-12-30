@@ -3,6 +3,7 @@ import { type RefObject, useEffect, useState } from "react";
 import { sponsorEffect } from "@/data/partners";
 import { getAssetPath } from "@/utils/assetPath";
 import { groups, primary } from "./NavMenu";
+import { type SearchEntry, searchEntries } from "./searchEntries";
 
 const guides = [
 	{ label: "Welcome to Effect", href: "/docs/v4/onboarding" },
@@ -33,10 +34,9 @@ export function NavSearch({
 	docs: boolean;
 }) {
 	const [query, setQuery] = useState("");
-	const [index, setIndex] = useState<typeof guides>();
+	const [index, setIndex] = useState<SearchEntry[]>();
 	const [failed, setFailed] = useState(false);
-	const term = query.trim().toLowerCase().replaceAll("'", "’");
-	const searching = term.length > 0;
+	const searching = query.trim().length > 0;
 	useEffect(() => {
 		if (!searching || index) return;
 		setFailed(false);
@@ -46,22 +46,8 @@ export function NavSearch({
 	}, [searching, index]);
 
 	const destinations = docs ? guides : pages;
-	const terms = term.split(/\s+/);
 	const results = searching
-		? [...destinations, ...(index ?? [])]
-				.filter((item) => !docs || item.section !== "Blog")
-				.filter((item) => {
-					const keywords = "keywords" in item ? item.keywords : "";
-					const text =
-						`${item.label} ${item.section} ${keywords ?? ""}`.toLowerCase();
-					return terms.every((word) => text.includes(word));
-				})
-				.sort(
-					(a, b) =>
-						Number(b.label.toLowerCase().startsWith(term)) -
-						Number(a.label.toLowerCase().startsWith(term)),
-				)
-				.slice(0, 8)
+		? searchEntries([...destinations, ...(index ?? [])], query, docs)
 		: destinations.slice(0, 6);
 
 	return (

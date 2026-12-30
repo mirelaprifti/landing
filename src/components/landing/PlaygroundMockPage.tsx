@@ -21,8 +21,12 @@ import { scrollableCode } from "../../utils/scrollableCode";
 import { Button } from "../ui/Button";
 import { type EffectVersion, VersionSwitch } from "../ui/VersionSwitch";
 import { Navigation } from "./Navigation";
+import {
+	defaultVersion,
+	playgroundPackages,
+	sharedVersion,
+} from "./playgroundVersions";
 
-const versions = { v3: "^3.19.0", v4: "4.0.0-rc.5" };
 const files = [
 	"main.ts",
 	"DevTools.ts",
@@ -59,7 +63,12 @@ export const traced = (name: string) =>
 				name: "effect-playground",
 				private: true,
 				type: "module",
-				dependencies: { effect: versions[version] },
+				dependencies: {
+					effect:
+						version === "v3"
+							? `^${playgroundPackages.v3}`
+							: playgroundPackages.v4,
+				},
 			},
 			null,
 			2,
@@ -177,7 +186,7 @@ function Output({ trace }: { trace: boolean }) {
 
 export function PlaygroundMockPage() {
 	const [active, setActive] = useState<FileName>("main.ts");
-	const [version, setVersion] = useState<EffectVersion>("v3");
+	const [version, setVersion] = useState<EffectVersion>(defaultVersion);
 	const [expanded, setExpanded] = useState(true);
 	const [sidebar, setSidebar] = useState(true);
 	const [tab, setTab] = useState<"Terminal" | "Traces" | null>("Terminal");
@@ -191,7 +200,7 @@ export function PlaygroundMockPage() {
 
 	useEffect(() => {
 		const params = new URLSearchParams(location.search);
-		if (params.get("version") === "v4") setVersion("v4");
+		setVersion(sharedVersion(params.get("version")));
 		const file = files.find((f) => f === params.get("file"));
 		if (file) setActive(file);
 	}, []);
@@ -502,7 +511,8 @@ export function PlaygroundMockPage() {
 					Reset playground?
 				</h2>
 				<p className={`my-4 text-sm ${muted}`}>
-					Return to main.ts with Effect v3 and restore the default layout.
+					Return to main.ts with Effect {defaultVersion} and restore the default
+					layout.
 				</p>
 				<div className="flex justify-end gap-2">
 					<Button size="sm" onClick={() => reset.current?.close()}>
@@ -513,7 +523,7 @@ export function PlaygroundMockPage() {
 						variant="primary"
 						onClick={() => {
 							setActive("main.ts");
-							setVersion("v3");
+							setVersion(defaultVersion);
 							setSidebar(true);
 							setExpanded(true);
 							setTab("Terminal");

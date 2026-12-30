@@ -2,7 +2,13 @@ import type { ReactNode } from "react";
 import type { EffectVersion } from "@/components/ui/VersionSwitch";
 import { DocsFrame, DocsGroup } from "./DocsFrame";
 import type { DocsSectionKey } from "./DocsSectionSwitch";
-import { coreConcepts, docsHref, learningPath } from "./docsLinks";
+import {
+	coreConcepts,
+	docsHref,
+	guideSections,
+	learningPath,
+} from "./docsLinks";
+
 export type { DocsSectionKey } from "./DocsSectionSwitch";
 
 /**
@@ -38,30 +44,7 @@ const SIDEBARS: Record<DocsSectionKey, NavSection[]> = {
 			title: "Overview",
 			items: [{ slug: "introduction", label: "Introduction" }],
 		},
-		{
-			title: "Error management",
-			items: [
-				{ slug: "two-types-of-errors", label: "Two Types of Errors" },
-				{ slug: "expected-errors", label: "Expected Errors" },
-				{ slug: "unexpected-errors", label: "Unexpected Errors" },
-				{ slug: "fallback", label: "Fallback" },
-				{ slug: "matching", label: "Matching" },
-				{ slug: "retrying", label: "Retrying" },
-				{ slug: "timing-out", label: "Timing Out" },
-				{ slug: "sandboxing", label: "Sandboxing" },
-				{ slug: "error-accumulation", label: "Error Accumulation" },
-			],
-		},
-		{
-			title: "Concurrency",
-			items: [
-				{ slug: "basic-concurrency", label: "Basic Concurrency" },
-				{ slug: "fibers", label: "Fibers" },
-				{ slug: "deferred", label: "Deferred" },
-				{ slug: "queue", label: "Queue" },
-				{ slug: "pubsub", label: "PubSub" },
-			],
-		},
+		...guideSections,
 	],
 	api: [
 		{

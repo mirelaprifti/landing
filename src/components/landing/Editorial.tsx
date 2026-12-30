@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
+import { BLOG_POSTS, getPostUrl } from "../../data/blog";
 import { getAssetPath } from "../../utils/assetPath";
+import { publishedPosts, WEEKLY } from "./blogIndex";
 import { Carousel } from "./Carousel";
 
 function FilmStrip() {
@@ -54,6 +56,8 @@ function Terminal() {
   );
 }
 
+const roundup = publishedPosts(BLOG_POSTS, Date.now()).find(post => post.tags.includes(WEEKLY));
+
 // Editorial order: the first three updates appear together on desktop.
 const stories = [
   {
@@ -63,13 +67,13 @@ const stories = [
     href: "https://corte.film/",
     art: <FilmStrip />,
   },
-  {
+  ...(roundup ? [{
     category: "Weekly roundup",
-    title: "This Week in Effect #149",
-    summary: "Faster schema construction, services in CLI flags and RPC concurrency controls.",
-    href: "https://effect.website/blog/this-week-in-effect/149",
+    title: roundup.title,
+    summary: roundup.excerpt,
+    href: getPostUrl(roundup),
     art: <Roundup />,
-  },
+  }] : []),
   {
     category: "Community project",
     title: "Boot EffectOS",
