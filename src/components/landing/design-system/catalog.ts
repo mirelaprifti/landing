@@ -27,7 +27,7 @@ export const catalog = {
 	VersionSwitch: [
 		"Selection",
 		"Confirm before replacing edited code.",
-		"v4 (rc) / v3 · inline or block · pressed, focus",
+		"v4 / v3 · inline or block · pressed, focus",
 		"<VersionSwitch value={version} onChange={setVersion} />",
 	],
 	SegmentedControl: [

@@ -146,8 +146,8 @@ const FINDINGS: {
 				n: 7,
 				title: "A lighter toolbar",
 				problem:
-					"The version switch, Reset and Share are taller than the file tab beside them, and v4 is shown without the (rc) qualifier the rest of the site uses.",
-				fix: "Bring every toolbar control to 28px, the height VersionSwitch is built for, with a hairline between the switch and the actions. Keep the two-option switch (the team chose it for the playground) and label it “v4 (rc)”, shortened to “v4” on phones.",
+					"The version switch, Reset and Share are taller than the file tab beside them.",
+				fix: "Bring every toolbar control to 28px, the height VersionSwitch is built for, with a hairline between the switch and the actions. Use the same v4 and v3 labels on desktop and mobile.",
 				before: [shot("before-toolbar", "Preview toolbar")],
 				after: [shot("after-toolbar", "Revision toolbar")],
 			},

@@ -212,3 +212,15 @@ it("opens the Effect UI announcement locally with its original byline", () => {
 	expect(getPostUrl(post)).toBe("/blog/effect-ui");
 	expect(post.authors.map((author) => author.name)).toEqual(["Devin Jameson"]);
 });
+
+it("features #150 on its publication date and keeps #149 in the archive", () => {
+	const { weekly } = createBlogIndex(
+		BLOG_POSTS,
+		Date.parse("2026-12-28T00:00:00Z"),
+	);
+	expect(weekly).toHaveLength(150);
+	expect(weekly.slice(0, 2).map(getPostUrl)).toEqual([
+		"https://effect.website/blog/this-week-in-effect/150/",
+		"https://effect.website/blog/this-week-in-effect/149/",
+	]);
+});

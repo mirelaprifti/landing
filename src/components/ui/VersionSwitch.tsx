@@ -1,22 +1,11 @@
-/**
- * The v3 / v4 segmented control for the playground, where switching version
- * mutates state (rewrites package.json and rebuilds the sandbox) — callers
- * own the confirm/rebuild. Two versions means a segmented toggle there:
- * both worlds visible, one click to switch.
- *
- * The docs don't use this: there v4 is the docs and v3 an archive, so
- * version is a quiet navbar menu instead (landing/DocsVersionMenu.tsx).
- */
-
+/** The Playground offers both versions. Docs use their own archive menu. */
 export type EffectVersion = "v3" | "v4";
 
-/** v4 leads: it is where the library is going, so it reads first. */
 export const VERSIONS: readonly EffectVersion[] = ["v4", "v3"] as const;
 
-/** v4 carries its `(rc)` qualifier everywhere it is offered as a target. */
 export const VERSION_LABELS: Record<EffectVersion, string> = {
 	v3: "v3",
-	v4: "v4 (rc)",
+	v4: "v4",
 };
 
 const CONTAINER =

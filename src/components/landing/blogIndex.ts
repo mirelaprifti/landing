@@ -116,12 +116,16 @@ function selectPicks(byDate: BlogPost[]) {
 		.slice(0, 3);
 }
 
-// Astro passes the same publication cutoff to the static page and hydration.
-export function createBlogIndex(posts: readonly BlogPost[], asOf: number) {
+export function publishedPosts(posts: readonly BlogPost[], asOf: number) {
 	const publishedAt = (post: BlogPost) => Date.parse(`${post.date} UTC`);
-	const byDate = posts
+	return posts
 		.filter((post) => publishedAt(post) <= asOf)
 		.sort((a, b) => publishedAt(b) - publishedAt(a));
+}
+
+// Astro passes the same publication cutoff to the static page and hydration.
+export function createBlogIndex(posts: readonly BlogPost[], asOf: number) {
+	const byDate = publishedPosts(posts, asOf);
 	const picks = selectPicks(byDate);
 	const index = byDate.map((post) => ({
 		post,
