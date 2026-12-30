@@ -4,6 +4,7 @@ import { Icon } from "@/components/ui/Icon";
 import { getAssetPath } from "../../utils/assetPath";
 import { BLOG_ARTICLE_CLASS } from "./BlogPostPage";
 import { DOCS_ARTICLE_CLASS } from "./DocsLayout";
+import { docsHref } from "./docsLinks";
 
 // Historical examples for migration. Current guidance lives in DESIGN.md and /styleguide.
 const text = {
@@ -639,7 +640,7 @@ export function TypographyStyleguidePage() {
 											</a>
 										</li>
 										<li>
-											<a href={getAssetPath("/docs/two-types-of-errors")}>
+											<a href={docsHref("/docs/two-types-of-errors")}>
 												Two types of errors
 											</a>
 										</li>

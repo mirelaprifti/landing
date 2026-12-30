@@ -36,18 +36,6 @@
 #main-content {
 	scroll-margin-top: calc(var(--ed-top) + 1.5rem);
 }
-.ed-skip {
-	position: fixed;
-	top: 0.5rem;
-	left: 0.5rem;
-	z-index: 120;
-	padding: 12px;
-	background: var(--page-fade);
-	transform: translateY(-150%);
-}
-.ed-skip:focus {
-	transform: none;
-}
 .ed-mobile,
 .ed-shade {
 	display: none;
@@ -268,20 +256,11 @@
 	}
 }
 .ed-welcome header {
-	position: relative;
-	padding: 0 32% 36px 0;
+	padding-bottom: 36px;
 	border-bottom: 1px solid var(--ed-line);
 }
 .ed-welcome header + section {
 	margin-top: 34px;
-}
-.ed-book {
-	position: absolute;
-	width: 28%;
-	right: 0;
-	top: 44%;
-	transform: translateY(-50%);
-	color: var(--accent-ink);
 }
 .ed-actions {
 	display: flex;
@@ -537,17 +516,7 @@
 		grid-template-columns: 1fr;
 		gap: 8px;
 	}
-	.ed-welcome header {
-		padding-right: 0;
-	}
-	.ed-book {
-		width: 20%;
-		top: 0;
-		transform: none;
-		max-width: 105px;
-	}
 	.ed-welcome h1 {
-		max-width: 78%;
 		font-size: clamp(26px, 7vw, 36px);
 	}
 }

@@ -269,7 +269,7 @@ function PartnerDifferentiatorsSection({ partner }: { partner: Partner }) {
 					{partner.differentiators.map((d, idx) => (
 						<div key={d.eyebrow} className="py-8 first:pt-0 last:pb-0">
 							<div className="flex items-baseline gap-5">
-								<p className="font-mono text-xl font-medium text-zinc-300 dark:text-zinc-700">
+								<p className="font-mono text-xl font-medium text-zinc-600 dark:text-zinc-400">
 									{String(idx + 1).padStart(2, "0")}
 								</p>
 								<h3 className="leading-tighter text-xl font-semibold text-zinc-900 dark:text-white">

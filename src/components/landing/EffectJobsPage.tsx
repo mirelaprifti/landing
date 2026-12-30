@@ -135,10 +135,10 @@ export function EffectJobsPage({
 										</div>
 
 										{/* Role (headline) */}
-										<h3 className="mt-5 text-lg leading-tight font-semibold text-zinc-900 dark:text-white">
+										<h2 className="mt-5 text-lg leading-tight font-semibold text-zinc-900 dark:text-white">
 											<span className="sr-only">Role: </span>
 											{job.role}
-										</h3>
+										</h2>
 
 										{/* Description */}
 										{job.description && (
@@ -213,9 +213,9 @@ export function EffectJobsPage({
 									</div>
 
 									{/* Headline */}
-									<h3 className="mt-5 text-lg leading-tight font-semibold text-zinc-900 dark:text-white">
+									<h2 className="mt-5 text-lg leading-tight font-semibold text-zinc-900 dark:text-white">
 										Hiring Effect engineers?
-									</h3>
+									</h2>
 
 									{/* Body */}
 									<p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-400">

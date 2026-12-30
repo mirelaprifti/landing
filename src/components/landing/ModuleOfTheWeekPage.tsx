@@ -113,7 +113,6 @@ function SocialCells() {
 			<button
 				type="button"
 				onClick={copyHandle}
-				aria-label={`Copy ${AUTHORS.maxwell.name}'s Discord handle, ${DISCORD_HANDLE}`}
 				className={`${cell} cursor-pointer lg:row-start-3`}
 			>
 				<span className={labelRow}>
